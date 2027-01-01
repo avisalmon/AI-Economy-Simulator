@@ -460,6 +460,7 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 |---|---|---|
 | Wages | Firms, bank, government | Households |
 | Purchases | Households, government | Firms |
+| Materials | Firms | Other firms |
 | Investment in capital | Firms, bank | Firms that make it |
 | Dividends | Firms, bank | Owner households |
 | Interest on loans | Households, firms | Bank |

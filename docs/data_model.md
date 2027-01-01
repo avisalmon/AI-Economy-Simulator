@@ -65,6 +65,32 @@ A general rule that the user defines, used for children and adults alike. Nothin
 The simplest profile is one category with one amount for all ages. The general principle (a model of how much money it takes to support a child, for
 education and the like) is **decided**; this form of it is proposed.
 
+### Matching table: who lives with whom
+
+Used once, when the population is created, to place adults into households. That there must be statistics for who is matched with whom is
+**decided**; the form below is **proposed**.
+
+| Field | Type | Meaning |
+|---|---|---|
+| single share | 0 to 1, per profession | How many adults of this profession live without a partner |
+| pair share (A, B) | 0 to 1 | Of all couples, the share made of one adult from A and one from B |
+
+The table must agree with the number of people in each profession: every couple of A with B uses up one person from each. The simulator refuses a
+table that does not add up.
+
+**Shortcut, one number instead of a table:** *sorting* `s`, from 0 to 1. At 0 partners are matched at random. At 1 everyone is with someone from their
+own profession. In between, with `p(A)` the share of profession A among people in couples:
+
+```
+pair(A, A) = (1 - s) * p(A)^2        + s * p(A)
+pair(A, B) = (1 - s) * 2 * p(A)*p(B)                for A different from B
+```
+
+This always agrees with the number of people in each profession. Example: 20% of partnered people are in A. With `s = 0`, 20% of them have a partner
+who is also in A. With `s = 0.5` it is 60%.
+
+Later the table can depend on more than the profession, for example income or experience.
+
 ### Government (only what the household part needs so far)
 
 Pays a child allowance per child. The money has to come from somewhere, so the government also needs income, which means taxes. Details open.
@@ -89,6 +115,22 @@ Illustration with invented numbers, before any benefits. In both families each a
 
 Losing twice the income makes the savings run out almost three times faster. It follows that **how professions are spread inside households matters**:
 two partners in profession A are hit together, while partners in A and B protect each other. A model of separate individuals cannot show this.
+
+### How a mixed household behaves
+
+That two professions in one home change how the household behaves is **decided**. The rules below are **proposed**.
+
+1. **There is no special rule for each pair of professions.** The household looks at its own situation: total income, needs, savings, debts, and how
+   likely each adult is to lose work. Different pairs then behave differently by themselves. With a rule per pair, 10 professions would need 55 rules.
+2. **"Sensitive" is not an attribute of a profession.** It depends on the change. A profession that is safe from one change may be the first to be hit by
+   another. Each household therefore has an *expected risk* for each adult, which moves over time.
+3. **What matters is the risk of being hit together.** Invented numbers: each adult has a 10% chance of losing work. If the two risks are independent, the
+   chance that both lose is 1%. If they always fall together, it is 10%. The average expected income is the same, but the danger of having no income at all is
+   ten times larger.
+4. **What can follow from it:** a household at higher risk saves more and spends less, borrows less, and holds less in assets that are hard to sell. A
+   household with one safe wage can afford to let the other adult retrain, or wait for a better job.
+
+Rule 4 means a change can affect the economy **before** anyone loses a job: if many households become worried and spend less, firms sell less.
 
 ## 4. Who owns and who owes
 
@@ -126,4 +168,6 @@ _(What we do not model, and what that could distort.)_
 | M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
 | M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
+| M9 | Does a household react to risk before a job is lost, or only after? | OPEN |
+| M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
 

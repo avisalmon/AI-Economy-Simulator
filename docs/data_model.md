@@ -215,6 +215,22 @@ The direction matters, and nobody had to state it.
 **What this produces.** Open jobs and unemployed people can exist side by side, because the people cannot do those jobs yet. That is how long unemployment
 appears in the model, without being a setting.
 
+### New professions that nobody knows yet
+
+The model does not need to know what they are. We assume some number of new professions, with abstract names and abstract moving costs, exactly like
+the existing ones (**decided**). No new mechanism is needed.
+
+How it works (**proposed**): a future profession is in the list from the beginning, with its skills and its row and column in the movement table, but no
+product needs it, so nobody works in it. A change makes it needed: from some moment, a product requires hours of this profession. Then jobs open, and
+people start moving towards it.
+
+Two consequences:
+
+- **At first nobody has the profession.** Everyone who enters comes through the movement table. How close the new profession is to the old ones decides who
+  can enter, and how fast.
+- **It is an assumption, not a result.** How many new professions appear, when, and how hard they are to enter are chosen by the user. Each result that
+  depends on them must say so, and be compared with a run that has none.
+
 ### Firm
 
 Makes a product and sells it. It must be modelled completely, with its own assets and members, to have the full picture (**decided**). The fields are
@@ -396,3 +412,4 @@ _(What we do not model, and what that could distort.)_
 | M16 | When is a new firm established, and who pays for it? | OPEN |
 | M17 | Who pays for retraining, and what does the household live on meanwhile? | OPEN |
 | M18 | Who receives the money paid for retraining? It must go to some employer that provides it | OPEN |
+| M19 | Do new professions appear only when the user says so, or can the model also create them, for example when many people are free and firms have money? | OPEN |

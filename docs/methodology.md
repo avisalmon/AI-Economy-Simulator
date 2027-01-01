@@ -123,4 +123,6 @@ Chosen because they apply here. The number is the mistake number in the original
 - **Calculate the resting point, do not hope for it.** (2027-01-01: the start was "found by trying"; its result depended on the guess it began from. Once the start was calculated from a chosen unemployment, nothing moved.)
 - **A test that leaves a part out says nothing about that part.** (2027-01-01: the tiny model had no machines and looked stable. With machines, a small push became long swings.) Beside every test write what was not in it.
 - **Check a promise against the mechanism.** (2027-01-01: we wrote that the price level is anchored; in the test it stayed 60% lower. The rule only stopped the slide.) For each "always" or "returns" in the spec, name the test that shows it.
+- **Let somebody rebuild it from the text.** (2027-01-02: a reviewer wrote his own program from the rules alone. Equal numbers prove that the text is clear, and every guess he had to make is a hole in it.)
+- **Check that more gives more.** (2027-01-02: a larger earthquake looked milder; the test program had forgotten that goods, and not only money, can be missing.)
 - **Test with two of everything.** (2027-01-01: with one industry and one profession nothing could move between them; the first test with two showed endless waves of pay and retraining.)

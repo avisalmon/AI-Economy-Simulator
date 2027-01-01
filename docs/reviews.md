@@ -105,3 +105,24 @@ Asked with the owner's standard: good enough to estimate the influence of change
 | The direction of unemployment after technology is built in | It is not a conclusion, REQ-112 |
 | Nothing tests "good enough" | REQ-111 |
 | Homes, rent, retired people can wait | **Owner agreed:** out of the core |
+
+## Final check of the core: three reviewers
+
+Asked only for real errors, and for a recommendation. All three: **approve after the fixes.**
+
+| Role | Result |
+|---|---|
+| The whole model | The rules are sound. The results for half of the machines were wrong |
+| Independent rebuild from the written rules | The same numbers with averages, and the same order of who is hurt with 1,000 single people |
+| Text and tests | Recomputed nearly all tables: correct |
+
+| Error | What was done |
+|---|---|
+| The price formula did not say which part of the margin it changes | REQ-42, 47 |
+| Hardship was defined twice | REQ-25 |
+| The test program did not count missing **goods** as hardship, so a larger earthquake looked milder | Program corrected, all changes run again with 30 runs, core example section 6 |
+| `Share filled` could drift, because jobs a firm no longer needed counted as empty | REQ-31 |
+| The tests did not say how to run them, and their limits were too tight | Core example, section 7 |
+| Smaller gaps: interest, training, dismissal, loans of firms | REQ-20, 31, 34, 46, 50, 113 |
+
+The corrections themselves were not reviewed again.

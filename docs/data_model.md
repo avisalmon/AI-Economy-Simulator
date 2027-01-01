@@ -302,7 +302,7 @@ What follows from it:
   lower for a time, and that is a real effect of the change.
 - **The firm does not care who does the work,** because a unit of work costs the same from everybody. So people are dismissed and hired **at random**, without regard to experience.
 - **The household does care.** Who moves to a distant profession starts again at level 1 and loses up to half of the wage. In a close one, part of
-  the experience counts (proposed): `years kept = years * (1 - missing skill / skill asked for)`. So an engineer who moves to another kind of engineering loses little.
+  the experience counts (proposed): `years kept = years * (1 - missing skill / sum of all levels the new profession asks for)`. So an engineer who moves to another kind of engineering loses little.
 - **The model does not deal with junior and senior workers as a separate problem.** This is the owner's decision; see section 9.
 
 How much a profession is needed is not stored here. It comes from the firms, because each product needs a different mix of professions.
@@ -929,7 +929,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at the end of working life. Each adult has an account in the pension fund, paid out evenly over the expected years left; what remains is inherited |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
-| M25 | What does the government do when its debt moves away from its goal? | ANSWERED by the owner: only bookkeeping. All tax rates move in the same proportion, slowly, until the debt is back at a fixed goal (REQ-54) |
+| M25 | What does the government do when its debt moves away from its goal? | ANSWERED by the owner: only bookkeeping. All tax rates move in the same proportion, slowly, until the debt stops growing, near a fixed goal (REQ-54) |
 | M26 | How does a firm set its price? | PROVISIONAL: cost plus a margin that moves (REQ-42, REQ-47) |
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |

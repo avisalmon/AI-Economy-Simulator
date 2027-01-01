@@ -2,6 +2,11 @@
 
 Newest first. One or two lines each: the rule and what caused it. The full rule goes in [methodology.md](methodology.md).
 
+## 2027-01-02
+
+- **Let somebody rebuild it from the text.** Cause: about a dozen hidden guesses, found only this way.
+- **Check that more gives more.** Cause: hardship counted only missing money.
+
 ## 2027-01-01
 
 - **Test with two of everything.** Cause: waves between two professions, invisible with one.

@@ -943,3 +943,4 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M36 | When there are too many workers, does pay fall as easily as it rises? | ANSWERED by the owner: yes |
 | M37 | Do firms carry loans in calm times? | PROPOSED: yes, a normal loan that is renewed; otherwise the bank empties and cannot lend in a crisis |
 | M38 | Do firms use more people when pay falls? | ANSWERED by the owner: not in the core; a recipe needs a fixed amount of work. Later an option, to compare with (REQ-49) |
+| M39 | In the core, does the bank lend to families for their daily needs? | **OPEN.** Proposed: no. With such loans hardship appears years late, and all at once ([core example](core.md), section 6) |

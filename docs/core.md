@@ -30,6 +30,7 @@ people:
   education: 12 years for everybody
   tendency_to_spend: evenly from 0.3 to 0.7
   owners: a fifth of the households own 60% of all shares, the others the rest
+  close_to_the_edge: 50 of the 500 households, those with the lowest wages; 3 children, no savings, no shares, tendency 0.95   # only in the part "Who goes short" of section 6
 products:                       # work in beginner months per unit, before scaling
   X: {necessity: 0.8, normal_amount_adult: 1.0, work: {A: 0.3, B: 0.1}, materials: {Y: 0.1}, machines: 20, first_margin: 0.12, reaction_to_price: 1}
   Y: {necessity: 0.3, normal_amount_adult: 0.8, work: {A: 0.1, B: 0.3}, materials: {},       machines: 20, first_margin: 0.12, reaction_to_price: 1}
@@ -163,9 +164,28 @@ Each person has an age, experience, ability and partner of their own, and everyt
 - **How badly A+A end.** With retraining they can buy 10% more after 10 years; without it 17% less. So retraining decides the result, and the table of moves must always be examined.
 - **Unemployment after a technology change** is higher after 10 years in every version. That is built in (REQ-112), and is not a conclusion.
 
+### Who goes short
+
+In the economy above hardship was almost always zero: all families have savings of about 9 months of income. So one household in ten now starts close to the edge (section 2). The other results stay nearly the same. In hardship = misses more than 5% of its needs. 20 runs.
+
+**The bank does not lend for daily needs** (proposed, M39). With no change, about 14% of the poor families are in hardship in an average month, and hardly anybody else. What a change adds, in points of the **poor** families:
+
+| Change | After 1 year | After 3 years | After 10 years |
+|---|---|---|---|
+| X needs 40% less work of A, over 5 years | small | +3 | −6 |
+| X needs 40% **more** work of A, over 5 years | small | +46 | +86 |
+| A quarter of the machines of X is destroyed | small | +61 | +8 |
+| Half of the machines of X is destroyed | small | +55 | +86 |
+| Half of the extras spent on X move to Y | 0 | +9 | +1 |
+
+- **The poor are hurt most by what makes needs expensive,** not by unemployment alone. Most of X is a need, and its price rises when it is scarce.
+- When X needs less work of A, hardship rises among couples of A+A and falls among B+B.
+- Whether it falls or rises for all families together **depends on `<COMPETITION>`**: with 1, prices fall and hardship falls; with 0 it is higher for years. So the answer is "undetermined" (REQ-111).
+
+**If the bank does lend for daily needs,** poor families live on loans for years. After a quarter of the machines is destroyed only 2% more of them are in hardship after 3 years, and 24% more after 10, when incomes are almost normal again. The loans hide the damage and move it to a time at which nobody would connect it with the earthquake.
+
 **What this example cannot show**
 
-- **Hardship was zero in almost every run.** These families have savings of about 9 months of income, and one wage covers most of their needs. So the first test of "ends well" says nothing here, and an economy with some poor families is needed. **Missing.**
 - After half of the machines were destroyed, prices and profits were still high after 10 years: the industry had not finished rebuilding. We did not check whether that is only slow, or stuck.
 - Small differences from the rules: loans of households were repaid over 60 months, and the version "without luck" of REQ-13 was not tried.
 

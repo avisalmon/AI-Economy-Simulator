@@ -15,7 +15,8 @@
 | Data model: walk one family through a change, with numbers, and check the balance ([walkthrough](walkthrough.md)) | DONE |
 | The core: one example economy worked out in numbers, at the level of averages ([core](core.md)) | DONE; recalculated by a reviewer before it was simplified |
 | The core: the same example with 1,000 single people | DONE, not reviewed |
-| The core: an example economy in which some families are poor, so that hardship can be seen | OPEN |
+| The core: an example economy in which some families are poor, so that hardship can be seen | DONE, not reviewed |
+| The core: last small review of what changed, then the owner's approval of the model definition | TODO |
 | Data model, approved by the owner | DONE |
 | Full spec: first draft written, waiting for approval | WIP |
 | Epics and first sprint planned, approved | TODO |

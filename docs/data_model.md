@@ -850,3 +850,4 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M30 | Can a change hit only part of the experience scale? | NO. The owner does not want to deal with juniors separately |
 | M31 | What may stay different forever after a permanent change? | ANSWERED by the owner: unemployment and the split between wages and profit may; the general price level is anchored |
 | M32 | Does part of the experience count after moving to a close profession? | PROPOSED: yes, by how close the skills are |
+| M33 | Does a technology that saves work raise pay directly? | ANSWERED by the owner: no. It lowers the workforce needed for each unit; pay moves only by how scarce workers are |

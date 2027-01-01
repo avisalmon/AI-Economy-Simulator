@@ -185,7 +185,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-44 | Profit | Defined in the data model, section 5. After tax and loan payments `<PAYOUT>` is paid to the owners, and part of the cash above `<CASH BUFFER>` months of costs |
 | REQ-45 | New capacity and new products | When machines are nearly fully used **and** the margin is above the barrier, machines grow a little every month, in proportion to both, at most `<GROWTH LIMIT>`. A product nobody makes yet can start when its normal amount becomes more than 0. Paid for by households with spare money, and by the bank |
 | REQ-46 | Shrinking | An industry that cannot pay, even with a loan, closes the part it cannot carry. The rest stays responsible for the debt (data model, section 7) |
-| REQ-48 | New technology | A new recipe, used automatically along a curve, or only if the firm finds it cheaper; the user chooses. The old recipe goes on until the new one has people |
+| REQ-48 | New technology | A new recipe, used automatically along a curve, or only if the firm finds it cheaper; the user chooses. The old recipe goes on until the new one has people. A new recipe only changes the hours (and machines and materials) needed for one unit. **It never raises pay directly**: pay moves only by REQ-35 |
 
 ### 1.6 Bank, government, pension fund, central bank, outside world
 
@@ -577,6 +577,7 @@ table) are in its own file and are not listed here.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Technology stays in the background: it lowers the work needed for each unit, and does not raise pay directly. There is no setting for a direct share of the gain (M33). How many jobs remain in total is a result | Owner's decision, against Claude's suggestion to make it a setting |
 | 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |
 | 2027-01-01 | Second revision of the rules: wages, margin, tax rule, household budget, retraining, debts of an industry, order of the month, settings table | Written exactly as tested in a tiny model where a test was possible |
 | 2027-01-01 | Experience is spread evenly in every profession, and juniors are not a separate problem in the model. Dismissal is at random; a change cannot aim at a range of experience | Owner's decision |

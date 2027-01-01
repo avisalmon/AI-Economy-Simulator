@@ -4,5 +4,8 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-01
 
+- **Balanced money can still be nonsense.** In the first walkthrough every account added up while the firm sold goods it had never made. Check things as well
+  as money, and read the results, not only the check.
+
 - **The use case is not the model.** The first draft of the intent was written around AI, because the repo and the research are about AI.
   The owner corrected it: the model is about any change. Before naming something in the model, ask whether it is the mechanism or only an example of it.

@@ -116,3 +116,5 @@ Chosen because they apply here. The number is the mistake number in the original
 
 - **The use case is not the model.** Before naming something in the spec or the model, ask: is this the mechanism, or an example of it? Examples stay in
   scenarios. (2027-01-01: the first draft of the intent was built around AI; the owner wanted a model of change in general.)
+- **Balanced money can still be nonsense.** Physical things need their own check: goods sold, hours worked, homes lived in. (2027-01-01: the first
+  walkthrough balanced to the last digit while the firm sold goods it had never made.)

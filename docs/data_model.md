@@ -2,8 +2,8 @@
 
 > Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
 > central bank. Professions, moving between them, products, welfare rules
-> and the change: first draft. Order of events, beginnings and endings: first draft. Every open question has a provisional answer; four of
-> them wait for the owner (M1, M12, M16, M17). **Needs the owner's approval before the full spec is written.**
+> and the change: first draft. Order of events, beginnings and endings: first draft. Every open question has an agreed or provisional answer.
+> Tested by hand in the [walkthrough](walkthrough.md). **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
@@ -537,6 +537,8 @@ whom the change did not touch. This is one more way for a change to spread.
 1. Every payment leaves one wallet and enters another.
 2. Every financial row in section 4 adds up to zero.
 3. Each stock at the end = the stock at the start + what came in − what went out + change in value.
+4. **Things balance too, not only money.** A firm cannot sell more than it has made, and nobody works more than full time. This was added after the
+   [walkthrough](walkthrough.md), where the money balanced while the firm sold goods that did not exist.
 
 **What stability needs (proposed form).** When somebody spends less than they earn, somebody else must spend more than they earn; otherwise firms cannot sell
 what they make, and the economy shrinks. Written for the whole economy:
@@ -600,7 +602,7 @@ _(What we do not model, and what that could distort.)_
 
 | # | Question | Status |
 |---|---|---|
-| M1 | Do children grow up, become adults and enter the labour market during a run? | **PROVISIONAL, for the owner to decide.** Yes, with a switch. At a set age a child becomes an adult, picks a profession, and forms a household |
+| M1 | Do children grow up, become adults and enter the labour market during a run? | AGREED by the owner: Yes, with a switch. At a set age a child becomes an adult, picks a profession, and forms a household |
 | M2 | Can households change? | PROVISIONAL: people retire and die, and new households form using the matching table. Births keep the population about constant. No separations. Same switch as M1 |
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets"? | ANSWERED: home, rental home, shares, pension |
@@ -611,12 +613,12 @@ _(What we do not model, and what that could distort.)_
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
 | M10 | Where does expected risk come from? | PROVISIONAL: the share of people in the same profession who lost work in the last 12 months. Partners in the same profession are treated as hit together; in different professions, separately |
 | M11 | Who owns firms? | DRAFTED: households, the pension fund and the outside world |
-| M12 | Which households own shares at the start? | **PROVISIONAL, for the owner to decide.** One setting for concentration, from equal to very concentrated. Every important run is repeated at several values |
+| M12 | Which households own shares at the start? | AGREED by the owner: One setting for concentration, from equal to very concentrated. Every important run is repeated at several values |
 | M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
 | M14 | Who lends to the government? | PROVISIONAL: the bank, up to a limit, and then the central bank |
 | M15 | Does the government hire and dismiss in reaction to a change? | PROVISIONAL: no. Its jobs stay constant; only taxes and welfare react by themselves |
-| M16 | When is a new firm established, and who pays for it? | **PROVISIONAL, for the owner to decide.** When a product is very profitable, or people want more than is made, for several months. Households with spare money buy its shares, and the bank lends part |
-| M17 | Who pays for retraining, and what does the household live on meanwhile? | **PROVISIONAL, for the owner to decide.** A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare |
+| M16 | When is a new firm established, and who pays for it? | AGREED by the owner: When a product is very profitable, or people want more than is made, for several months. Households with spare money buy its shares, and the bank lends part |
+| M17 | Who pays for retraining, and what does the household live on meanwhile? | AGREED by the owner: A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare |
 | M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people |
 | M19 | Do new professions appear only when the user says so? | PROVISIONAL: yes, only when the user says so. Otherwise we could not tell a result from an assumption |
 | M20 | Do people in retraining count as unemployed? | PROVISIONAL: no, but they are always shown beside unemployment, so they cannot hide |
@@ -624,3 +626,5 @@ _(What we do not model, and what that could distort.)_
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: prices move with the number of buyers and sellers, rents more slowly. Building a home is a product like any other |
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at a set age. The pension is recorded per adult inside the household, and follows the person |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
+| M25 | What does the government do when its debt keeps growing? | PROVISIONAL: above a set limit it raises taxes or cuts spending step by step; a setting chooses which |
+| M26 | How does a firm set its price? | PROVISIONAL: it raises the price by a limited step when people want more than it has, and lowers it when goods are left over; never below cost for long |

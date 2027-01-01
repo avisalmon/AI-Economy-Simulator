@@ -2,7 +2,8 @@
 
 > Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
 > central bank. Professions, moving between them, products, welfare rules
-> and the change: first draft. Order of events: first draft. Not written yet: beginnings and endings. **Needs the owner's approval before the full spec is written.**
+> and the change: first draft. Order of events, beginnings and endings: first draft. Every open question has a provisional answer; four of
+> them wait for the owner (M1, M12, M16, M17). **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
@@ -573,7 +574,19 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 ## 7. Beginnings and endings
 
-_(What happens when a person retires or dies, a firm goes bankrupt, a debt is not repaid, an occupation disappears. Who gets what is left?)_
+**Provisional.** Each row says where everything goes, so that nothing disappears.
+
+| Event | What happens | Where the money and the things go |
+|---|---|---|
+| A child becomes an adult | Gets a profession and looks for work | Leaves with nothing, or with a gift from the household; a setting |
+| A new household forms | Two adults, by the matching table, or one alone | They bring what they have |
+| Retirement | Stops working; the pension starts | The pension fund pays the household |
+| Death | The person is removed | To the household; if nobody is left, to their children; if none, to the government |
+| A new firm | Opens with machines and jobs | Buyers of its shares and the bank put the money in |
+| A firm fails | Cannot pay. Everyone working there loses the job | Goods and machines are sold. First the bank is repaid, then the owners get what is left. What is missing is a loss for the bank |
+| A household cannot repay | The bank takes the home if the loan was for it | The bank loses what is not covered |
+| The bank loses too much | It stops lending; if it owes more than it owns, the government puts money in | The government borrows more |
+| A profession is no longer needed | No firm offers jobs in it | People keep the skills, which still count in the movement table |
 
 ## 8. Questions the model must be able to answer
 
@@ -587,27 +600,27 @@ _(What we do not model, and what that could distort.)_
 
 | # | Question | Status |
 |---|---|---|
-| M1 | Do children grow up, become adults and enter the labour market during a run? It matters over 10-20 years | OPEN |
-| M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
+| M1 | Do children grow up, become adults and enter the labour market during a run? | **PROVISIONAL, for the owner to decide.** Yes, with a switch. At a set age a child becomes an adult, picks a profession, and forms a household |
+| M2 | Can households change? | PROVISIONAL: people retire and die, and new households form using the matching table. Births keep the population about constant. No separations. Same switch as M1 |
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets"? | ANSWERED: home, rental home, shares, pension |
 | M5 | What does a household do first when money runs out? | PROVISIONAL: an order is written and can be rearranged; revisit when building |
-| M6 | Which taxes exist? Welfare is now a general rule; the taxes that pay for it are not chosen | OPEN |
-| M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
-| M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
+| M6 | Which taxes exist? | PROVISIONAL: four rates, each may be zero: on wages, on profits, on purchases, and on income from assets |
+| M7 | Who pays for each need? | PROVISIONAL: each needs category has a share paid by the government, from 0 to 1; the household pays the rest |
+| M8 | Does spending on a child's education change their skill as an adult? | PROVISIONAL: possible, switched off |
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
-| M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
+| M10 | Where does expected risk come from? | PROVISIONAL: the share of people in the same profession who lost work in the last 12 months. Partners in the same profession are treated as hit together; in different professions, separately |
 | M11 | Who owns firms? | DRAFTED: households, the pension fund and the outside world |
-| M12 | Which households own shares at the start, and how concentrated is it? This decides who gains when profits rise | OPEN |
+| M12 | Which households own shares at the start? | **PROVISIONAL, for the owner to decide.** One setting for concentration, from equal to very concentrated. Every important run is repeated at several values |
 | M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
-| M14 | Who lends to the government when it spends more than it collects? | OPEN |
-| M15 | Does the government hire and dismiss in reaction to a change, or stay constant? | OPEN |
-| M16 | When is a new firm established, and who pays for it? | OPEN |
-| M17 | Who pays for retraining, and what does the household live on meanwhile? | OPEN |
-| M18 | Who receives the money paid for retraining? It must go to some employer that provides it | OPEN |
-| M19 | Do new professions appear only when the user says so, or can the model also create them, for example when many people are free and firms have money? | OPEN |
-| M20 | Do people in retraining count as unemployed? | OPEN |
+| M14 | Who lends to the government? | PROVISIONAL: the bank, up to a limit, and then the central bank |
+| M15 | Does the government hire and dismiss in reaction to a change? | PROVISIONAL: no. Its jobs stay constant; only taxes and welfare react by themselves |
+| M16 | When is a new firm established, and who pays for it? | **PROVISIONAL, for the owner to decide.** When a product is very profitable, or people want more than is made, for several months. Households with spare money buy its shares, and the bank lends part |
+| M17 | Who pays for retraining, and what does the household live on meanwhile? | **PROVISIONAL, for the owner to decide.** A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare |
+| M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people |
+| M19 | Do new professions appear only when the user says so? | PROVISIONAL: yes, only when the user says so. Otherwise we could not tell a result from an assumption |
+| M20 | Do people in retraining count as unemployed? | PROVISIONAL: no, but they are always shown beside unemployment, so they cannot hide |
 | M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
-| M22 | How are home prices and rents set, and can new homes be built? | OPEN |
-| M23 | At what age do people retire, and does the pension belong to the adult or the household? | OPEN |
-| M24 | What happens when a household or firm must sell an asset and nobody wants to buy? | OPEN |
+| M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: prices move with the number of buyers and sellers, rents more slowly. Building a home is a product like any other |
+| M23 | When do people retire, and whose is the pension? | PROVISIONAL: at a set age. The pension is recorded per adult inside the household, and follows the person |
+| M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |

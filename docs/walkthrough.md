@@ -1,6 +1,7 @@
 # Walking three families through a change
 
-A hand-sized example to test the [data model](data_model.md) before it is approved. **All numbers are invented.** It was worked out with a throwaway
+A hand-sized example to test the [data model](data_model.md) before it is approved. **All numbers are invented.** It was made before the reviews, and does not follow the later rules: here working hours are cut for everybody, prices and wages are
+fixed, and when goods are short needs come first and extras are shared. It was worked out with a throwaway
 calculation, which is not part of the simulator and is not in the repo. It is far simpler than the model: one product, one firm, fixed prices, no
 loans, no shares traded, no retraining, caution off.
 
@@ -40,7 +41,8 @@ The firm's profit is taxed at 30%, and the rest goes to its owners a month later
 
 - **Family 1** (A and B) loses income but is carried by the other wage. Its savings fall slowly.
 - **Family 2** (A and A) uses up its savings in month 6. From month 7 it cannot cover its needs: 10 instead of 14. This is the real hardship of the model.
-- **Family 3** (B and B, owner) did nothing different, and its savings go from 24 to 150 in a year.
+- **Family 3** (B and B, owner) did nothing different, and its savings go from 24 to 150 in a year. **Not all of this is saving by choice:** there were not enough goods to buy, and prices were fixed. By the
+  spending rule alone it would have reached about 105.
 
 ### Case 2: the three families own the firm equally
 

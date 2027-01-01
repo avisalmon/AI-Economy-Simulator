@@ -1,10 +1,11 @@
 # Data model
 
-> Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people. **Needs the owner's approval before the full spec is written.**
+> Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
+> central bank. Not written yet: professions, products, and the change itself. **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
-Only the household part exists so far. Firms, products, professions and the bank come next.
+The household first, then the whole economy.
 
 ```
 Household  1 ──< 1..N  Person ──┬── Adult   N >── 1  Profession
@@ -13,6 +14,31 @@ Household  1 ──< 1..N  Person ──┬── Adult   N >── 1  Professio
      │ child allowance, per child
 Government
 ```
+
+### The whole economy
+
+```
+                     wages, dividends
+        ┌──────────────────────────────────────┐
+        ▼                                      │
+   Households ───────── spending ──────────> Firms
+     ▲  │  ▲                                  │ ▲
+     │  │  └── deposits, loans ──> Bank <─────┘ │  deposits, loans
+     │  │                            ▲          │
+     │  └─ taxes ─┐                  │ interest rate, reserves
+     │            ▼                  │          │
+     └──────── Government       Central bank    │
+  benefits, public wages  └──── purchases ──────┘
+```
+
+Two things are shared by several classes:
+
+| Shared part | Meaning | Who has it |
+|---|---|---|
+| Balance sheet | What it owns and what it owes | Household, Firm, Bank, Government, Central bank |
+| Employer role | Has jobs, by profession, and pays wages | Firm, Bank, Government |
+
+So the labour market treats every employer the same way, even though their money works differently.
 
 ## 2. Agents
 
@@ -146,9 +172,68 @@ who is also in A. With `s = 0.5` it is 60%.
 
 Later the table can depend on more than the profession, for example income or experience.
 
-### Government (only what the household part needs so far)
+### Firm
 
-Pays a child allowance per child. The money has to come from somewhere, so the government also needs income, which means taxes. Details open.
+Makes a product and sells it. It must be modelled completely, with its own assets and members, to have the full picture (**decided**). The fields are
+**proposed**.
+
+| Field | Type | Unit | Meaning |
+|---|---|---|---|
+| product | link | | What it makes |
+| workers | list of jobs | | Its members, each in a profession |
+| cash | stock | money | Kept as a deposit in the bank |
+| goods in stock | stock | units and value | Made and not yet sold |
+| capital | stock | value | Machines and buildings; wears out, and is renewed by investment |
+| loans | stock | money | What it owes the bank |
+| owners | shares per household | | Who receives the profit. Without owners the profit has nowhere to go |
+| price | number | money per unit | What it charges |
+| expected demand | number | units per period | What it thinks it will sell |
+
+Each period it estimates demand, hires or dismisses, produces, sets its price, pays wages, and pays part of its profit to the owners as dividends.
+The rules stay simple at first. Starting with **one firm per product**, and adding competitors later without changing the model, is proposed.
+
+### Bank: a special kind of firm
+
+Like a firm it has workers, owners and profit. Two things are different: what it sells is credit, and **its balance sheet is reversed**: people's savings are
+what the bank owes, and people's loans are what the bank owns. (**Proposed**; one bank at first.)
+
+| Field | Type | Unit | Meaning |
+|---|---|---|---|
+| all that a firm has, except goods in stock | | | |
+| deposits | stock | money | Owed to households and firms |
+| loans given | stock | money | Owed by households and firms |
+| interest on loans, on deposits | numbers | per period | The difference is its income |
+| lending limit | rule | | How much it may lend compared with its own capital |
+
+When borrowers cannot repay, the bank loses capital and can lend less. In this way a change can spread to people who have nothing to do with it.
+
+### Government: its own class, also an employer
+
+It employs people and pays wages like a firm, but it does not sell. Its income is taxes, and it may spend more than it collects. (**Proposed**,
+except the child allowance, which is **decided**.)
+
+| Field | Type | Unit | Meaning |
+|---|---|---|---|
+| workers | list of jobs | | For example teaching or health work, as abstract professions |
+| tax rules | rules | | On wages, profits, purchases; to be chosen |
+| child allowance | rule | money per child per period | Paid to the household |
+| other benefits | rules | | For example unemployment benefit |
+| debt | stock | money | What it has borrowed to cover a deficit |
+
+### Central bank: a policy rule
+
+Not a firm and not an ordinary bank: it does not seek profit and does not serve households. It sets the interest rate by a rule, for example
+raising it when prices climb. (**Proposed.**)
+
+| Field | Type | Meaning |
+|---|---|---|
+| interest rate | number | The base for the bank's own rates |
+| rule | rule | How the rate reacts to prices and unemployment. Can be switched off for a fixed rate |
+| reserves | stock | Money the bank holds at the central bank |
+
+**Who creates money.** Both do. The central bank creates reserves. An ordinary bank creates a deposit whenever it gives a loan, and the deposit disappears
+when the loan is repaid. This does not break the accounting rule: the new deposit and the new debt are equal, so nobody becomes richer by it. In the real
+economy most money is created this way ([Bank of England, 2014](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)).
 
 ## 3. Relationships, in words
 
@@ -157,6 +242,10 @@ Pays a child allowance per child. The money has to come from somewhere, so the g
 - An adult has one profession. A profession has many adults.
 - An adult has one job or none. The wage belongs to the job; the money goes to the household.
 - The government pays each household an allowance for each of its children.
+- A firm, the bank and the government each have many jobs. A job belongs to one employer and is held by one adult.
+- A firm makes one product. A household can own shares in many firms, and a firm can have many owners.
+- Households and firms keep their money in the bank, and may owe it money.
+- The central bank sets the rate from which the bank sets its own rates.
 
 ### Why it is built this way: one change, three outcomes
 
@@ -189,11 +278,41 @@ Rule 4 means a change can affect the economy **before** anyone loses a job: if m
 
 ## 4. Who owns and who owes
 
-_(Balance sheet matrix: one column per agent, one row per asset or debt. Every financial row adds up to zero.)_
+**Proposed.** `+` is owned, `−` is owed. Every financial row adds up to zero, because every debt is somebody's asset.
+
+| | Households | Firms | Bank | Government | Central bank | Sum |
+|---|---|---|---|---|---|---|
+| Deposits | + | + | − | | | 0 |
+| Loans | − | − | + | | | 0 |
+| Government debt | | | + | − | + | 0 |
+| Government's account | | | | + | − | 0 |
+| Reserves | | | + | | − | 0 |
+| Shares in firms and the bank | + | − | − | | | 0 |
+| Goods in stock | | + | | | | real |
+| Capital (machines, buildings) | | + | + | | | real |
+| Homes | + | | | | | real |
+
+Real things have no one who owes them, so they do not add up to zero. They are the true wealth of the economy.
 
 ## 5. How money moves in one period
 
-_(Flow matrix: who pays whom, for what. Every row and every column adds up to zero.)_
+**Proposed.** Every flow has one payer and one receiver. The full matrix is written once the open questions on taxes and assets are settled.
+
+| Flow | From | To |
+|---|---|---|
+| Wages | Firms, bank, government | Households |
+| Purchases | Households, government | Firms |
+| Investment in capital | Firms, bank | Firms that make it |
+| Dividends | Firms, bank | Owner households |
+| Interest on loans | Households, firms | Bank |
+| Interest on deposits | Bank | Households, firms |
+| Interest on government debt | Government | Bank, central bank |
+| Interest on reserves | Central bank | Bank |
+| Taxes | Households, firms, bank | Government |
+| Child allowance, other benefits | Government | Households |
+| Central bank profit | Central bank | Government |
+
+New loans, repayments and sales of assets are not income. They move between rows of the balance sheet in section 4.
 
 ## 6. What changes when
 
@@ -217,7 +336,7 @@ _(What we do not model, and what that could distort.)_
 |---|---|---|
 | M1 | Do children grow up, become adults and enter the labour market during a run? It matters over 10-20 years | OPEN |
 | M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
-| M3 | Who employs people: individual firms, or one combined producer per product? | OPEN |
+| M3 | Who employs people? | PARTLY: firms, the bank and the government. Open: start with one firm per product? |
 | M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
 | M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
 | M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
@@ -225,4 +344,8 @@ _(What we do not model, and what that could distort.)_
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
 | M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
-
+| M11 | Can anyone besides households own firms, such as a pension fund or foreign owners? Foreign owners mean money leaves the economy and must be given a way back | OPEN |
+| M12 | Which households own shares at the start, and how concentrated is it? This decides who gains when profits rise | OPEN |
+| M13 | How simple can the bank and central bank be in the first version? A fixed interest rate may be enough | OPEN |
+| M14 | Who lends to the government when it spends more than it collects? | OPEN |
+| M15 | Does the government hire and dismiss in reaction to a change, or stay constant? | OPEN |

@@ -120,13 +120,15 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? The owner said "probably a Python script"; not yet decided | OPEN |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | OPEN |
-| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances | OPEN |
+| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances, and firms. Discussed and drafted, not confirmed: one bank, and a central bank as a policy rule | OPEN |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
 ## 3. Decisions log
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Firms are modelled completely, with their own assets and members | Owner: needed for the full picture |
+| 2027-01-01 | The household part of the model is enough for now | Owner |
 | 2027-01-01 | Households can react to risk before a job is lost (caution). It is an option that can be switched on or off | Owner: "something that we can use or not, but we can model it" |
 | 2027-01-01 | Each household has a spending profile, separate from its needs and drawn at random | Owner: needs are the same for everybody, but some households tend to spend more and some less |
 | 2027-01-01 | The population is created with statistics for which professions live together in one household | Owner: two people in high tech are affected differently from one in high tech and a physician, or from two social workers |

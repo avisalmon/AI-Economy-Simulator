@@ -1,18 +1,79 @@
 # Data model
 
-> Status: **not started.** Begins after the thin spec is approved. **Needs the owner's approval before the full spec is written.**
+> Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people. **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
-_(Box-and-line diagram: the agents and how they relate.)_
+Only the household part exists so far. Firms, products, professions and the bank come next.
+
+```
+Household  1 ──< 1..N  Person ──┬── Adult   N >── 1  Profession
+(the shared wallet)             │           N >── 0..1  job (with whom: open, M3)
+     ▲                          └── Child   (no job, no wealth, costs money)
+     │ child allowance, per child
+Government
+```
 
 ## 2. Agents
 
-_(One table per agent: field, type, unit, meaning, where its starting value comes from.)_
+Status words: **decided** (the owner said so), **proposed** (Claude's suggestion, not confirmed yet).
+
+### Household: the shared wallet
+
+One or more adults, and any number of children. Everything that is shared is here, and only here.
+
+| Field | Type | Unit | Meaning | Status |
+|---|---|---|---|---|
+| members | list of Person | | Who belongs to it | decided |
+| savings | stock | money | Cash that can be used at once | decided |
+| assets | stock | money | Things owned that bring in income; details open | decided |
+| debt | stock | money | What it owes | decided |
+| basic expenses | flow | money per period | What it must spend to live; grows with each member, children included | decided |
+
+Calculated, never stored: **household income** = wages of its adults + income from assets + allowances and benefits − taxes.
+**Net wealth** = savings + assets − debt.
+
+### Person: an individual
+
+| Field | Type | Unit | Who | Meaning | Status |
+|---|---|---|---|---|---|
+| household | link | | all | Exactly one | decided |
+| age | number | years | all | | decided |
+| profession | link | | adult | Profession A, B, ... | decided |
+| experience | number | years | adult | In the current profession | decided |
+| skill | number | 0 to 1 | adult | How good they are at the work | proposed scale |
+| adaptability | number | 0 to 1 | adult | How able they are to change profession | proposed scale |
+| job | link or none | | adult | None means not working | decided |
+| wage | flow | money per period | adult with a job | Paid into the household's savings | decided |
+
+**Child:** a person with no profession, no job, no wage and no wealth. A child adds to the household's expenses, and the household receives
+a child allowance for it.
+
+**A person never holds money.** Only the household does. This keeps one place for each amount, so nothing is counted twice.
+
+### Government (only what the household part needs so far)
+
+Pays a child allowance per child. The money has to come from somewhere, so the government also needs income, which means taxes. Details open.
 
 ## 3. Relationships, in words
 
-_(Each line of the picture read aloud as a sentence, in both directions.)_
+- A household has one or more people. A person belongs to exactly one household.
+- An adult has one profession. A profession has many adults.
+- An adult has one job or none. The wage belongs to the job; the money goes to the household.
+- The government pays each household an allowance for each of its children.
+
+### Why it is built this way: one change, three outcomes
+
+Illustration with invented numbers, before any benefits. In both families each adult earns 10 per period, the family spends 16, and has saved 24.
+
+| What happens | Income | Short by | Savings last |
+|---|---|---|---|
+| Nobody loses a job | 20 | nothing; saves 4 | grows |
+| One partner loses a job | 10 | 6 per period | 4 periods |
+| Both lose their jobs | 0 | 16 per period | 1.5 periods |
+
+Losing twice the income makes the savings run out almost three times faster. It follows that **how professions are spread inside households matters**:
+two partners in profession A are hit together, while partners in A and B protect each other. A model of separate individuals cannot show this.
 
 ## 4. Who owns and who owes
 
@@ -39,3 +100,13 @@ _(Taken from the spec. If one is awkward to answer, the model needs work.)_
 _(What we do not model, and what that could distort.)_
 
 ## 10. Open questions
+
+| # | Question | Status |
+|---|---|---|
+| M1 | Do children grow up, become adults and enter the labour market during a run? It matters over 10-20 years | OPEN |
+| M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
+| M3 | Who employs people: individual firms, or one combined producer per product? | OPEN |
+| M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
+| M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
+| M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
+

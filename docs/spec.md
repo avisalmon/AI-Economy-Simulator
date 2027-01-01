@@ -118,15 +118,17 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 | # | Question | Status |
 |---|---|---|
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? The owner said "probably a Python script"; not yet decided | OPEN |
-| Q2 | Is the basic unit a person or a household? The intent document says "the individual or the household"; in conversation the owner said "people" | OPEN |
+| Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | OPEN |
-| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later | OPEN |
+| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later . Settled so far: a government that pays child allowances | OPEN |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
 ## 3. Decisions log
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Both levels exist: individuals with their own profession and job, inside a household that shares property, savings and debts | Owner: partners are affected differently, but one can support the other; a couple who are both hit is a different case |
+| 2027-01-01 | Children are in the model. They have no work and no wealth, they cost money, and they count for child allowances | Owner: the economy has to pay for them |
 | 2027-01-01 | The term is **change**, not shock. Speed is an attribute of a change: from slow to sudden (a shock) | Owner's decision |
 | 2027-01-01 | The model is about **changes** in a stable economy, whatever their cause. AI is only a use case and does not appear in the model | Owner's correction of the first draft of section 0 |
 | 2027-01-01 | Work only on the spec for now; no simulator code | Owner's decision |

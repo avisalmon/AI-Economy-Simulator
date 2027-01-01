@@ -1,12 +1,12 @@
 # Simulator spec
 
-> Status: **section 0 is a draft waiting for approval; interview in progress.** Nothing below is decided until it is written here and approved.
+> Status: **section 0 approved on 2027-01-01. Section 1 is a draft waiting for approval.** Nothing below is decided until it is written here and approved.
 > Method: [methodology.md](methodology.md). Background: [deep research report](AI_Economy_Deep_Research_Report_HE.md),
 > [research intent](AI_Economy_Model_Intent_HE.pdf). These are input to the spec, not decisions.
 
 ## 0. Intent of the solution
 
-> **DRAFT, waiting for the owner's approval.** Written from the owner's [intent document](AI_Economy_Model_Intent_HE.pdf), what he said in
+> **APPROVED by the owner on 2027-01-01.** Written from the owner's [intent document](AI_Economy_Model_Intent_HE.pdf), what he said in
 > conversation, and the research report. Where the intent document and the conversation differ, the conversation wins because it is newer.
 > Revised once: the first draft was about AI; the owner corrected it to changes in general.
 
@@ -111,7 +111,134 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 ## 1. Full spec
 
-_(Written only after [data_model.md](data_model.md) is approved. High-level chapters, with requirement IDs: `REQ-1`, `REQ-2`, ...)_
+> **DRAFT, waiting for the owner's approval.** Built on the approved [data model](data_model.md), which defines every element and field; they are not repeated here.
+>
+> **About the formulas.** They are deliberately simple and all are `ASSUMPTION`: reasonable first rules of a kind used in agent-based models, not yet checked
+> against a source. Each has a number that can be changed. Capital letters in `<...>` are settings.
+
+### 1.1 Using the simulator
+
+| ID | Requirement |
+|---|---|
+| REQ-1 | The user describes an economy in a text file: professions, products, firms, population, rules and settings. No change to the program is needed |
+| REQ-2 | The user describes changes in a separate file, so the same economy can meet different changes |
+| REQ-3 | A run takes an economy, zero or more changes, a number of months and a seed, and produces results |
+| REQ-4 | A run with a change is always compared with the same run without it, using the same seed |
+| REQ-5 | Options can be switched off one by one: caution, passing of time for people, outside world, the central bank's rule, compulsory service |
+| REQ-6 | A wrong description is refused before the run starts, with a message saying what and where: shares that do not add up, an unknown profession, a need that no product serves |
+| REQ-7 | Every setting has a name, unit, value, allowed range and source, or is marked `ASSUMPTION` |
+
+### 1.2 Creating the starting economy
+
+| ID | Requirement |
+|---|---|
+| REQ-10 | Create the people and households from the population description, using the matching table. The number of people in each profession comes out as requested |
+| REQ-11 | Draw personal numbers (spending, caution, adaptability, experience) from distributions the user gives |
+| REQ-12 | Divide shares in firms between households by one concentration setting, from equal to very concentrated |
+| REQ-13 | Find starting values at which the economy is balanced, and let it settle before the first change. If it does not settle, say so and do not continue |
+
+### 1.3 Households
+
+| ID | Requirement | Rule |
+|---|---|---|
+| REQ-20 | Income goes to the household's wallet | Sum over adults of wages after tax and pension, plus welfare, pensions, rent and dividends |
+| REQ-21 | Spending | `needs + tendency * (income - needs) + use_of_savings * savings`, when income covers needs |
+| REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)` |
+| REQ-23 | Short of money | Follows the list of steps in the settings (data model, section 5) |
+| REQ-24 | Choosing products | Needs go to the products that serve each category. What is left is divided between extras; a product's share falls as its price rises: `share ~ weight * price^(-<reaction to price>)` |
+| REQ-25 | Hardship is counted | A household is in hardship in any month in which its needs are not covered |
+
+### 1.4 Work
+
+| ID | Requirement | Rule |
+|---|---|---|
+| REQ-30 | How much work is needed | Planned production × hours per unit, for each profession |
+| REQ-31 | Dismissing and opening jobs | The employer moves towards the hours it needs, by at most `<MAX SHARE>` per month |
+| REQ-32 | Applying | A person looking for work applies to jobs in professions they can do, better paid first. When there are not enough jobs, the order is drawn at random, weighted by skill and experience |
+| REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work, a person considers each reachable profession: expected wage × chance of finding a job there, against the time and money. They go only if the household can carry it |
+| REQ-34 | Cost of a move | From the movement table, or from missing skills: `time = <MONTHS PER SKILL> * missing skill / adaptability`, longer with age |
+| REQ-35 | Wages | Each profession's wage rises by a limited step when jobs are harder to fill than workers, and falls more slowly when it is the other way around |
+| REQ-36 | Nobody works more than full time, and nobody has two full jobs | |
+
+### 1.5 Firms
+
+| ID | Requirement | Rule |
+|---|---|---|
+| REQ-40 | Expected demand | `expected = expected + <SPEED> * (last month's demand - expected)`. Demand includes what people wanted and could not get |
+| REQ-41 | Production | Plan = expected demand + wanted stock − stock. Actual = the smallest of: plan, what the workers can make, what the machines can make, what the materials allow |
+| REQ-42 | Price | Up by a limited step when people want more than there is; down when goods are left over; not below cost for more than `<MONTHS>` |
+| REQ-43 | Investment | Replaces machines that wear out; adds machines when they are nearly fully used for `<MONTHS>` |
+| REQ-44 | Profit | After tax and loan payments, `<SHARE>` is paid to owners if enough cash remains for next month's wages |
+| REQ-45 | New firm | Opens after `<MONTHS>` of profit above `<LEVEL>`, or of unmet demand above `<LEVEL>`. Paid for by households with spare money, and by the bank |
+| REQ-46 | Failure | A firm that cannot pay closes; what it has is divided as in the data model, section 7 |
+
+### 1.6 Bank, government, pension fund, central bank, outside world
+
+| ID | Requirement | Rule |
+|---|---|---|
+| REQ-50 | Loans | Given if the borrower's payments stay below `<SHARE>` of income, and the bank's own capital stays above `<SHARE>` of its loans |
+| REQ-51 | Unpaid loans | The bank takes the loss from its own capital |
+| REQ-52 | Taxes | Four rates: wages, profits, purchases, income from assets |
+| REQ-53 | Welfare | A list of general rules: condition, amount, duration |
+| REQ-54 | Government debt | Above `<LIMIT>` the government raises taxes or cuts spending, step by step, as the settings choose |
+| REQ-55 | Pension fund | Takes contributions, holds shares and deposits, and pays retired people |
+| REQ-56 | Interest rate | Fixed, or by the central bank's rule if that option is on |
+| REQ-57 | Outside world, optional | Buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
+
+### 1.7 The change
+
+| ID | Requirement |
+|---|---|
+| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts |
+| REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
+| REQ-62 | Several changes can run together |
+| REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
+
+### 1.8 What must always be true
+
+| ID | Requirement |
+|---|---|
+| REQ-70 | **Money balances** every month, to the smallest unit. If not, the run stops and says where |
+| REQ-71 | **Things balance** every month: goods, homes, machines, hours and people |
+| REQ-72 | The same description and seed give exactly the same result |
+| REQ-73 | A change of size zero gives exactly the run without a change |
+| REQ-74 | **Stability:** with no change, over 240 months after settling, unemployment stays within 1 percentage point, and prices, debts and savings, compared with income, show no lasting drift (limits are `ASSUMPTION`) |
+| REQ-75 | **Return:** after a small temporary change, the economy comes back near where it was. If it does not, this is reported as a result |
+| REQ-76 | The walkthrough of three families can be repeated in the simulator and gives the same numbers |
+
+### 1.9 Results
+
+| ID | Requirement |
+|---|---|
+| REQ-80 | For the whole economy, every month: unemployment, people in retraining, production, prices, wages, profits, taxes, government debt |
+| REQ-81 | For people: income, wealth and hardship, by profession, by age, by wealth group, and by the mix of professions in the household |
+| REQ-82 | Inequality of income and of wealth |
+| REQ-83 | Follow chosen households month by month, as in the walkthrough, to tell their story |
+| REQ-84 | Real purchasing power: what the income can buy, not only its amount |
+| REQ-85 | Save the results with the description, settings, seed and program version that made them |
+
+### 1.10 Trusting a conclusion
+
+The model has many settings, so almost any result can be produced by choosing them. This chapter exists for that reason.
+
+| ID | Requirement |
+|---|---|
+| REQ-90 | Every result is a range over many seeds |
+| REQ-91 | A sensitivity run changes the settings within their ranges and shows which ones move the result most |
+| REQ-92 | A conclusion is reported with **how often it holds**: in what share of the tested settings |
+| REQ-93 | Two settings are always examined: how easily new firms open, and how concentrated ownership is |
+
+### 1.11 Not in stage 1
+
+Real professions, real data and any forecast. Also left out, with what it may distort: several banks (no competition or chain of bank failures),
+separations and remarriage, regions and commuting, work without pay, working part time by choice, and people leaving or entering the country.
+
+### 1.12 The program
+
+| ID | Requirement |
+|---|---|
+| REQ-95 | The simulation runs without any screen or chart; showing results is separate |
+| REQ-96 | 1,000 households over 240 months run in about a minute on an ordinary computer (`ASSUMPTION`), because conclusions need many runs |
 
 ## 2. Open questions
 
@@ -127,6 +254,7 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | **Section 0 (intent) and the data model are approved.** Items marked provisional or proposed are approved as a starting point, and are still to be checked while building | Owner: "I approve it" |
 | 2027-01-01 | Agreed: time passes for people (with a switch); ownership of firms at the start is one dial; new firms open after months of high profit or unmet demand; the cost of retraining is divided by a setting | Proposed by Claude, agreed by the owner (M1, M12, M16, M17) |
 | 2027-01-01 | What a household does when money runs out is provisional and adjustable; it must always balance | Owner: looks right but not sure; we will figure it out as we build |
 | 2027-01-01 | One step is one month | Proposed by Claude, confirmed by the owner: savings can run out within months, and a yearly step would hide it |

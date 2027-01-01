@@ -1,9 +1,7 @@
 # Data model
 
-> Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
-> central bank. Professions, moving between them, products, welfare rules
-> and the change: first draft. Order of events, beginnings and endings: first draft. Every open question has an agreed or provisional answer.
-> Tested by hand in the [walkthrough](walkthrough.md). **Needs the owner's approval before the full spec is written.**
+> Status: **APPROVED by the owner on 2027-01-01.** Parts marked *proposed* or *provisional* are approved as a starting point and are checked while building.
+> Tested by hand in the [walkthrough](walkthrough.md). A later change to this document needs the owner's agreement.
 
 ## 1. Picture
 

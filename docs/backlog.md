@@ -9,12 +9,12 @@
 | Deep research report in `docs/` | DONE |
 | Development method adapted and in the repo | DONE |
 | Interview | WIP |
-| Thin spec (spec section 0): draft written, waiting for approval | WIP |
+| Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
 | Data model: owner decides M1, M12, M16, M17 | DONE |
 | Data model: walk one family through a change, with numbers, and check the balance ([walkthrough](walkthrough.md)) | DONE |
-| Data model, approved by the owner | TODO |
-| Full spec, approved | TODO |
+| Data model, approved by the owner | DONE |
+| Full spec: first draft written, waiting for approval | WIP |
 | Epics and first sprint planned, approved | TODO |
 
 ## Later stages (not planned yet)

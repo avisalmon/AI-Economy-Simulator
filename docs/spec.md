@@ -68,6 +68,19 @@ A change may destroy jobs, create them, or move them. Prices may fall because co
 gain from cheaper goods or lose when their assets lose value. Unemployment, prices, growth and inequality are **results of the run, never
 settings**. For the AI use case the starting hypothesis is that work will **not** necessarily disappear; that too is only a hypothesis to test.
 
+### How good is good enough
+
+**Decided by the owner.** The model does not need to be an accurate copy of the world. It needs to be good enough to **estimate the influence of changes and shocks**.
+
+| It must | It does not have to |
+|---|---|
+| Show the direction of an effect, and roughly how large it is compared with other effects | Give the right number for a real country |
+| Show who is hit first, who later, and by which road | Contain everything that exists in an economy |
+| Compare two changes, or the same change under two conditions | Say what will happen, or when |
+| Say when an answer depends on a guess | Have no guesses |
+
+So a missing detail is a fault only if it could turn an answer around: change the direction, the order of who is hurt, or which of two changes is worse. Otherwise it is noted, and the model stays simple.
+
 ### The economy by itself: the government does not react
 
 **Decided by the owner.** We want to see how the **economy** responds to a change: people, firms, wages and prices. If the government also acted to help, we would measure the help and the economy together, and could not tell them apart.
@@ -664,6 +677,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-01 | The model does not need to describe the world accurately; it needs to be good enough to estimate the influence of changes and shocks | Owner's decision |
 | 2027-01-01 | The three tests of "ends well" (REQ-86): hardship, people with a job, and what the poorest fifth can buy | Owner: "Trust you. Go" |
 | 2027-01-01 | The start can correct only the mix of professions in the recipes, not their size; and other corrections listed in the [core example](core.md) | Found by working out the example |
 | 2027-01-01 | The core and the order of adding the other parts (1.10a) | Owner agreed with Claude's suggestion |

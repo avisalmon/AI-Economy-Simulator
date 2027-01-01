@@ -1,0 +1,4 @@
+# Everything for development: the runtime packages plus tests and linting.
+-r requirements.txt
+pytest>=8,<9
+ruff>=0.4,<1

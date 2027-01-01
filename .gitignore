@@ -1,0 +1,32 @@
+# Virtual environment: local only, ALWAYS named `env`. (`.env` below is a different thing.)
+env/
+.venv/
+venv/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# Restricted or large data, and run outputs. This repo is public.
+data/private/
+data/raw/
+outputs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs / temp
+*.log
+*.tmp

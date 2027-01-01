@@ -21,6 +21,17 @@ The initial focus is to compare existing economic models, notably agent-based mo
 - [Research intent (Hebrew, PDF)](docs/AI_Economy_Model_Intent_HE.pdf)
 - [Deep research prompt (Hebrew)](docs/AI_Economy_Deep_Research_Prompt_HE.txt)
 - [Deep research report (Hebrew)](docs/AI_Economy_Deep_Research_Report_HE.md)
+- [Spec](docs/spec.md), [data model](docs/data_model.md) and [backlog](docs/backlog.md)
+- [How we develop](docs/methodology.md)
+
+## Development setup
+
+The virtual environment stays on your computer in `env/`; only the requirements files are in git.
+
+```bash
+python3 -m venv env
+env/bin/python -m pip install -r requirements-dev.txt
+```
 
 ## Roadmap
 
@@ -31,6 +42,6 @@ The initial focus is to compare existing economic models, notably agent-based mo
 
 ## Project status
 
-Research definition and initial documentation. No calibrated model or economic forecasts are available yet.
+Spec phase: we are defining the simulator and there is no simulator code yet. No calibrated model or economic forecasts are available yet.
 
 [Project website](https://avisalmon.github.io/AI-Economy-Simulator/)

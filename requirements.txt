@@ -1,0 +1,2 @@
+# What the simulator needs to run. Add a package here first, then install from the file.
+# Empty on purpose: no simulator code yet (spec phase).

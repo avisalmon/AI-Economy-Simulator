@@ -43,7 +43,8 @@ So the labour market treats every employer the same way, even though their money
 
 ## 2. Agents
 
-Status words: **decided** (the owner said so), **proposed** (Claude's suggestion, not confirmed yet).
+Status words: **decided** (the owner said so), **proposed** (Claude's suggestion, not confirmed yet),
+**provisional** (good enough to build with, to be checked while building).
 
 ### Household: the shared wallet
 
@@ -501,6 +502,25 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 
 New loans, repayments and sales of assets are not income. They move between rows of the balance sheet in section 4.
 
+### When income does not cover needs
+
+**Provisional.** The owner: it looks right, but we are not sure, and will find out while building. So the order is a **setting of the run**, a list that can be
+rearranged, and not something fixed in the model. What is not provisional: every step must balance, so each one names the other side.
+
+| Order | The household | The other side |
+|---|---|---|
+| 1 | Cuts all extras | Firms sell less |
+| 2 | Uses savings | The bank owes it less |
+| 3 | Sells shares | Somebody must buy them, and at what price |
+| 4 | Borrows | The bank must agree; it gains a claim |
+| 5 | Sells a home: a rental first, its own last | Somebody must buy it; afterwards the household pays rent |
+| 6 | Cuts needs: counted as real hardship | Firms sell less |
+
+The pension stays locked. A household that cannot repay a loan makes a loss for the bank.
+
+**Selling needs a buyer.** If many households must sell in the same month, prices fall, and everyone who owns the same asset becomes poorer, including those
+whom the change did not touch. This is one more way for a change to spread.
+
 ### Two checks that the model must pass
 
 **Decided.** They are different, and passing one says nothing about the other.
@@ -571,7 +591,7 @@ _(What we do not model, and what that could distort.)_
 | M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets"? | ANSWERED: home, rental home, shares, pension |
-| M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
+| M5 | What does a household do first when money runs out? | PROVISIONAL: an order is written and can be rearranged; revisit when building |
 | M6 | Which taxes exist? Welfare is now a general rule; the taxes that pay for it are not chosen | OPEN |
 | M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
@@ -590,3 +610,4 @@ _(What we do not model, and what that could distort.)_
 | M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
 | M22 | How are home prices and rents set, and can new homes be built? | OPEN |
 | M23 | At what age do people retire, and does the pension belong to the adult or the household? | OPEN |
+| M24 | What happens when a household or firm must sell an asset and nobody wants to buy? | OPEN |

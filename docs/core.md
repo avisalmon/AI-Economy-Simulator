@@ -10,10 +10,10 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 
 | | Requirements |
 |---|---|
-| In the core | REQ-1 to 8, 10 to 14, 20, 21, 23 to 28, 30 to 48, 50 to 54, 56, 58, 60 to 62, 64, 65, 69 to 76, 79 to 86, 95 to 98, 110, 112 |
+| In the core | REQ-1 to 8, 10 to 14, 20, 21, 23 to 27, 30 to 48, 50 to 54, 56, 58, 60 to 62, 64, 65, 69 to 76, 79 to 86, 95 to 98, 110, 112, 113 |
 | In the core, in a simple form | REQ-32: nobody stops looking. REQ-34: no cost in money. REQ-45: what a firm cannot pay is not bought |
 | Before any conclusion, not for the first run | REQ-77, 78, 87 to 94, 99, 111 |
-| Off | REQ-15 to 19, 22, 29, 49, 55, 57, 59, 63, 66 to 68, and the central bank's rule in REQ-56 |
+| Off | REQ-15 to 19, 22, 28, 29, 49, 55, 57, 59, 63, 66 to 68, and the central bank's rule in REQ-56 |
 | Later, not part of the engine | REQ-100 to 109, the screen |
 
 ## 2. What the user gives
@@ -168,7 +168,7 @@ Each person has an age, experience, ability and partner of their own, and everyt
 
 In the economy above hardship was almost always zero: all families have savings of about 9 months of income. So one household in ten now starts close to the edge (section 2). The other results stay nearly the same. In hardship = misses more than 5% of its needs. 20 runs.
 
-**The bank does not lend for daily needs** (proposed, M39). With no change, about 14% of the poor families are in hardship in an average month, and hardly anybody else. What a change adds, in points of the **poor** families:
+**The bank does not lend to households** (owner's decision, M39). With no change, about 14% of the poor families are in hardship in an average month, and hardly anybody else. What a change adds, in points of the **poor** families:
 
 | Change | After 1 year | After 3 years | After 10 years |
 |---|---|---|---|
@@ -182,12 +182,12 @@ In the economy above hardship was almost always zero: all families have savings 
 - When X needs less work of A, hardship rises among couples of A+A and falls among B+B.
 - Whether it falls or rises for all families together **depends on `<COMPETITION>`**: with 1, prices fall and hardship falls; with 0 it is higher for years. So the answer is "undetermined" (REQ-111).
 
-**If the bank does lend for daily needs,** poor families live on loans for years. After a quarter of the machines is destroyed only 2% more of them are in hardship after 3 years, and 24% more after 10, when incomes are almost normal again. The loans hide the damage and move it to a time at which nobody would connect it with the earthquake.
+**Why not.** If the bank does lend for daily needs, poor families live on loans for years. After a quarter of the machines is destroyed only 2% more of them are in hardship after 3 years, and 24% more after 10, when incomes are almost normal again. The loans hide the damage and move it to a time at which nobody would connect it with the earthquake.
 
 **What this example cannot show**
 
 - After half of the machines were destroyed, prices and profits were still high after 10 years: the industry had not finished rebuilding. We did not check whether that is only slow, or stuck.
-- Small differences from the rules: loans of households were repaid over 60 months, and the version "without luck" of REQ-13 was not tried.
+- The version "without luck" of REQ-13 was not tried. In the large table of this section the bank still lent to households; they hardly used it.
 
 ## 7. The tests that come from this page
 

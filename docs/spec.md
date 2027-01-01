@@ -181,10 +181,10 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-20 | Income goes to the household's wallet | Adults' wages after tax and pension part, plus welfare and pensions of this month, plus dividends, rent and interest **received last month**, after tax. This is the only definition of income |
 | REQ-21 | Wanted spending | `surplus = income - needs - loans due`. `extras = use of savings * savings + tendency * surplus` when the surplus is not negative, and `use of savings * savings + surplus` when it is; never below 0. `savings` here leaves out what was already counted as income. Wanted spending = needs + extras. With `<RICHER SAVE MORE>`, `tendency` is divided by `1 + <RICHER SAVE MORE> * surplus / needs`. Loans are subtracted **once**, here |
 | REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)`. Worry counts only what savings cannot cover |
-| REQ-23 | Short of money | Step 7 of the month, before anything is bought: the list of the data model is followed line by line, one round over all households per line, and the money arrives at once. Needs are cut only by who is still short at the end of the list |
+| REQ-23 | Short of money | Step 7 of the month, before anything is bought: the list of the data model is followed line by line, one round over all households per line, and the money arrives at once. Needs are cut only by who is still short at the end of the list In the core the list is short: extras, savings, needs |
 | REQ-24 | Choosing products | For each product: the need, `necessity * normal amount` in units, is bought first. What is left buys extras in the proportions `(1 - necessity) * normal amount * (price / first price)^(-<reaction to price>)`, in units. Extras may go above the normal amount |
 | REQ-26 | Necessity scale | Every product has a necessity from 0 (luxury) to 1 (necessity). When even the needs cannot be paid, the least necessary is given up first |
-| REQ-28 | Loans in the budget | For households; firms follow REQ-50. `payment = interest of the month + loan left / months left`, paid after needs and before extras. A new loan has `<LOAN TERM>` months. Interest on a loan is paid **only** here, and what is not paid is added to the loan. Each loan is a record of its own with a purpose. After `<MISSED LIMIT>` missed payments the loan is treated as unpaid |
+| REQ-28 | Loans in the budget | For households; firms follow REQ-50. `payment = interest of the month + loan left / months left`, paid after needs and before extras. A new loan has `<LOAN TERM>` months. Interest on a loan is paid **only** here, and what is not paid is added to the loan. Each loan is a record of its own with a purpose. After `<MISSED LIMIT>` missed payments the loan is treated as unpaid In the core households have no loans, so `loans due` is 0 |
 | REQ-29 | Education | Schooling is a product, by default with necessity 1 for children. Each month at school adds up to 1/12 of a year, in proportion to what is bought; formulas in the data model |
 | REQ-27 | Needs are quantities | The cost of needs is calculated at this month's prices, so a more expensive necessity raises it. The owner of a home pays its repair together with the needs: `<HOME WEAR>` of the home's size, in units of the product homes are made of |
 | REQ-25 | Hardship is counted | A household is in hardship in any month in which its needs are not covered A household is counted as in hardship in a month in which it misses **more than 5%** of its needs (`ASSUMPTION`), and how much is missing is shown beside it. Otherwise a family that lacks one coin counts like a hungry one |
@@ -223,7 +223,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 | ID | Requirement | Rule |
 |---|---|---|
-| REQ-50 | Loans | Firms carry a normal loan that they keep renewing: `<LOAN SHARE>` of the value of their machines, reached 1/24 of the way each month. So the bank has work and capital in calm times too. In step 4 a firm borrows `wages + materials + machines - cash`, when that is more than 0; the same 1/24 a month brings it back later. Households ask in step 7. Given if the payments stay below `<DEBT SERVICE LIMIT>` of income, **counting for a household only income that lasts at least a year**, and the bank's capital stays above `<BANK MINIMUM>` of its loans. Government debt is bought by the bank without a limit in stage 1 |
+| REQ-50 | Loans | Firms carry a normal loan that they keep renewing: `<LOAN SHARE>` of the value of their machines, reached 1/24 of the way each month. So the bank has work and capital in calm times too. In step 4 a firm borrows `wages + materials + machines - cash`, when that is more than 0; the same 1/24 a month brings it back later. Households ask in step 7. Given if the payments stay below `<DEBT SERVICE LIMIT>` of income, **counting for a household only income that lasts at least a year**, and the bank's capital stays above `<BANK MINIMUM>` of its loans. Government debt is bought by the bank without a limit in stage 1 **In the core the bank does not lend to households** (owner's decision): loans for daily needs hide hardship for years. Loans of households return together with homes, and then a loan for daily needs is an option |
 | REQ-51 | Unpaid loans | The bank takes the loss from its own capital |
 | REQ-110 | The bank pays out | All its profit after tax and losses, plus a tenth of its capital above `<BANK MINIMUM> + <BANK TARGET>` of its loans, never below 0 |
 | REQ-52 | Taxes | Four rates. **Wages:** on the whole wage; welfare and pensions are not taxed. **Profits:** of firms and the bank. **Purchases:** on goods households buy, home repairs included; not on rent, and not on what the government or firms buy. **Income from assets:** dividends, rent and interest of households. `Needs` always include the tax on purchases |
@@ -359,7 +359,7 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 
 | In the core | Not in the core, and what stands in its place |
 |---|---|
-| Households with working-age adults and children, needs, savings, loans, spending profile | Caution: off. Retired people and pensions: none |
+| Households with working-age adults and children, needs, savings, spending profile | Loans of households: none. Caution: off. Retired people and pensions: none |
 | Professions, experience, learning ability, the movement table, retraining | Retraining costs **only time**, no money. Education: the same for every adult. Future professions: none. People who stop looking: off |
 | One firm per product, with machines, stock, a normal loan, and owners who receive dividends | Trade in shares and new shares: none |
 | The bank, with capital and interest at a fixed base rate | Central bank and reserves: nothing to do |
@@ -375,7 +375,7 @@ Then the rest is switched on, one at a time, in this order (**decided**):
 3. Future professions
 4. Caution
 5. Firms that use more people when pay falls (REQ-49)
-6. Homes, rent and trade in homes, and then trade in shares
+6. Homes, rent, loans of households and trade in homes, and then trade in shares
 7. The outside world, the central bank's rule, and compulsory service
 
 **The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement, and passing of time is the first part to be added.
@@ -681,6 +681,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | In the core the bank does not lend to households | Owner agreed with Claude's suggestion |
 | 2027-01-02 | One household in ten starts close to the edge | Owner agreed with Claude's suggestion |
 | 2027-01-02 | In hardship = misses more than 5% of its needs | Claude's proposal, not confirmed |
 | 2027-01-01 | A simpler core: retraining costs only time; no homes, rent, retired people or pensions | Owner agreed, after the review of the core |

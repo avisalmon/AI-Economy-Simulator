@@ -127,6 +127,8 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | A household can own four kinds of assets: its home, a rental home, shares, and a pension | Proposed by Claude, confirmed by the owner |
+| 2027-01-01 | The model must pass two separate checks: balance (exact, every period) and stability (no change means it settles) | Owner: we must be able to calculate and stabilize it, with all the connections balanced |
 | 2027-01-01 | A product is described by what it takes to make a unit, and by how people want it | Claude's proposal, accepted by the owner |
 | 2027-01-01 | Unknown future professions are ordinary professions with abstract names and abstract moving costs | Owner: it does not change the model, and we do not need to know what they are |
 | 2027-01-01 | Define the elements of the model first. How to start and what to simplify is discussed later | Owner |

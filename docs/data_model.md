@@ -53,13 +53,34 @@ One or more adults, and any number of children. Everything that is shared is her
 |---|---|---|---|---|
 | members | list of Person | | Who belongs to it | decided |
 | savings | stock | money | Cash that can be used at once | decided |
-| assets | stock | money | Things owned that bring in income; details open | decided |
+| assets | list | money | What it owns: home, rental home, shares, pension; see below | decided |
 | debt | stock | money | What it owes | decided |
 | spending profile | attributes | | How much it tends to spend beyond its needs; see below | decided; form proposed |
 
 Calculated, never stored: **household income** = wages of its adults + income from assets + allowances and benefits − taxes.
 **Household needs** = the sum of the needs of its members, plus what is shared, such as housing.
-**Net wealth** = savings + assets − debt.
+**Net wealth** = savings + value of all assets − debt.
+
+### Assets: what a household can own
+
+The list of four is **decided**. The details are **proposed**. Cash in the bank is not here; it is already counted as savings.
+
+| Asset | Brings in | Value moves with | How fast it becomes cash |
+|---|---|---|---|
+| Home it lives in | No money, but it saves rent | Home prices | Slow |
+| Home it rents out | Rent, paid by another household | Home prices and rents | Slow |
+| Shares in firms and the bank | Dividends | Profits | Quick |
+| Pension | Nothing until retirement, then a regular payment | The shares and savings the pension fund holds | Locked until retirement |
+
+- A rise in the value of an asset is not income. It becomes cash only when the asset is sold.
+- The same change can hurt a household's wage and help its shares or pension.
+- A household that owns no home pays rent, so rent is one of its needs.
+
+### Pension fund
+
+Follows from having pensions: somebody must hold them (**proposed**). It collects contributions from wages, invests them in shares and deposits, and pays
+people who have retired. It owns nothing for itself: all it holds, it owes to households. This is how people who never bought a share still own part of the
+firms.
 
 ### Person: an individual
 
@@ -435,17 +456,18 @@ Rule 4 means a change can affect the economy **before** anyone loses a job: if m
 
 **Proposed.** `+` is owned, `−` is owed. Every financial row adds up to zero, because every debt is somebody's asset.
 
-| | Households | Firms | Bank | Government | Central bank | Outside world | Sum |
-|---|---|---|---|---|---|---|---|
-| Deposits | + | + | − | | | + | 0 |
-| Loans | − | − | + | | | | 0 |
-| Government debt | | | + | − | + | | 0 |
-| Government's account | | | | + | − | | 0 |
-| Reserves | | | + | | − | | 0 |
-| Shares in firms and the bank | + | − | − | | | + | 0 |
-| Goods in stock | | + | | | | | real |
-| Capital (machines, buildings) | | + | + | + | | | real |
-| Homes | + | | | | | | real |
+| | Households | Firms | Bank | Pension fund | Government | Central bank | Outside world | Sum |
+|---|---|---|---|---|---|---|---|---|
+| Deposits | + | + | − | + | | | + | 0 |
+| Loans | − | − | + | | | | | 0 |
+| Government debt | | | + | | − | + | | 0 |
+| Government's account | | | | | + | − | | 0 |
+| Reserves | | | + | | | − | | 0 |
+| Shares in firms and the bank | + | − | − | + | | | + | 0 |
+| Pension rights | + | | | − | | | | 0 |
+| Goods in stock | | + | | | | | | real |
+| Capital (machines, buildings) | | + | + | | + | | | real |
+| Homes, lived in or rented out | + | | | | | | | real |
 
 Public services belong to the government's column. The outside world's balance is shown here as a deposit; if we export more than we import for long enough it
 becomes negative, meaning that the outside world owes us.
@@ -462,9 +484,12 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Purchases | Households, government | Firms |
 | Materials | Firms | Other firms |
 | Investment in capital | Firms, bank | Firms that make it |
-| Dividends | Firms, bank | Owner households |
+| Dividends | Firms, bank | Owner households, pension fund |
+| Rent | Households that rent | Households that own the home |
+| Pension contributions | Households, from wages | Pension fund |
+| Pension payments | Pension fund | Retired households |
 | Interest on loans | Households, firms | Bank |
-| Interest on deposits | Bank | Households, firms |
+| Interest on deposits | Bank | Households, firms, pension fund |
 | Interest on government debt | Government | Bank, central bank |
 | Interest on reserves | Central bank | Bank |
 | Taxes | Households, firms, bank | Government |
@@ -475,6 +500,34 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Dividends to foreign owners | Firms | Outside world |
 
 New loans, repayments and sales of assets are not income. They move between rows of the balance sheet in section 4.
+
+### Two checks that the model must pass
+
+**Decided.** They are different, and passing one says nothing about the other.
+
+| | Balance | Stability |
+|---|---|---|
+| Question | Does money appear or disappear? | With no change, does the economy settle and stay there? |
+| How strict | Exact, every period, for every run. A run that fails stops | Within limits that the spec will set |
+| Fails when | A payment has no receiver, or a debt has no owner | Prices, unemployment or savings run away, or the economy shrinks to nothing |
+
+**Balance in three rules (proposed form):**
+
+1. Every payment leaves one wallet and enters another.
+2. Every financial row in section 4 adds up to zero.
+3. Each stock at the end = the stock at the start + what came in − what went out + change in value.
+
+**What stability needs (proposed form).** When somebody spends less than they earn, somebody else must spend more than they earn; otherwise firms cannot sell
+what they make, and the economy shrinks. Written for the whole economy:
+
+```
+private saving = investment + (government spending - taxes) + (exports - imports)
+```
+
+This always holds as accounting. The question for stability is whether it holds at a level where people have work, and whether the economy returns
+there after a small push. We will look for a starting state in which every stock stays constant, or grows at one common rate, and begin each run from it.
+
+**Neither check shows that the model describes the real world.** That needs real data, which is stage 2.
 
 ## 6. What changes when
 
@@ -499,14 +552,14 @@ _(What we do not model, and what that could distort.)_
 | M1 | Do children grow up, become adults and enter the labour market during a run? It matters over 10-20 years | OPEN |
 | M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
-| M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
+| M4 | What exactly are "assets"? | ANSWERED: home, rental home, shares, pension |
 | M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
 | M6 | Which taxes exist? Welfare is now a general rule; the taxes that pay for it are not chosen | OPEN |
 | M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
 | M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
-| M11 | Can a pension fund own firms? Foreign owners are now part of the outside world | OPEN |
+| M11 | Who owns firms? | DRAFTED: households, the pension fund and the outside world |
 | M12 | Which households own shares at the start, and how concentrated is it? This decides who gains when profits rise | OPEN |
 | M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
 | M14 | Who lends to the government when it spends more than it collects? | OPEN |
@@ -517,3 +570,5 @@ _(What we do not model, and what that could distort.)_
 | M19 | Do new professions appear only when the user says so, or can the model also create them, for example when many people are free and firms have money? | OPEN |
 | M20 | Do people in retraining count as unemployed? | OPEN |
 | M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
+| M22 | How are home prices and rents set, and can new homes be built? | OPEN |
+| M23 | At what age do people retire, and does the pension belong to the adult or the household? | OPEN |

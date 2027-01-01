@@ -66,7 +66,7 @@ These are strong defaults. An exception is written down when it is made.
 
 1. **Accounting always balances.** Every flow of money leaves one agent and reaches another. Every debt is somebody's asset.
    Checked in every period, in the code and in the tests. A run that fails the check stops; it is never "corrected" silently.
-2. **Same seed, same result.** All randomness comes from one seeded generator passed in, never from global state.
+2. **Same seed, same result.** All randomness comes from the seed, never from global state. Each draw depends on seed, month, person and purpose, so one change does not reshuffle the rest.
    Each run saves its seed, parameters and code version next to its results.
 3. **The baseline comes first.** With no change introduced, the economy must stay stable, within limits set in the spec.
    No result of a change is reported before this passes; otherwise we would be measuring the model's own drift.
@@ -118,3 +118,5 @@ Chosen because they apply here. The number is the mistake number in the original
   scenarios. (2027-01-01: the first draft of the intent was built around AI; the owner wanted a model of change in general.)
 - **Balanced money can still be nonsense.** Physical things need their own check: goods sold, hours worked, homes lived in. (2027-01-01: the first
   walkthrough balanced to the last digit while the firm sold goods it had never made.)
+- **Write the rule you tested.** (2027-01-01: a tax rule was tested in one form and written in the spec in another that sounds the same; the written one was unstable twice as often.) Copy the formula, not its description.
+- **A rule that brings stability can decide the answer.** (2027-01-01: "normal" levels made the economy stable, and also made unemployment return to its old level in every case.) After each fix ask: what can no longer happen?

@@ -135,21 +135,26 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-10 | Create the people and households from the population description, using the matching table. The number of people in each profession comes out as requested |
 | REQ-11 | Draw personal numbers (spending, caution, learning ability) from distributions the user gives |
 | REQ-12 | Divide shares in firms between households by one concentration setting, from equal to very concentrated |
-| REQ-13 | Find the start: first solve the average economy on paper (one page of equations in which nothing changes), spread it over the people, then let it run. **Settled** means the limits of REQ-74 hold for 24 months in a row, within 600 months; otherwise stop and name what drifts |
+| REQ-13 | Find the start: solve the average economy (one page of equations in which nothing changes, for the given recipes), spread it over the people, and let it run. The version **without luck** must settle first. **Settled:** over 120 months the yearly averages of the measures in REQ-74 have no trend larger than its limits. If not settled within 600 months, stop and name what drifts. A settled economy is saved and used again for every change |
 | REQ-14 | Give each person a learning ability and an education. By default they are independent of family and wealth; links are settings |
+| REQ-15 | Time passes (can be switched off): people age; at `<ADULT AGE>` a child becomes an adult and chooses a profession by the rule of REQ-33 among those its education allows |
+| REQ-16 | New adults form households by the matching table |
+| REQ-17 | Births: as many as deaths, to households with an adult of the right age, at random |
+| REQ-18 | Retirement at the end of working life: work stops and the pension begins |
+| REQ-19 | Death by a chance that grows with age; what is left goes as in the data model, section 7 |
 
 ### 1.3 Households
 
 | ID | Requirement | Rule |
 |---|---|---|
 | REQ-20 | Income goes to the household's wallet | Sum over adults of wages after tax and pension, plus welfare, pensions, rent and dividends |
-| REQ-21 | Spending | `needs + tendency * (income - needs) + use_of_savings * savings` when income covers needs; otherwise `max(needs, income + use_of_savings * savings)`, as far as savings reach. Income includes last month's dividends |
-| REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)` |
+| REQ-21 | Wanted spending | `needs + tendency * (income - needs - loans due) + use_of_savings * savings` when that income is enough; otherwise `max(needs, income + use_of_savings * savings)`. The tendency may fall as income rises by `<RICHER SAVE MORE>`. Income includes last month's dividends. **Paid** is never more than the money at hand; the order is in the data model |
+| REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)`. Worry counts only what savings cannot cover |
 | REQ-23 | Short of money | Follows the list of steps in the settings (data model, section 5) |
 | REQ-24 | Choosing products | For each product: the need, `necessity * normal amount` in units, is bought first. What is left buys extras in the proportions `(1 - necessity) * normal amount * (price / first price)^(-<reaction to price>)`, in units. Extras may go above the normal amount |
 | REQ-26 | Necessity scale | Every product has a necessity from 0 (luxury) to 1 (necessity). When even the needs cannot be paid, the least necessary is given up first |
-| REQ-28 | Loans in the budget | Interest and repayment are due every month, after needs and before extras. A missed payment is recorded, and after `<MONTHS>` of them the loan is treated as unpaid |
-| REQ-29 | A child's education | Grows with age and with what the household and the government spend on it |
+| REQ-28 | Loans in the budget | `payment = interest + loan / <LOAN TERM>`, due every month after needs and before extras. After `<MISSED LIMIT>` missed payments the loan is treated as unpaid |
+| REQ-29 | Education | Grows by up to one year per year at school, in proportion to what is spent; formulas in the data model |
 | REQ-27 | Needs are quantities | The cost of needs is calculated at this month's prices, so a more expensive necessity raises it |
 | REQ-25 | Hardship is counted | A household is in hardship in any month in which its needs are not covered |
 
@@ -160,39 +165,42 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-30 | How much work is needed | The production that is really possible (plan, machines, materials) × hours per unit for each profession, counted as beginner hours. People cover it according to their level (REQ-38) |
 | REQ-31 | Fewer or more jobs | The firm moves towards the hours it needs, by at most `<MAX SHARE>` a month and at least one person. Working hours stay full: it dismisses, it does not cut everybody's hours. First it does not replace people who leave. Then it dismisses at random, without regard to experience. New capacity has no limit on hiring |
 | REQ-37 | Normal movement | Every month a share `<QUIT RATE>` leave their job, also in calm times, and an application succeeds with a chance below 1 |
-| REQ-38 | Experience | At the start, experience is spread evenly from 0 to a full working life in every profession. `level = 1 + min(1, experience in this profession / working life)`. Wage = going wage × level, and work done = level. A new profession starts at level 1, and coming back to an old one keeps its experience |
-| REQ-32 | Applying | A person looking for work applies to jobs in professions they can do, better paid first. When there are not enough jobs, the order is drawn at random, without regard to experience |
-| REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work, a person compares: `chance of a job * new wage at level 1, rising with experience * months left to work` against staying and the cost. `chance = min(1, open jobs / (seekers + people already training for it))`. They go only if the other income and savings cover needs until the end. Partners do not start in the same month |
-| REQ-34 | Cost of a move | From the movement table, or from missing skills: `time = <MONTHS PER SKILL> * missing skill / adaptability`. Adaptability comes from learning ability, education and age |
-| REQ-35 | Wages | For each profession: `change = <SPEED> * (open jobs per seeker - normal)`, within limits. The same speed up and down, as tested; slower downwards is a setting. Normal is taken from the settled economy. Everyone in a job follows the going wage |
+| REQ-38 | Experience | At the start, experience is spread evenly from 0 to a full working life in every profession. `level = 1 + min(1, experience in this profession / working life)`. Wage = going wage × level, and work done = level. In a new profession, years count by how close the skills are (M32). Coming back to an old one keeps its experience |
+| REQ-32 | Applying | Each person looking sends one application a month, to an open job in a profession they have the skills for, better paid ones with a higher chance. Among applicants one is chosen at random. After `<GIVE UP>` months a person may stop looking, and looks again when the household is short of money |
+| REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work a person compares, over the months left to work: `move = success * share employed there * expected wages there - cost - income lost while training` with `stay = share employed here * expected wages here`. `share employed = p / (p + <QUIT RATE>)`, where p = open jobs / (seekers + people training for it), at most 1. They go if moving is better and the household can cover needs until the end. One partner at a time |
+| REQ-39 | Benefit while retraining | A setting, on by default: a person who retrains keeps the unemployment benefit. With it off, people without savings cannot retrain, and the result must say so |
+| REQ-34 | Cost of a move | From the movement table, or from missing skills: `time = <MONTHS PER SKILL> * missing skill / adaptability`, `success = 1 - <FAIL RATE> * missing skill`. Missing skill is the sum over the skills asked for. Who fails has lost the time and money, and looks for work in the old profession |
+| REQ-35 | Wages | For each profession: `change = <WAGE SPEED> * (open jobs per seeker - usual)`, within `<WAGE LIMIT>` a month; fewer than one seeker counts as one. `usual` slowly follows the real value, over `<HABIT>` months, so unemployment may settle at a new level. A future profession starts with the average of all. A wage never falls below `<WAGE FLOOR>` of the average going wage |
 | REQ-36 | Nobody works more than full time, and nobody has two full jobs | |
 
 ### 1.5 Firms
 
 | ID | Requirement | Rule |
 |---|---|---|
-| REQ-40 | Expected demand | `expected = expected + <SPEED> * (last month's demand - expected)`. Demand includes what people wanted and could not get |
-| REQ-41 | Production | Plan = expected demand + `<SHARE>` of (wanted stock − stock). Actual = the smallest of: plan, what the workers can make, what the machines can make, what the materials allow, added over the recipes in use |
-| REQ-42 | Price | A result, never set except for its first value. `price = last price + <COMPETITION> * (cost per unit * (1 + normal margin) - last price)`, then a small step by how far stock is from the wanted stock; no step when they are close. Cost per unit = wages + materials + wear of machines. Never below cost for more than `<MONTHS>` |
-| REQ-47 | Competition: how fast a change in cost reaches the price | One number per industry. Near 0 the firm keeps a saving for years; near 1 buyers get it within a month. It must be above 0: at 0 the test economy collapsed |
-| REQ-43 | Investment | Replaces machines that wear out; rebuilds machines that were destroyed when the demand is still there; adds machines when they are nearly fully used for `<MONTHS>` |
-| REQ-44 | Profit | Defined in the data model, section 5. After tax and loan payments `<SHARE>` is paid to the owners, and also whatever cash is above a buffer of `<MONTHS>` of costs |
-| REQ-45 | New capacity and new products | After `<MONTHS>` of profit above `<LEVEL>`, or of unmet demand above `<LEVEL>`, the industry grows. A product nobody makes yet can start when people want it. Paid for by households with spare money, and by the bank |
-| REQ-46 | Shrinking | An industry that cannot pay, even with a loan, closes the part it cannot carry; that part is divided as in the data model, section 7 |
+| REQ-40 | Expected demand | `expected = expected + <DEMAND SPEED> * (last month's demand - expected)`. Demand includes what people wanted, could pay for, and could not get |
+| REQ-41 | Production | Plan = expected demand + `<STOCK CORRECTION>` of (`<WANTED STOCK>` − stock). Actual = the smallest of: plan, what the workers can make, what the machines can make, what the materials allow, added over the recipes in use |
+| REQ-42 | Price | A result, never set except for its first value: `price = cost per unit * (1 + margin)`. Cost per unit is at **normal hours**: hours in the recipe × going wage + materials + wear, so a fall in sales does not by itself raise the price |
+| REQ-47 | Margin | A result with no normal value to return to. When cost changes, a share `<COMPETITION>` reaches the price and the rest goes into the margin. It rises by a step when goods are short and falls when they are left over; the step for a shortage is a setting of its own, `<SHORTAGE STEP>`, and can be large. Above `<BARRIER>` it is pressed down by new capacity. Never below `<LOWEST MARGIN>` |
+| REQ-43 | Investment | Replaces worn or destroyed machines only if they are needed for expected demand. So an industry can also shrink quietly |
+| REQ-44 | Profit | Defined in the data model, section 5. After tax and loan payments `<PAYOUT>` is paid to the owners, and part of the cash above `<CASH BUFFER>` months of costs |
+| REQ-45 | New capacity and new products | When machines are nearly fully used **and** the margin is above the barrier, machines grow a little every month, in proportion to both, at most `<GROWTH LIMIT>`. A product nobody makes yet can start when its normal amount becomes more than 0. Paid for by households with spare money, and by the bank |
+| REQ-46 | Shrinking | An industry that cannot pay, even with a loan, closes the part it cannot carry. The rest stays responsible for the debt (data model, section 7) |
 | REQ-48 | New technology | A new recipe, used automatically along a curve, or only if the firm finds it cheaper; the user chooses. The old recipe goes on until the new one has people |
 
 ### 1.6 Bank, government, pension fund, central bank, outside world
 
 | ID | Requirement | Rule |
 |---|---|---|
-| REQ-50 | Loans | Asked for before wages are due. Given if the borrower's payments stay below `<SHARE>` of income, and the bank's own capital stays above `<SHARE>` of its loans |
+| REQ-50 | Loans | Asked for before wages are due. Given if the payments stay below `<DEBT SERVICE LIMIT>` of income (for a firm: of last year's sales less wages and materials), and the bank's own capital stays above `<BANK MINIMUM>` of its loans |
 | REQ-51 | Unpaid loans | The bank takes the loss from its own capital |
 | REQ-52 | Taxes | Four rates: wages, profits, purchases, income from assets |
 | REQ-53 | Welfare | A list of general rules: condition, amount, duration |
-| REQ-54 | Government debt | Taxes move a little up when debt is above the goal and a little down when it is below, never by more than `<STEP>` a month. The goal is a fixed amount of money, and is the anchor of the price level |
-| REQ-55 | Pension fund | Takes contributions, holds shares and deposits, and pays retired people |
+| REQ-54 | Government debt | `target = user's rate * (1 + <DEBT STRENGTH> * (debt - goal) / goal)` for all four taxes alike, and each month the rate covers `<TAX SPEED>` of the way to it. The goal is a fixed amount of money, and anchors prices. The user's rate is a cause; the rate really paid is a result. This rule can deepen a slump, so it is always examined (REQ-93) |
+| REQ-55 | Pension fund | `<PENSION PART>` of each wage goes to the adult's own account. The fund holds shares and deposits, and every account gains and loses with them. In retirement an account pays itself out evenly over the expected years left |
 | REQ-56 | Interest rate | Fixed, or by the central bank's rule if that option is on |
 | REQ-57 | Outside world, optional | Buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
+| REQ-58 | Government as buyer and employer | Each month it buys fixed amounts of each product and employs fixed numbers in each profession, set by the user; they do not react by themselves. It pays its share of needs (M7) |
+| REQ-59 | Compulsory service, optional | A share of new adults serves `<SERVICE MONTHS>` at a fixed pay before entering work |
 
 ### 1.7 The change
 
@@ -202,6 +210,17 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
+
+### 1.7b Months, shortage, homes and shares
+
+| ID | Requirement |
+|---|---|
+| REQ-64 | Every month follows the twelve steps of the data model, section 6, and each rule runs only in its step |
+| REQ-65 | When goods are short, needs are served first, then all others in the same proportion |
+| REQ-66 | Homes: each month the price moves by at most `<HOME STEP>`, up when more households want to buy than to sell. Who wants to buy: a household that rents and can pay the first part from savings. Rent follows the price slowly. Homes wear and are repaired |
+| REQ-67 | Shares: the price is `<YEARS OF PROFIT>` × the average yearly profit of the last 3 years per share, lower by a step when nobody buys. Who buys: households with savings above `<SPARE MONEY>` months of needs, and the pension fund |
+| REQ-68 | Trade in homes and shares can be switched off: then nobody buys or sells, and who is short goes on to the next step of its list |
+
 
 ### 1.7a What influences what
 
@@ -235,8 +254,9 @@ flowchart TD
 |---|---|---|
 | Spending | Fewer jobs, less income, less spending, fewer sales, fewer jobs | Makes a change bigger |
 | Price | Fewer sales, goods left over, lower price, people can buy more | Calms it down |
-| Cost | Cheaper to make, lower price if it is passed on, people buy more, more production | Calms it down; depends on competition |
+| Cost | Cheaper to make, lower price if it is passed on, people buy more, more production | Calms it down; depends on competition and the barrier |
 | Profit | Higher profit, then either richer owners or new capacity that hires | Either way |
+| Taxes | Jobs lost, debt above its goal, higher taxes, less spending. And the other way in good times | Holds prices in the long run, but can make a slump deeper |
 | Education, slow | A poor household spends less on its children, they can enter fewer professions, and earn less | Makes a change last into the next generation |
 | Moving | Jobs lost in one profession, people retrain, shortage elsewhere is filled | Calms it down, slowly |
 | Worry, optional | Jobs lost nearby, people spend less before anything happened to them | Makes a change bigger |
@@ -251,9 +271,9 @@ Whether the economy settles depends on which loops are stronger. This is why the
 | REQ-71 | **Things balance** every month: goods, homes, machines, hours and people |
 | REQ-72 | The same description and seed give exactly the same result. Each random draw depends on seed, month, person and purpose, so a change does not reshuffle the luck of others |
 | REQ-73 | A change of size zero gives exactly the run without a change |
-| REQ-74 | **Stability:** with no change, for 240 months after settling and for each of 30 seeds, unemployment stays within 1 percentage point, and the yearly averages of the price level, production, and debt and savings compared with income stay within 2% of the first year. The level itself must also be acceptable, for example unemployment below 10% (all `ASSUMPTION`) |
-| REQ-75 | **Return:** after demand falls by 10% for 3 months, every main measure is within 2% of the run without the change after at most 60 months. If not, this is reported as a result (`ASSUMPTION`) |
-| REQ-76 | The three families of the walkthrough exist as a ready example. It fixes prices, wages and working hours as the walkthrough did, and gives its numbers to one decimal. With the normal rules it gives different numbers |
+| REQ-74 | **Stability:** with no change, over 240 months after settling. Without luck: every yearly average stays within 2% of the first, and unemployment within 1 point. With luck: the same for the average of 30 seeds; a single run may move more, because chance alone moves 1,000 households. Measured: price level (the cost of a fixed basket), production, wages by profession, and debts and savings compared with income. The level must also be acceptable: unemployment below 15% (all `ASSUMPTION`) |
+| REQ-75 | **Return:** households spend 10% less for 3 months. The average of 30 seeds is within 2% of the run without the change within `<RETURN LIMIT>` months, at first 120. If not, this is reported as a result |
+| REQ-76 | The first acceptance test is a **new small example that follows the normal rules**, worked out by hand before any code. The three families of the walkthrough stay as an explanation, not as a test |
 
 **How balance and stability are reached.** They are two different problems (discussed with the owner).
 
@@ -261,8 +281,8 @@ Whether the economy settles depends on which loops are stronger. This is why the
   node of a circuit.
 - **Stability has no formula, so it is found by trying.** First we look for the operating point: run the model again and again with no change until the flows stop
   moving. Then we test it: run on, and give it a small push.
-- **If it drifts,** a search may adjust a few chosen settings, such as the speed of the price rule, to make the drift smallest. It may adjust only settings the
-  user allowed, never turn a rule off, must also keep the return after a push, and it reports what it changed. Otherwise it could hide a mistake in the model by bending the numbers.
+- **If it drifts,** a search may adjust only the **starting values**. Speeds and strengths are never adjusted to make a run look stable, because that would also change the answers; they belong to the
+  sensitivity runs.
 
 ### 1.9 Results
 
@@ -283,16 +303,17 @@ The model has many settings, so almost any result can be produced by choosing th
 | ID | Requirement |
 |---|---|
 | REQ-90 | Every result is a range over many seeds |
-| REQ-91 | A sensitivity run changes the settings within their ranges and shows which ones move the result most |
+| REQ-91 | A sensitivity run changes the settings within their ranges (1.14) and shows which ones move the result most. The ranges are fixed by the owner before the first study, and a change of them is logged |
 | REQ-92 | A conclusion is a sentence written **before** the runs, for example "homes with A + A suffer more than homes with A + B". It is reported with how often it holds, in what share of the tested settings, and with how many settings were rejected because the economy did not settle |
-| REQ-93 | Three settings are always examined: how easily capacity grows, how concentrated ownership is, and the government's debt goal |
+| REQ-93 | Six settings are always examined, because they can decide the ending by themselves: how fast people get used to unemployment (`<HABIT>`), the barrier and competition (who keeps a saving), ownership, and the debt goal and its strength |
+| REQ-89 | If more than 20% of the tested settings do not settle, no conclusion is given; instead it is shown where in the range they fail |
 | REQ-94 | The user writes what they expect before a run, so that a surprise can be recognised |
 | REQ-99 | Each loop of 1.7a can be switched off, to see which one causes a result |
 
 ### 1.10a A suggested order, not decided
 
-Everything above stays in the model. Six of the ten reviewers suggested leaving some of it for later: buying and selling homes and shares, the outside world, the central bank's rule, and compulsory service. Each
-can be added after the core is stable. The owner has asked to finish the elements first, so this is only noted here.
+Everything above stays in the model. Some of it can be added after the core is stable: trade in homes and shares, the outside world, the central bank's rule, compulsory service, and births and schooling. The owner
+has asked to finish the elements first, so this is only noted here.
 
 ### 1.11 Not in stage 1
 
@@ -452,17 +473,19 @@ it is other people who spend.
 
 ![Money flows between households, firm and government before and after](images/ux-6-money.png)
 
-**"Is it always like this?"** The last and most important picture. This is no longer one story but a map of conditions: where firms open easily and ownership is
+**"Is it always like this?"** The last and most important picture. It shows one of the three tests of REQ-86, hardship; the real screen lets the user choose which. This is no longer one story but a map of conditions: where capacity grows easily and ownership is
 spread, it ends well; in the opposite corner it does not. Beside it, how often each conclusion holds.
 
 ![A grid of hardship by ownership and ease of opening firms, and how often conclusions hold](images/ux-7-conditions.png)
 
 **What the user should be able to say at the end:** not "AI causes unemployment", but *"in this economy, a change like this hurts mostly homes where both work in the same
-profession; whether it ends well depends on how easily firms open and on who owns them; and this held in most of the settings I tried."*
+profession; whether it ends well depends on how easily capacity grows and on who owns the firms; and this held in most of the settings I tried."*
 
 #### Rules for the screen
 
 - **Every number is beside the same number without the change.** A number alone says little.
+- **The normal view is a range, not a line:** the band over many runs is always shown, and the number of rejected settings beside it.
+- **The run without the change is a dashed gray line,** and blue is kept for the change. (The sketches do not follow this everywhere yet.)
 - **Assumptions are visible.** Settings marked `ASSUMPTION` look different, and a result says which ones it rests on.
 - **A result is never shown as a forecast.** The wording is "in this economy, with these settings".
 - **Families have stories, not only averages.** From any chart one can reach the households behind it.
@@ -490,6 +513,56 @@ profession; whether it ends well depends on how easily firms open and on who own
 | REQ-109 | The crowd view shows every household in any month, and a click opens its story |
 | REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership |
 
+### 1.14 Settings
+
+Every value and range is an `ASSUMPTION`, chosen by Claude as a first guess and not taken from data. The owner has not reviewed them. Values that describe one economy (recipes, normal amounts, tax rates, movement
+table) are in its own file and are not listed here.
+
+| Setting | Unit | First value | Range | Note |
+|---|---|---|---|---|
+| `<HABIT>` | months | 48 | 12-120 | How slowly the usual level of unemployment follows the real one |
+| `<WAGE SPEED>` | per month | 0.02 | 0.005-0.05 |  |
+| `<WAGE LIMIT>` | share per month | 0.005 | 0.002-0.01 |  |
+| `<WAGE FLOOR>` | share of the average going wage | 0.4 | 0.2-0.6 |  |
+| `<QUIT RATE>` | share per month | 0.02 | 0.01-0.03 |  |
+| `<MAX SHARE>` | share of jobs per month | 0.05 | 0.02-0.2 | Fastest dismissal |
+| `<PATIENCE>` | months | 6 | 3-12 |  |
+| `<GIVE UP>` | months | 24 | 12-60 |  |
+| `<MONTHS PER SKILL>` | months | 24 | 6-60 | For a whole missing skill at adaptability 1 |
+| `<FAIL RATE>` | share | 0.3 | 0-0.6 |  |
+| `<COMPETITION>` | share | 0.5 | 0-1 | Part of a change in cost that reaches the price at once |
+| `<BARRIER>` | share of cost | 0.25 | 0.1-0.5 |  |
+| `<LOWEST MARGIN>` | share of cost | 0.02 | 0-0.05 |  |
+| `<SHORTAGE STEP>` | share per month | 0.005 | 0.001-0.1 |  |
+| `<PAYBACK MONTHS>` | months | 24 | 6-60 | When the firm itself decides on a new recipe |
+| `<DEMAND SPEED>` | per month | 0.3 | 0.1-0.6 |  |
+| `<STOCK CORRECTION>` | share per month | 0.3 | 0.1-0.6 |  |
+| `<WANTED STOCK>` | months of demand | 0.5 | 0.2-1 |  |
+| `<GROWTH LIMIT>` | share of machines per month | 0.01 | 0.002-0.03 |  |
+| `<PAYOUT>` | share of profit | 0.7 | 0.3-1 |  |
+| `<CASH BUFFER>` | months of costs | 1 | 0.5-3 |  |
+| `<TENDENCY>` | share, average | 0.5 | 0.2-0.8 | Spread is set beside it |
+| `<USE OF SAVINGS>` | share per month | 0.025 | 0.0125-0.05 |  |
+| `<CAUTION>` | number, average | 0 (off) | 0-5 |  |
+| `<WORRY HORIZON>` | months | 6 | 3-24 |  |
+| `<LOAN TERM>` | months | 120 | 12-360 |  |
+| `<MISSED LIMIT>` | months | 6 | 3-12 |  |
+| `<DEBT SERVICE LIMIT>` | share of income | 0.35 | 0.2-0.5 |  |
+| `<BANK MINIMUM>` | share of loans | 0.08 | 0.04-0.15 |  |
+| `<BANK TARGET>` | share of loans | 0.12 | 0.06-0.2 |  |
+| `<DEBT STRENGTH>` | number | 0.9 | 0.2-2 | In the test: 0.2 of tax points at a rate of 0.236 |
+| `<TAX SPEED>` | share per month | 0.1 | 0.03-0.3 |  |
+| `<RICHER SAVE MORE>` | number | 0 | 0-0.5 |  |
+| `<EDUCATION BONUS>` | per year | 0.03 | 0-0.1 |  |
+| `<ADULT AGE>` | years | 22 | 18-26 |  |
+| `<WORKING LIFE>` | years | 40 | 35-50 |  |
+| `<PENSION PART>` | share of wage | 0.12 | 0-0.2 |  |
+| `<YEARS OF PROFIT>` | years | 12 | 5-25 |  |
+| `<SPARE MONEY>` | months of needs | 12 | 6-36 |  |
+| `<HOME STEP>` | share per month | 0.01 | 0.002-0.03 |  |
+| `<RETURN LIMIT>` | months | 120 | 60-240 |  |
+| `<SERVICE MONTHS>` | months | 0 (off) | 0-36 |  |
+
 ## 2. Open questions
 
 | # | Question | Status |
@@ -497,13 +570,15 @@ profession; whether it ends well depends on how easily firms open and on who own
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | ANSWERED: our own, in Python |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | ANSWERED: a month |
-| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances, and firms. Discussed and drafted, not confirmed: one bank, and a central bank as a policy rule | OPEN |
+| Q4 | Which parts of the economy are in the first version? | All are defined; the order of building is not decided (1.10a) |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
 ## 3. Decisions log
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |
+| 2027-01-01 | Second revision of the rules: wages, margin, tax rule, household budget, retraining, debts of an industry, order of the month, settings table | Written exactly as tested in a tiny model where a test was possible |
 | 2027-01-01 | Experience is spread evenly in every profession, and juniors are not a separate problem in the model. Dismissal is at random; a change cannot aim at a range of experience | Owner's decision |
 | 2027-01-01 | Experience is a linear scale: a senior costs twice as much as a beginner and is worth twice as much (M27). Replaces the proposal of separate junior and senior work | Owner's decision |
 | 2027-01-01 | One firm stands for a whole industry. Competition becomes a number per industry; a "new firm" becomes new capacity or a new product | Owner: each firm represents the whole |

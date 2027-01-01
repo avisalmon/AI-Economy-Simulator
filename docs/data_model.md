@@ -2,7 +2,7 @@
 
 > Status: **APPROVED by the owner on 2027-01-01.** Parts marked *proposed* or *provisional* are approved as a starting point and are checked while building.
 > Tested by hand in the [walkthrough](walkthrough.md). A later change to this document needs the owner's agreement.
-> Revised on 2027-01-01 after ten reviews ([reviews](reviews.md)) and the owner's feedback: one firm stands for a whole industry; learning ability and education were added.
+> Revised on 2027-01-01 with the owner's later decisions; they are listed in the decisions log of the spec.
 
 ## 1. Picture
 
@@ -119,6 +119,11 @@ adaptability    = learning ability * (1 + <EDUCATION BONUS> * education) * age f
 retraining time = <MONTHS PER SKILL> * missing skill / adaptability
 ```
 
+```
+education after one more school year = education + min(1, money spent on schooling / normal amount)      (M7 divides the cost)
+skill at the start of working life   = the level a profession asks for * min(1, education / education it asks for)
+```
+
 We say *learning ability* and not *intelligence*, because that is the only thing the number does. It is not a measure of a person's worth, and by itself it does not
 raise a wage: a wage comes from the work. It is an abstract number, not a test score.
 
@@ -163,8 +168,16 @@ very differently. This is behaviour, and it is drawn at random for each househol
 spending = needs + tendency * (income - needs) + use_of_savings * savings        when income covers the needs
 ```
 
-When income falls below the needs, the household keeps using savings in the same way as far as they reach, so that spending does not jump at the line:
-`spending = max(needs, income + use_of_savings * savings)`. If savings cannot cover the needs, the order of actions in M5 applies.
+When income does not cover the needs: `wanted = max(needs, income + use_of_savings * savings)`.
+
+**What is wanted is not always what can be paid.** Each month the household pays in this order, and stops when the money ends:
+
+```
+money   = income + savings + a loan, if the bank gives one
+1. needs            paid = min(needs, money)                 what is missing is hardship
+2. loans due        paid = min(payment due, money left)      what is missing is a missed payment
+3. extras           min(wanted - needs - loans due, money left), never below 0
+```
 
 **Income** here means this month's wages, benefits, pension and rent, and the dividends received last month. **Loan payments** come after needs and before extras. Extras may grow
 above the normal amount when there is money. The tendency may fall as income rises (`<RICHER SAVE MORE>`): without it, moving income from workers to owners
@@ -195,16 +208,16 @@ A household may cut its spending because it is worried, before anyone loses a jo
 | Field | Type | Meaning |
 |---|---|---|
 | caution | number, 0 or more, drawn at random per household | How strongly it cuts spending when worried. 0 means it does not react |
-| worry | calculated each period, 0 to 1 | The shortfall the household expects, as a share of its needs |
+| worry | calculated each month, 0 to 1 | The shortfall the household expects over `<WORRY HORIZON>` months that its savings cannot cover, as a share of its needs over those months |
 
 ```
-worry             = expected(needs not covered by income) / needs
+worry             = max(0, expected(needs not covered by income) * horizon - savings) / (needs * horizon)
 spending on top of needs = (the amount from the spending profile) * max(0, 1 - caution * worry)
 ```
 
 Needs themselves are never cut by worry. **With the option off, or caution 0, the result is exactly the spending profile above**; this is a test.
 
-Why the expected shortfall, and not simply the chance of losing a job: it gives the right order for couples. Invented numbers: each partner earns 10, needs
+Why the expected shortfall, and not simply the chance of losing a job: it gives the right order for couples. Invented numbers, for a couple with no savings: each partner earns 10, needs
 are 16, and each has a 10% chance of losing work. If the risks are independent the worry is 7.75%. If they always fall together it is 10%. With caution 5,
 the first couple cuts its extra spending by 39% and the second by 50%.
 
@@ -242,7 +255,8 @@ Abstract: A, B, C. The model never knows what it stands for. Fields are **propos
 |---|---|---|
 | name | text | Only a label |
 | skills required | list of (skill, level 0 to 1) | What the work demands. Skills are abstract too: skill 1, skill 2 |
-| going wage | money per month | What a beginner in this work is paid; moves with shortage and surplus. Experience multiplies it, see below |
+| going wage | money per month | What a beginner in this work is paid; moves with shortage and surplus. The user gives the first one, also for a future profession |
+| education asked for | years | Below it, the missing part must be learned first |
 | working life | years | From the first job to retirement, for example 40. The scale below rises over all of it |
 
 **Experience is one straight scale, and people are spread evenly along it (decided).** Somebody at the end of working life costs twice as much as a beginner and is worth twice as much, and everything
@@ -264,9 +278,11 @@ Example with a working life of 40 years and a going wage of 10:
 
 What follows from it:
 
-- **The average level in every profession is 1.5,** and it stays so: each year some retire at the top and the same number begin at the bottom.
+- **The average level in every profession starts at 1.5.** In calm times it stays near it: some retire at the top and the same number begin at the bottom. After many people change profession it is
+  lower for a time, and that is a real effect of the change.
 - **The firm does not care who does the work,** because a unit of work costs the same from everybody. So people are dismissed and hired **at random**, without regard to experience.
-- **The household does care.** Who changes profession starts again at level 1, so an experienced person loses up to half of the wage.
+- **The household does care.** Who moves to a distant profession starts again at level 1 and loses up to half of the wage. In a close one, part of
+  the experience counts (proposed): `years kept = years * (1 - missing skill / skill asked for)`. So an engineer who moves to another kind of engineering loses little.
 - **The model does not deal with junior and senior workers as a separate problem.** This is the owner's decision; see section 9.
 
 How much a profession is needed is not stored here. It comes from the firms, because each product needs a different mix of professions.
@@ -389,7 +405,7 @@ What is lost: winners and losers **inside** an industry. What is kept in other w
 
 | In the real world | In the model |
 |---|---|
-| Firms compete | A number per product, *competition*, from 0 to 1: how fast the price follows the cost (spec, REQ-47) |
+| Firms compete | A number per product, *competition*, from 0 to 1: how much of a change in cost reaches the price (spec, REQ-47) |
 | A new firm opens | The industry adds capacity and jobs, or a product that nobody made starts to be made (M16) |
 | One firm closes | The industry shrinks: part of its machines, jobs and debts go (section 7) |
 
@@ -403,11 +419,14 @@ Makes a product and sells it. It must be modelled completely, with its own asset
 | workers | list of jobs | | Its members, each in a profession and level |
 | cash | stock | money | Kept as a deposit in the bank |
 | goods in stock | stock | units and value | Made and not yet sold |
-| capital | stock | value | Machines and buildings; wears out, and is renewed by investment |
+| machines | stock | units; the value is kept beside it | Wear out, and are renewed by investment. Production depends on the units, so a change in their price does not change what can be made |
+| materials in hand | stock | units and cost | Bought last month, used this month |
 | loans | stock | money | What it owes the bank |
 | owners | shares per household | | Who receives the profit. Without owners the profit has nowhere to go |
 | price | number | money per unit | What it charges |
-| competition | number | 0 to 1 per month | How fast the price follows the cost. Must be above 0 |
+| margin | number | share of cost | The profit on each unit. **A result:** it moves, and may settle at a new level (owner's decision) |
+| competition | number | 0 to 1 | What share of a change in cost reaches the price at once. The rest goes into the margin |
+| barrier | number | share of cost | How high the margin can rise before it attracts new capacity that presses it down |
 | expected demand | number | units per period | What it thinks it will sell |
 
 Each period it estimates demand, hires or dismisses, produces, sets its price, pays wages, and pays part of its profit to the owners as dividends.
@@ -428,6 +447,11 @@ what the bank owes, and people's loans are what the bank owns. (**Proposed**.)
 
 The bank has no cash of its own in a bank: it pays by writing a deposit. **Its own capital** = loans + government debt + reserves + real things − deposits − what it owes the central bank. Its
 shares are not counted, or a rise in their price could stop it from lending.
+
+**Profit of the bank** = interest received − interest paid − wages − wear − loans lost. Its capital above `<BANK TARGET>` of its loans is paid to the owners, so money is not trapped there either.
+
+**Settlement is automatic.** Tax, for example, has four sides: the household's deposit falls, what the bank owes falls, the bank's reserves fall, and the government's account rises. When the bank is short of
+reserves, the central bank lends them at the basic rate, without limit in stage 1.
 
 When borrowers cannot repay, the bank loses capital and can lend less. In this way a change can spread to people who have nothing to do with it.
 
@@ -618,6 +642,12 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Dividends to foreign owners | Firms | Outside world |
 
 | Loan repayment | Households, firms | Bank |
+| Investment of public services | Government | Firms |
+| Interest on central bank loans | Bank | Central bank |
+| Interest on the outside world's balance | Bank | Outside world, or back if it owes us |
+| Dividends on shares held for a time | Firms, bank | Government, bank |
+| Rent on homes held for a time | Households | Bank, government |
+| Fees for public services | Households | Government |
 | Training | Household, firm, government, by the setting | Firm or public service that trains |
 
 New loans, repayments and sales of assets are not income. They move between rows of the balance sheet in section 4.
@@ -630,9 +660,9 @@ New loans, repayments and sales of assets are not income. They move between rows
 | A loan that will not be repaid | The loan disappears; the bank's capital falls by the same amount |
 | A change in the value of shares, homes or pension rights | The owner's wealth changes; for pensions, the rights change with what the fund holds |
 | Death | Everything moves to the heirs; debts are paid first, and what is missing is a loss for the bank |
-| Making, using and wearing out | Goods, materials and machines appear and disappear, counted in units |
+| Making, using, wearing out, destruction | Goods, materials, machines and homes appear and disappear, counted in units. Their value moves against an account of gains and losses of the owner |
 
-**Profit** = sales + change in stock at cost − wages − materials − wear of machines − interest. Repaying a loan is not a cost.
+**Profit of a firm** = sales + change in stock at cost + interest on its deposits − wages − materials − training it pays − wear of machines − interest on loans. Repaying a loan is not a cost.
 
 ### When income does not cover needs
 
@@ -641,7 +671,7 @@ rearranged, and not something fixed in the model. What is not provisional: every
 
 | Order | The household | The other side |
 |---|---|---|
-| 1 | Cuts all extras | Firms sell less |
+| 1 | Cuts extras, down to what its usual small use of savings still pays for; then to nothing | Firms sell less |
 | 2 | Uses savings | The bank owes it less |
 | 3 | Sells shares | Somebody must buy them, and at what price |
 | 4 | Borrows | The bank must agree; it gains a claim |
@@ -675,28 +705,38 @@ whom the change did not touch. This is one more way for a change to spread.
 what they make, and the economy shrinks. Written for the whole economy:
 
 ```
-private saving = investment + (government spending, benefits and interest - taxes) + (exports - imports + net income from abroad)
+private saving = private investment + (government spending, benefits and interest - taxes - central bank profit) + (exports - imports + net income from abroad)
 ```
 
-This always holds as accounting. The question for stability is whether it holds at a level where people have work, and whether the economy returns
+Investment includes changes in stock and new homes. Changes in value, lost loans, inheritance and rescues are outside this line and are listed apart. This always holds as accounting. The question for stability is whether it holds at a level where people have work, and whether the economy returns
 there after a small push.
 
 **What gives the economy a resting point (proposed, and tested in miniature).** The first rules had none: with no change at all, wages and prices went down forever. What is needed:
 
 1. **Normal movement.** People leave jobs and find new ones every month, also in calm times.
-2. **A normal level to compare with.** Wages move only when open jobs per job seeker differ from normal, and prices only when stock differs from the wanted stock.
-3. **No trapped money.** A firm pays out what it holds above a cash buffer.
-4. **An anchor.** Something must hold the general level of prices in place. Here it is the government's debt goal, which is a **fixed amount of money**.
+2. **A level to compare with.** Wages move when open jobs per job seeker differ from what people are used to, and the margin when stock differs from the wanted stock.
+3. **No trapped money** in firms or in the bank.
+4. **One anchor.** The general level of prices is held by the government's debt goal, a **fixed amount of money**. Starting stocks are therefore constant, not growing.
 
-A tiny throwaway model (one product, one average household, 100 workers, invented numbers; not in the repo) gave:
+**What may stay different forever after a permanent change (decided by the owner):**
 
-| Case | Result |
+| | May settle at a new level? | How |
+|---|---|---|
+| Unemployment | Yes | What people are "used to" slowly follows what really happens |
+| The split between wages and profit | Yes | The margin has no normal value to return to; only new capacity above a barrier presses it down |
+| The general level of prices | No, it is anchored | The debt goal. Single prices do move |
+
+These rules, in exactly this form, were tested in a tiny throwaway model (one industry, one average household, 100 workers, wage tax only, invented numbers; not in the repo):
+
+| Test | Result |
 |---|---|
-| With an anchor, no change | Settles within about 60 months and stays for 1,200 months |
-| With an anchor, a large rise in demand for 3 months | Returns to the same point by about month 120 |
-| With an anchor, 20% fewer hours per unit over 60 months | Unemployment goes from 5.4% to above 11% and back to 5.4% by month 240; a wage buys 25% more |
-| The same, but price never follows cost (competition 0) | Collapses. So competition must be above 0 |
-| Debt goal as a share of income, no anchor | Prices fall without end |
+| No change, 500 random settings | 473 settle |
+| Demand 10% lower for 3 months | 417 of the 500 are back within 60 months |
+| 20% fewer hours per unit, over 60 months | Settles in 472. Unemployment ends between 1 and 14 points higher, half of the cases above 8 |
+| The same: profit share | Ends between 11 points lower and 23 points higher |
+
+**A warning about our own rule.** In this tiny model unemployment never ended *lower*. With the earlier rule it always returned to the old level. So the answer depends strongly on one number: how fast people get used to
+a new level of unemployment. It must be examined in every study (REQ-93), and no conclusion about long-run unemployment may be given without it.
 
 This shows that the rules **can** be stable. It does not show that the full model is, nor that the real economy behaves so.
 
@@ -708,19 +748,22 @@ We will look for a starting state in which every stock stays constant, or grows 
 
 One step is **one month** (**decided**). Twenty years are 240 steps. The order below is **proposed**.
 
-| # | What happens | Uses | Changes |
+| # | What happens | Rules (spec) | Changes |
 |---|---|---|---|
-| 1 | The change, if there is one, moves to its value for this month | The change | The cause it touches |
-| 2 | Firms look at last month, estimate demand, set prices, choose a recipe, and plan production and capacity | Sales, stock, costs | Plans, prices |
-| 3 | Wages move. Some people leave jobs; firms dismiss or open jobs; people apply, are hired, or start retraining | Plans, movement table | Wages, jobs, activity |
-| 4 | **Financing:** firms, government and households that will be short ask for a loan, and the bank decides | Cash, needs, capital | Loans |
-| 5 | Firms produce, using workers, machines, and materials already in hand | Jobs, machines, materials | Goods in stock |
-| 6 | Money comes in: wages (less tax and pension contribution), welfare, pensions | Jobs, rules | Wallets |
-| 7 | Households pay needs, then rent and loans due, then extras; firms and government buy. **If goods are short, everyone's needs are served before anyone's extras**, and a shortage is shared in proportion | Wallets, prices, profiles | Goods, wallets |
-| 8 | Firms settle: profit, taxes, loan payments, investment, dividends (which households can spend next month) | Sales | Cash, loans, machines |
-| 9 | Bank and government settle: interest, missed payments, debt goal; the central bank sets the rate | All of the above | Debt, rates, taxes |
-| 10 | Time passes: ages, experience, education, retraining, births, deaths, wear | | People, machines |
-| 11 | The balance check runs, and the month is recorded | Everything | Nothing |
+| 1 | The change moves to its value for this month | REQ-60 to 63 | The cause it touches |
+| 2 | Firms look at last month: expected demand, margin and price, recipe, plan, machines. People update expected risk | REQ-40 to 42, 43, 45, 47, 48, 22 | Plans, prices |
+| 3 | Wages move. Some leave jobs; firms dismiss or open jobs; people apply, are hired, start retraining, or stop looking | REQ-30 to 38 | Wages, jobs, activity |
+| 4 | Financing: firms, government and households that will be short ask for a loan | REQ-50 | Loans |
+| 5 | Production with workers, machines and materials in hand | REQ-41 | Goods in stock |
+| 6 | Money comes in: wages (less tax and pension part), welfare, pensions, rent | REQ-20, 52, 53, 55 | Wallets |
+| 7 | Payments and shopping, in the order of the household's budget. Firms buy materials for next month, and machines; government and outside world buy | REQ-21, 24 to 28, 57, 58, 65 | Goods, wallets |
+| 8 | Who is short sells assets; homes and shares change hands; their prices move | REQ-23, 66, 67 | Assets |
+| 9 | Firms and the bank settle: profit, tax, loan payments, dividends; an industry or a bank that cannot pay shrinks or is rescued | REQ-44, 46, 51 | Cash, loans, machines |
+| 10 | Government: debt against its goal, tax rates for next month; interest rate | REQ-54, 56 | Debt, rates |
+| 11 | Time passes: age, experience, school, retraining, births, deaths, wear | REQ-15 to 19, 29, 38 | People, machines |
+| 12 | The balance check runs, and the month is recorded | REQ-70, 71, 80 to 85 | Nothing |
+
+**When goods are short** (REQ-65): everyone's needs first; then government, materials for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet.
 
 - **No circles inside a month.** Prices depend on demand, and demand depends on prices. To avoid that loop, firms decide by what they saw **last month**, like a
   register in a digital circuit that breaks a combinational loop. The delay is also realistic: nobody knows today's total sales in advance.
@@ -740,7 +783,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | Retirement | Stops working; the pension starts | The pension fund pays the household |
 | Death | The person is removed | To the household; if nobody is left, to their children; if none, to the government |
 | An industry grows, or a new product starts | New machines and jobs | Buyers of its shares and the bank put the money in |
-| An industry cannot pay | It shrinks: the part it cannot carry closes, and those workers lose their jobs | Goods and machines of that part are sold. First the bank is repaid, then the owners. What is missing is a loss for the bank |
+| An industry cannot pay | It closes the part it cannot carry. **What is left of the industry goes on paying the debt,** and the owners get nothing until it is paid | Machines are sold to others who use them, or scrapped. The bank loses only when the whole industry has nothing left; then the old shares are worth nothing |
 | A household cannot repay | The bank takes the home if the loan was for it | The bank loses what is not covered |
 | The bank loses too much | It stops lending; if it owes more than it owns, the owners lose their shares, and the government puts money in and becomes the owner | The government borrows from the central bank, not from the failing bank |
 | Birth | A new child, as many as needed to keep the population about constant | Costs begin |
@@ -764,6 +807,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 |---|---|
 | Different firms in the same industry | No winners and losers inside an industry; competition is a number, not a struggle |
 | Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs, unless the firm may go back to the old recipe |
+| New kinds of work appearing by themselves | In the model new jobs come from people buying more, or from products and professions the user adds. A result with few new jobs is partly this choice |
 | Beginners and experienced people being hit differently | The model cannot show a technology that hurts young workers first. Our research reports such a result for the United States |
 | Places and commuting | Moving is easier in the model than in life |
 | Separation and remarriage | Households are more stable than in life |
@@ -795,12 +839,14 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M19 | Do new professions appear only when the user says so? | PROVISIONAL: yes, only when the user says so. Otherwise we could not tell a result from an assumption |
 | M20 | Do people in retraining count as unemployed? | PROVISIONAL: no, but they are always shown beside unemployment, so they cannot hide |
 | M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
-| M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: prices move with the number of buyers and sellers, rents more slowly. Building a home is a product like any other |
-| M23 | When do people retire, and whose is the pension? | PROVISIONAL: at a set age. The pension is recorded per adult inside the household, and follows the person |
+| M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |
+| M23 | When do people retire, and whose is the pension? | PROVISIONAL: at the end of working life. Each adult has an account in the pension fund, paid out evenly over the expected years left; what remains is inherited |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
-| M25 | What does the government do when its debt moves away from its goal? | PROVISIONAL: taxes move a little in both directions. The goal is a fixed amount of money, which also anchors prices |
-| M26 | How does a firm set its price? | PROVISIONAL: it moves towards cost plus a normal margin, at the speed set by competition, and by a small step when stock differs from the wanted stock |
+| M25 | What does the government do when its debt moves away from its goal? | PROVISIONAL: `rates = user's rates * (1 + strength * (debt - goal) / goal)`, approached slowly; all four in the same proportion |
+| M26 | How does a firm set its price? | PROVISIONAL: cost plus a margin that moves (REQ-42, REQ-47) |
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |
 | M29 | Is necessity the same for every household? | PROVISIONAL: yes |
 | M30 | Can a change hit only part of the experience scale? | NO. The owner does not want to deal with juniors separately |
+| M31 | What may stay different forever after a permanent change? | ANSWERED by the owner: unemployment and the split between wages and profit may; the general price level is anchored |
+| M32 | Does part of the experience count after moving to a close profession? | PROPOSED: yes, by how close the skills are |

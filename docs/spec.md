@@ -127,6 +127,7 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | A product is described by what it takes to make a unit, and by how people want it | Claude's proposal, accepted by the owner |
 | 2027-01-01 | Unknown future professions are ordinary professions with abstract names and abstract moving costs | Owner: it does not change the model, and we do not need to know what they are |
 | 2027-01-01 | Define the elements of the model first. How to start and what to simplify is discussed later | Owner |
 | 2027-01-01 | Changing profession costs time and money, in a two-dimensional table from profession to profession, and also depends on the person | Owner: an engineer moves easily to another engineering profession, but not to a medical one |

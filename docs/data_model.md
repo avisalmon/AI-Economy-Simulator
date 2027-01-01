@@ -1,7 +1,8 @@
 # Data model
 
 > Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
-> central bank. Professions and moving between them: first draft. Not written yet: products, and the change itself. **Needs the owner's approval before the full spec is written.**
+> central bank. Professions, moving between them, products, welfare rules
+> and the change: first draft. Not written yet: order of events, beginnings and endings. **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
@@ -73,6 +74,10 @@ Calculated, never stored: **household income** = wages of its adults + income fr
 | adaptability | number | 0 to 1 | adult | How able they are to change profession | proposed scale |
 | job | link or none | | adult | None means not working | decided |
 | wage | flow | money per period | adult with a job | Paid into the household's savings | decided |
+| activity | one of | | adult | Working, looking for work, retraining, or not looking | proposed |
+
+**Unemployment is counted, never set:** the adults who are looking for work, divided by those who are working or looking. Whether people in
+retraining count as unemployed must be decided once and used everywhere (M20).
 
 **Child:** a person with no profession, no job, no wage and no wealth. A child adds to the household's needs, and the household receives
 a child allowance for it.
@@ -231,6 +236,31 @@ Two consequences:
 - **It is an assumption, not a result.** How many new professions appear, when, and how hard they are to enter are chosen by the user. Each result that
   depends on them must say so, and be compared with a run that has none.
 
+### Product
+
+What a firm makes and others buy. It connects people's spending to people's jobs. Abstract: product X, product Y. (The owner accepted this description; the
+exact fields are **proposed**.)
+
+**What it takes to make one unit**
+
+| Field | Unit | Meaning |
+|---|---|---|
+| work | hours of each profession per unit | The mix of professions |
+| materials | units of other products per unit | What is bought from other firms |
+| machines | capital per unit | The equipment needed |
+
+**How people want it**
+
+| Field | Unit | Meaning |
+|---|---|---|
+| serves | needs category, or "extra" | Which category of the needs profile it satisfies. An extra is bought only from what is left after needs |
+| reaction to price | number | How much demand falls when the price rises. Economists call it price elasticity |
+| reaction to income | number | How much demand rises when people have more to spend |
+
+Every needs category must be served by at least one product; otherwise people would need something nobody makes.
+
+A technology change enters through the first table: fewer hours of some profession per unit. A change in taste enters through the second.
+
 ### Firm
 
 Makes a product and sells it. It must be modelled completely, with its own assets and members, to have the full picture (**decided**). The fields are
@@ -275,9 +305,42 @@ except the child allowance, which is **decided**.)
 |---|---|---|---|
 | workers | list of jobs | | For example teaching or health work, as abstract professions |
 | tax rules | rules | | On wages, profits, purchases; to be chosen |
-| child allowance | rule | money per child per period | Paid to the household |
-| other benefits | rules | | For example unemployment benefit |
+| welfare rules | list of rules | | Who receives money, and how much; see below |
 | debt | stock | money | What it has borrowed to cover a deficit |
+
+### Welfare rule: giving money to people
+
+A decision of the government to give money, written as a general rule. Each period the government checks every rule for every household and pays into the
+household's wallet. (Discussed with the owner; the form is **proposed**.)
+
+| Field | Meaning | Unemployment benefit | Child allowance | Income support |
+|---|---|---|---|---|
+| condition | Who is entitled | An adult is looking for work | A child in the household | Income is below a line |
+| amount | How much | Share of the last wage | Fixed per child | What is missing up to the line |
+| duration | For how long | Limited number of periods | Until an age | As long as it is true |
+
+The three columns are examples of the same rule, not three mechanisms. A payment to everybody is the same rule with no condition.
+
+The money comes from taxes or from borrowing. So a change that costs jobs hits the government twice: it collects less and pays more.
+
+### Change
+
+What the user introduces into a stable economy. The word is *change*, not shock; a shock is a sudden change (**decided**). The fields are **proposed**.
+
+| Field | Meaning | Example: technology | Example: disaster |
+|---|---|---|---|
+| what | The number in the model that changes | Hours of profession A per unit of product X | Machines of the firms |
+| for whom | All, or a chosen part | All firms that make X | A third of the firms |
+| how much | To a new value, or by a share | Down by 40% | Down by 50% |
+| start | When it begins | Period 24 | Period 24 |
+| speed | From sudden to slow; how many periods until it is complete | 60 periods | Sudden |
+| lasting | Permanent, or returns after some periods | Permanent | Permanent; firms must rebuild |
+
+- **A change may only touch a cause.** Causes: hours per unit, demand, number of machines, a tax, a welfare rule, a moving cost, the need for a new profession.
+  Results such as unemployment, total income or inequality can never be changed directly.
+- **Several changes can run together**, for example a technology that removes hours from profession A and creates the need for a new profession.
+- **The reason is only a label.** The model does not read it.
+- **A change of size zero gives exactly the run without a change.** This is a test.
 
 ### Central bank: a policy rule
 
@@ -303,6 +366,7 @@ economy most money is created this way ([Bank of England, 2014](https://www.bank
 - The government pays each household an allowance for each of its children.
 - A firm, the bank and the government each have many jobs. A job belongs to one employer and is held by one adult.
 - A profession requires skills. Between every two professions there is a move, in each direction, with its own time and cost.
+- A product needs hours from many professions, and may need other products. This is what gives professions work.
 - A firm makes one product. A household can own shares in many firms, and a firm can have many owners.
 - Households and firms keep their money in the bank, and may owe it money.
 - The central bank sets the rate from which the bank sets its own rates.
@@ -399,7 +463,7 @@ _(What we do not model, and what that could distort.)_
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
 | M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
-| M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
+| M6 | Which taxes exist? Welfare is now a general rule; the taxes that pay for it are not chosen | OPEN |
 | M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
@@ -413,3 +477,5 @@ _(What we do not model, and what that could distort.)_
 | M17 | Who pays for retraining, and what does the household live on meanwhile? | OPEN |
 | M18 | Who receives the money paid for retraining? It must go to some employer that provides it | OPEN |
 | M19 | Do new professions appear only when the user says so, or can the model also create them, for example when many people are free and firms have money? | OPEN |
+| M20 | Do people in retraining count as unemployed? | OPEN |
+| M21 | Is there an outside world: imports, exports, foreign owners? The intent document says foreign trade can be added later | OPEN |

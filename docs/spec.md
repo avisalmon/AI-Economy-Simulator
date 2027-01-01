@@ -206,6 +206,15 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-75 | **Return:** after a small temporary change, the economy comes back near where it was. If it does not, this is reported as a result |
 | REQ-76 | The walkthrough of three families can be repeated in the simulator and gives the same numbers |
 
+**How balance and stability are reached.** They are two different problems (discussed with the owner).
+
+- **Balance is not searched for; it is built in.** Every payment is written on both sides in the ledger, so it balances by construction, like the current at a
+  node of a circuit.
+- **Stability has no formula, so it is found by trying.** First we look for the operating point: run the model again and again with no change until the flows stop
+  moving. Then we test it: run on, and give it a small push.
+- **If it drifts,** a search may adjust a few chosen settings, such as the speed of the price rule, to make the drift smallest. It may adjust only settings the
+  user allowed, and it reports what it changed. Otherwise it could hide a mistake in the model by bending the numbers.
+
 ### 1.9 Results
 
 | ID | Requirement |
@@ -248,6 +257,7 @@ separations and remarriage, regions and commuting, work without pay, working par
 | Results | Tables with pandas, saved as CSV, with the run's description beside them | Opens anywhere (REQ-85) |
 | Charts | matplotlib, in a separate module | The model never depends on it (REQ-95) |
 | Running | A command in the terminal: economy file, change file, months, seed | Simple to repeat and automate |
+| Screen | Streamlit, in a separate module; see 1.13 (**decided**) | All in Python, little code, good for changing and comparing |
 | Many runs | Separate processes, one per run | Uses all the cores of the computer; runs do not affect each other (REQ-90, REQ-91) |
 | Tests and style | pytest and ruff | Already in `requirements-dev.txt` |
 | Environment | `env/` stays local; `requirements.txt` is in git | The project's method. A package is added only in the sprint that first needs it |
@@ -271,8 +281,9 @@ separations and remarriage, regions and commuting, work without pay, working par
 | `engine` | The order of events in a month |
 | `setup` | Reading the files, creating the people, finding the balanced start |
 | `results` and `charts` | Recording, comparing and drawing |
+| `screen` | The Streamlit screen; uses the others, and nothing uses it |
 
-**Not used, on purpose:** a database, a web site or a screen with sliders in stage 1. They can be added on top later, because the simulation runs without them.
+**Not used, on purpose:** a database, or a public web site. The screen (1.13) is a thin layer; the simulation runs without it.
 Agent-modelling frameworks such as Mesa are also not used at first: our order of events is our own, and the part such a framework would save is small.
 Speed comes second to clarity; if a run is too slow, we measure first and then speed up only the slow part.
 
@@ -282,6 +293,49 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 | REQ-96 | 1,000 households over 240 months run in about a minute on an ordinary computer (`ASSUMPTION`), because conclusions need many runs |
 | REQ-97 | Money moves only through the ledger, in whole units. When an amount does not divide evenly, a fixed rule says who gets the remainder |
 | REQ-98 | A behaviour rule can be exchanged by a setting, without changing the engine |
+
+### 1.13 User experience
+
+**Decided:** the engine is a pure Python library with a terminal command, and a thin screen sits on top of it. The screen is built with **Streamlit**: it is written in
+Python, opens in the browser on the user's own computer, and gives sliders, charts and tables. If the simulator ever becomes a public teaching tool, a JavaScript
+front end can replace the screen and use the same engine. The content of the screens below is **proposed**.
+
+**The basic loop:** change a setting, run, compare. Everything on the screen serves this loop.
+
+| Screen | The question it answers | What is on it |
+|---|---|---|
+| 1. Economy | What world am I looking at? | Choose or edit an economy: professions, products, firms, households, rules. A short summary: how many people, who works where, who owns what |
+| 2. Balance | Is this world stable before I touch it? | The run with no change. A clear yes or no, and what drifts if the answer is no |
+| 3. Change | What happens to it? | Build a change from its parts: what, for whom, how much, when, how fast, whether it lasts |
+| 4. Result | What did the change do? | With and without the change on the same chart: unemployment, prices, production, inequality |
+| 5. People | Who won and who lost? | By profession, age, wealth and type of household. Choose one family and follow it month by month |
+| 6. Trust | Can I believe this? | Many runs with different seeds and settings: the range, how often the conclusion holds, and which settings move it most |
+
+**Rules for the screen**
+
+- **Every number is beside the same number without the change.** A number alone says little.
+- **Assumptions are visible.** Settings marked `ASSUMPTION` look different, and a result says which ones it rests on.
+- **A result is never shown as a forecast.** The wording is "in this economy, with these settings".
+- **Families have stories, not only averages.** From any chart one can reach the households behind it.
+- **A run starts when the user asks,** not at every movement of a slider, because a run takes time. Progress is shown, and a run can be stopped.
+- **Economic terms are explained** where they appear, in one sentence.
+
+**Three ways to use the same engine**
+
+| Way | Good for |
+|---|---|
+| Screen | Playing, exploring, showing to others |
+| Terminal command | Repeating exactly, and running many |
+| Notebook | Digging into one run with one's own analysis; optional |
+
+| ID | Requirement |
+|---|---|
+| REQ-100 | The screen contains no economic logic. Everything it does can also be done from the terminal, with the same result |
+| REQ-101 | A change can be defined, run and compared with the run without it, entirely from the screen |
+| REQ-102 | What was set on the screen can be saved as the same text files the terminal uses, and opened again |
+| REQ-103 | A single household can be followed month by month: income, spending, savings, debts, jobs |
+| REQ-104 | A run that fails the balance check, or an economy that is not stable, is shown clearly and its results are not presented as valid |
+| REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership |
 
 ## 2. Open questions
 
@@ -297,6 +351,8 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | A thin screen in Streamlit on top of a pure Python engine with a terminal command. No Electron and no desktop GUI; JavaScript only if it becomes a public tool | Recommended by Claude, agreed by the owner |
+| 2027-01-01 | The full spec stays a draft. Each chapter is discussed before approval, and the backlog waits | Owner: "we have a long way to go before the backlog" |
 | 2027-01-01 | Our own model in Python, not an extension of BeforeIT | Recommended by Claude, agreed by the owner: according to our research BeforeIT has no professions and no individual household wealth, which are the heart of this model |
 | 2027-01-01 | **Section 0 (intent) and the data model are approved.** Items marked provisional or proposed are approved as a starting point, and are still to be checked while building | Owner: "I approve it" |
 | 2027-01-01 | Agreed: time passes for people (with a switch); ownership of firms at the start is one dial; new firms open after months of high profit or unmet demand; the cost of retraining is divided by a setting | Proposed by Claude, agreed by the owner (M1, M12, M16, M17) |

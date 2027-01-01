@@ -172,10 +172,10 @@ In the economy above hardship was almost always zero: all families have savings 
 
 | Change | After 1 year | After 3 years | After 10 years |
 |---|---|---|---|
-| X needs 40% less work of A, over 5 years | small | +3 | −6 |
-| X needs 40% **more** work of A, over 5 years | small | +46 | +86 |
-| A quarter of the machines of X is destroyed | small | +61 | +8 |
-| Half of the machines of X is destroyed | small | +55 | +86 |
+| X needs 40% less work of A, over 5 years | about +1 | +3 | −6 |
+| X needs 40% **more** work of A, over 5 years | about +2 | +46 | +86 |
+| A quarter of the machines of X is destroyed | about +12 | +61 | +8 |
+| Half of the machines of X is destroyed | about +4 | +55 | +86 |
 | Half of the extras spent on X move to Y | 0 | +9 | +1 |
 
 - **The poor are hurt most by what makes needs expensive,** not by unemployment alone. Most of X is a need, and its price rises when it is scarce.

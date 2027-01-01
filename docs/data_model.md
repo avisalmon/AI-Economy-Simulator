@@ -498,12 +498,15 @@ What the user introduces into a stable economy. The word is *change*, not shock;
 | Field | Meaning | Example: technology | Example: disaster |
 |---|---|---|---|
 | what | The number in the model that changes | Hours of profession A per unit of product X | Machines of the firms |
-| for whom | All, or a chosen part | All firms that make X | A third of the firms |
+| for whom | All, or a chosen part: an industry, a profession, an age, or a range of experience | All firms that make X; only work up to level 1.3 | A third of the machines |
 | how much | To a new value, or by a share | Down by 40% | Down by 50% |
 | start | When it begins | Period 24 | Period 24 |
 | speed | From sudden to slow; how many periods until it is complete | 60 periods | Sudden |
 | lasting | Permanent, or returns after some periods | Permanent | Permanent; firms must rebuild |
 
+- **A change can hit only part of the experience scale.** Example: "from month 24, a technology does the work of profession A up to level 1.3". Then the hours it takes over are
+  taken first from people at or below that level: they are dismissed first, and firms stop hiring people at that level for this work. It can never take over more work than those people did. Later fewer
+  people gain experience, so a shortage of seniors can follow by itself.
 - **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), purchases by the government, orders from outside, machines or people that disappear, taxes, welfare rules, moving costs, outside prices.
   Results such as unemployment, total income or inequality can never be changed directly.
 - **Several changes can run together**, for example a technology that removes hours from profession A and creates the need for a new profession.
@@ -803,4 +806,4 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |
 | M29 | Is necessity the same for every household? | PROVISIONAL: yes |
-| M30 | Can a change hit only part of the experience scale, for example a technology that does the work of beginners? | OPEN. Proposed: yes, "for whom" in a change may name a range of levels |
+| M30 | Can a change hit only part of the experience scale? | YES: "for whom" may name a range of levels. Proposed by Claude, the owner said to go on with it |

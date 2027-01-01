@@ -198,7 +198,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 | ID | Requirement |
 |---|---|
-| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts |
+| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be an industry, a profession, an age, or a range of experience levels |
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |

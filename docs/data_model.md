@@ -242,12 +242,33 @@ Abstract: A, B, C. The model never knows what it stands for. Fields are **propos
 |---|---|---|
 | name | text | Only a label |
 | skills required | list of (skill, level 0 to 1) | What the work demands. Skills are abstract too: skill 1, skill 2 |
-| going wage, junior and senior | money per month | What each level usually pays; moves with shortage and surplus |
-| years to senior | years | After how much experience in this profession a person counts as senior; faster with learning ability |
+| going wage | money per month | What a beginner in this work is paid; moves with shortage and surplus. Experience multiplies it, see below |
+| years to senior | years | After how much experience the scale below reaches its top; fewer years with a higher learning ability |
 
-**Junior and senior are different work, not the same work at a different speed (proposed; the owner has not decided yet).** A product asks for *basic hours* and *senior hours* of a
-profession. Seniors can do both; juniors only the basic ones. Then a change can remove the junior part and leave the senior part, or make a senior more productive.
-Later there may be a shortage of seniors, because few juniors gained experience. A person who changes profession starts again as a junior, so a lasting fall in wage appears by itself.
+**Experience is one straight scale (decided).** A senior costs twice as much as a beginner and is worth twice as much, and everything between is linear:
+
+```
+level = 1 + min(1, experience in this profession / years to senior)        from 1 (beginner) to 2 (senior)
+wage  = going wage * level
+work done in an hour = level
+```
+
+Example with 10 years to senior and a going wage of 10:
+
+| Experience | Level | Wage | Work done | Cost of one unit of work |
+|---|---|---|---|---|
+| 0 years | 1 | 10 | 1 | 10 |
+| 5 years | 1.5 | 15 | 1.5 | 10 |
+| 10 years or more | 2 | 20 | 2 | 10 |
+
+What follows from it:
+
+- **The firm does not care who does the work,** because a unit of work costs the same from everybody. So price and production do not depend on the mix of ages. Who is hired or dismissed is decided
+  by the order of dismissal (REQ-31), not by cost.
+- **The household cares a lot.** When a senior changes profession, they start again at level 1: the wage falls by half, and climbs back only over years. A beginner who moves loses nothing. So the
+  same change hurts experienced people more in money, even if they find new work at once.
+- **Losing seniors costs more output than the number of people shows.** Replacing one senior takes two beginners.
+- By itself this does **not** make beginners suffer first from a technology. That happens only if the change, or the order of dismissal, says so (M30).
 
 How much a profession is needed is not stored here. It comes from the firms, because each product needs a different mix of professions.
 
@@ -307,7 +328,7 @@ exact fields are **proposed**.)
 
 | Field | Unit | Meaning |
 |---|---|---|
-| work | basic and senior hours of each profession per unit | The mix of professions |
+| work | hours of each profession per unit, counted as beginner hours | The mix of professions. A senior covers two such hours in one |
 | materials | units of other products per unit | What is bought from other firms |
 | machines | capital per unit | The equipment needed. Machines are a product like any other, and so is an AI service: made by a firm or bought from outside, so the money always has a receiver |
 
@@ -779,6 +800,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
 | M25 | What does the government do when its debt moves away from its goal? | PROVISIONAL: taxes move a little in both directions. The goal is a fixed amount of money, which also anchors prices |
 | M26 | How does a firm set its price? | PROVISIONAL: it moves towards cost plus a normal margin, at the speed set by competition, and by a small step when stock differs from the wanted stock |
-| M27 | Inside one profession, is a senior doing different work, or the same work faster? | PROPOSED: different work. Waiting for the owner |
+| M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |
 | M29 | Is necessity the same for every household? | PROVISIONAL: yes |
+| M30 | Can a change hit only part of the experience scale, for example a technology that does the work of beginners? | OPEN. Proposed: yes, "for whom" in a change may name a range of levels |

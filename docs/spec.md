@@ -157,14 +157,14 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 | ID | Requirement | Rule |
 |---|---|---|
-| REQ-30 | How much work is needed | The production that is really possible (plan, machines, materials) × basic and senior hours per unit, for each profession |
-| REQ-31 | Fewer or more jobs | The firm moves towards the hours it needs, by at most `<MAX SHARE>` a month and at least one person. Working hours stay full: it dismisses, it does not cut everybody's hours. First it does not replace people who leave. Then it dismisses in the order of a setting between *newest first* and *least skilled first*. New capacity has no limit on hiring |
+| REQ-30 | How much work is needed | The production that is really possible (plan, machines, materials) × hours per unit for each profession, counted as beginner hours. People cover it according to their level (REQ-38) |
+| REQ-31 | Fewer or more jobs | The firm moves towards the hours it needs, by at most `<MAX SHARE>` a month and at least one person. Working hours stay full: it dismisses, it does not cut everybody's hours. First it does not replace people who leave. Then it dismisses in the order of a setting between *newest first*, *least experienced first* and *most expensive first*. New capacity has no limit on hiring |
 | REQ-37 | Normal movement | Every month a share `<QUIT RATE>` leave their job, also in calm times, and an application succeeds with a chance below 1 |
-| REQ-38 | Junior and senior | Basic hours can be done by both, senior hours only by seniors. A person becomes senior after enough experience in that profession. Each level has its own going wage (proposed, M27) |
+| REQ-38 | Experience | `level = 1 + min(1, experience in this profession / years to senior)`. Wage = going wage × level, and work done = level. A new profession starts at level 1, and coming back to an old one keeps its experience |
 | REQ-32 | Applying | A person looking for work applies to jobs in professions they can do, better paid first. When there are not enough jobs, the order is drawn at random, weighted by skill and experience |
-| REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work, a person compares: `chance of a job * new junior wage * months left to work` against staying and the cost. `chance = min(1, open jobs / (seekers + people already training for it))`. They go only if the other income and savings cover needs until the end. Partners do not start in the same month |
+| REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work, a person compares: `chance of a job * new wage at level 1, rising with experience * months left to work` against staying and the cost. `chance = min(1, open jobs / (seekers + people already training for it))`. They go only if the other income and savings cover needs until the end. Partners do not start in the same month |
 | REQ-34 | Cost of a move | From the movement table, or from missing skills: `time = <MONTHS PER SKILL> * missing skill / adaptability`. Adaptability comes from learning ability, education and age |
-| REQ-35 | Wages | For each profession and level: `change = <SPEED> * (open jobs per seeker - normal)`, within limits. The same speed up and down, as tested; slower downwards is a setting. Normal is taken from the settled economy. Everyone in a job follows the going wage |
+| REQ-35 | Wages | For each profession: `change = <SPEED> * (open jobs per seeker - normal)`, within limits. The same speed up and down, as tested; slower downwards is a setting. Normal is taken from the settled economy. Everyone in a job follows the going wage |
 | REQ-36 | Nobody works more than full time, and nobody has two full jobs | |
 
 ### 1.5 Firms
@@ -504,6 +504,7 @@ profession; whether it ends well depends on how easily firms open and on who own
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Experience is a linear scale: a senior costs twice as much as a beginner and is worth twice as much (M27). Replaces the proposal of separate junior and senior work | Owner's decision |
 | 2027-01-01 | One firm stands for a whole industry. Competition becomes a number per industry; a "new firm" becomes new capacity or a new product | Owner: each firm represents the whole |
 | 2027-01-01 | Intelligence and education are in the model. Intelligence is called *learning ability* and does only that; education is built up and can be paid for | Owner asked for both; the form is Claude's proposal |
 | 2027-01-01 | A new technology is a new recipe, adopted automatically or by the firm's own choice | Claude's proposal to support both; the owner answered "good" |

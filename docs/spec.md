@@ -76,7 +76,7 @@ So the government behaves as it does when everything is stable, as in an experim
 | The government | In the model |
 |---|---|
 | Goes on as before | The same welfare rules, the same purchases, the same public jobs. A person who loses a job receives the benefit that the rule already gave; that is not a reaction |
-| Keeps its books | It borrows when it receives less than it pays, and its tax rates then move slowly until the debt is back at a **fixed** goal. So it does not add money without end. This is the only thing that moves *(proposed by Claude; the reason is below)* |
+| Keeps its books | It borrows when it receives less than it pays, and its tax rates then move slowly until the debt is back at a **fixed** goal. So it does not add money without end. This is the only thing that moves (**decided**; the reason is below) |
 | Does **not** do | New help, new spending, changed rules, pushing prices or jobs back, lowering interest to help |
 
 **Help by the government is a separate experiment.** It is a change like any other, chosen by the user, and is compared with the run without it. Then we can say what the economy does alone, and what the help adds.
@@ -649,7 +649,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Fourth revision of the rules: slower wages, a floor for normal movement, `<HOLD>` 0, a normal loan for firms, a better rule for retraining, the core defined | Reviews of round four; tested with two industries, two professions and a bank (data model, section 5) |
 | 2027-01-01 | The government does not react to a change: fixed welfare rules, purchases and jobs. Help is a separate experiment. `<PRICE PULL>` is off | Owner: we want to check the response of the economy itself |
 | 2027-01-01 | So the price level stops moving after a permanent change, but may stay at a new level. This replaces the earlier "anchored" in M31 | Follows from the decision above |
-| 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | **Proposed by Claude,** with a test. Not confirmed by the owner yet |
+| 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
 | 2027-01-01 | Starting unemployment 5% is used for now | **Not decided.** Claude's suggestion, the owner has not answered |

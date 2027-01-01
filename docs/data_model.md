@@ -927,7 +927,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at the end of working life. Each adult has an account in the pension fund, paid out evenly over the expected years left; what remains is inherited |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
-| M25 | What does the government do when its debt moves away from its goal? | PROPOSED: only bookkeeping. All tax rates move in the same proportion, slowly, until the debt is back at a fixed goal (REQ-54) |
+| M25 | What does the government do when its debt moves away from its goal? | ANSWERED by the owner: only bookkeeping. All tax rates move in the same proportion, slowly, until the debt is back at a fixed goal (REQ-54) |
 | M26 | How does a firm set its price? | PROVISIONAL: cost plus a margin that moves (REQ-42, REQ-47) |
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |

@@ -74,7 +74,7 @@ Calculated, never stored: **household income** = wages of its adults + income fr
 | adaptability | number | 0 to 1 | adult | How able they are to change profession | proposed scale |
 | job | link or none | | adult | None means not working | decided |
 | wage | flow | money per period | adult with a job | Paid into the household's savings | decided |
-| activity | one of | | adult | Working, looking for work, retraining, or not looking | proposed |
+| activity | one of | | adult | Working, looking for work, retraining, not looking, or in service | proposed |
 
 **Unemployment is counted, never set:** the adults who are looking for work, divided by those who are working or looking. Whether people in
 retraining count as unemployed must be decided once and used everywhere (M20).
@@ -308,6 +308,22 @@ except the child allowance, which is **decided**.)
 | welfare rules | list of rules | | Who receives money, and how much; see below |
 | debt | stock | money | What it has borrowed to cover a deficit |
 
+### Public service: army, hospital, school
+
+Works like a firm in most ways: it has workers in professions, buys products from firms, and produces something. The difference is **who pays**: a firm lives on
+sales, a public service lives on money from the government. So both are the same kind of organisation with a different source of income (**proposed**).
+
+| Example | Produces | Paid by |
+|---|---|---|
+| Private hospital | Health care, serves a needs category | Sales: it is simply a firm |
+| Public hospital | The same product | Government, and perhaps a small payment by the household |
+| Army | Security, which nobody buys one unit at a time | Government only |
+
+Nothing in the model is called "army" or "hospital"; these are public services with different numbers.
+
+**Compulsory service (optional, proposed):** some young adults leave the labour market for a number of periods at low pay, and then return. It needs one more value
+for a person's activity: *in service*.
+
 ### Welfare rule: giving money to people
 
 A decision of the government to give money, written as a general rule. Each period the government checks every rule for every household and pays into the
@@ -322,6 +338,21 @@ household's wallet. (Discussed with the owner; the form is **proposed**.)
 The three columns are examples of the same rule, not three mechanisms. A payment to everybody is the same rule with no condition.
 
 The money comes from taxes or from borrowing. So a change that costs jobs hits the government twice: it collects less and pays more.
+
+### Outside world (optional)
+
+All other countries, as one element. It can be switched off, and then the economy is closed. (The owner asked how to model it; the form is **proposed**.)
+
+| Field | Unit | Meaning |
+|---|---|---|
+| demand for our products | units per period, per product | Exports: money comes in |
+| products it offers | price, per product | Imports: money goes out. Set from outside, not by the model |
+| ownership | shares | Which part of our firms it owns; that part of the profit goes abroad |
+| balance | money | What it has accumulated from us, or owes us |
+| exchange rate | number | Fixed at first |
+
+If a firm replaces a local worker with a service bought abroad, the wage stops and the payment leaves. The money does not disappear: the outside world now
+holds a claim on our economy. It may come back as purchases of our exports, or may not.
 
 ### Change
 
@@ -404,17 +435,20 @@ Rule 4 means a change can affect the economy **before** anyone loses a job: if m
 
 **Proposed.** `+` is owned, `−` is owed. Every financial row adds up to zero, because every debt is somebody's asset.
 
-| | Households | Firms | Bank | Government | Central bank | Sum |
-|---|---|---|---|---|---|---|
-| Deposits | + | + | − | | | 0 |
-| Loans | − | − | + | | | 0 |
-| Government debt | | | + | − | + | 0 |
-| Government's account | | | | + | − | 0 |
-| Reserves | | | + | | − | 0 |
-| Shares in firms and the bank | + | − | − | | | 0 |
-| Goods in stock | | + | | | | real |
-| Capital (machines, buildings) | | + | + | | | real |
-| Homes | + | | | | | real |
+| | Households | Firms | Bank | Government | Central bank | Outside world | Sum |
+|---|---|---|---|---|---|---|---|
+| Deposits | + | + | − | | | + | 0 |
+| Loans | − | − | + | | | | 0 |
+| Government debt | | | + | − | + | | 0 |
+| Government's account | | | | + | − | | 0 |
+| Reserves | | | + | | − | | 0 |
+| Shares in firms and the bank | + | − | − | | | + | 0 |
+| Goods in stock | | + | | | | | real |
+| Capital (machines, buildings) | | + | + | + | | | real |
+| Homes | + | | | | | | real |
+
+Public services belong to the government's column. The outside world's balance is shown here as a deposit; if we export more than we import for long enough it
+becomes negative, meaning that the outside world owes us.
 
 Real things have no one who owes them, so they do not add up to zero. They are the true wealth of the economy.
 
@@ -435,6 +469,9 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Taxes | Households, firms, bank | Government |
 | Child allowance, other benefits | Government | Households |
 | Central bank profit | Central bank | Government |
+| Exports | Outside world | Firms |
+| Imports | Households, firms, government | Outside world |
+| Dividends to foreign owners | Firms | Outside world |
 
 New loans, repayments and sales of assets are not income. They move between rows of the balance sheet in section 4.
 
@@ -468,7 +505,7 @@ _(What we do not model, and what that could distort.)_
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
 | M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
 | M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
-| M11 | Can anyone besides households own firms, such as a pension fund or foreign owners? Foreign owners mean money leaves the economy and must be given a way back | OPEN |
+| M11 | Can a pension fund own firms? Foreign owners are now part of the outside world | OPEN |
 | M12 | Which households own shares at the start, and how concentrated is it? This decides who gains when profits rise | OPEN |
 | M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
 | M14 | Who lends to the government when it spends more than it collects? | OPEN |
@@ -478,4 +515,4 @@ _(What we do not model, and what that could distort.)_
 | M18 | Who receives the money paid for retraining? It must go to some employer that provides it | OPEN |
 | M19 | Do new professions appear only when the user says so, or can the model also create them, for example when many people are free and firms have money? | OPEN |
 | M20 | Do people in retraining count as unemployed? | OPEN |
-| M21 | Is there an outside world: imports, exports, foreign owners? The intent document says foreign trade can be added later | OPEN |
+| M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |

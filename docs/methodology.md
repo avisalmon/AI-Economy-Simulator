@@ -120,3 +120,6 @@ Chosen because they apply here. The number is the mistake number in the original
   walkthrough balanced to the last digit while the firm sold goods it had never made.)
 - **Write the rule you tested.** (2027-01-01: a tax rule was tested in one form and written in the spec in another that sounds the same; the written one was unstable twice as often.) Copy the formula, not its description.
 - **A rule that brings stability can decide the answer.** (2027-01-01: "normal" levels made the economy stable, and also made unemployment return to its old level in every case.) After each fix ask: what can no longer happen?
+- **Calculate the resting point, do not hope for it.** (2027-01-01: the start was "found by trying"; its result depended on the guess it began from. Once the start was calculated from a chosen unemployment, nothing moved.)
+- **A test that leaves a part out says nothing about that part.** (2027-01-01: the tiny model had no machines and looked stable. With machines, a small push became long swings.) Beside every test write what was not in it.
+- **Check a promise against the mechanism.** (2027-01-01: we wrote that the price level is anchored; in the test it stayed 60% lower. The rule only stopped the slide.) For each "always" or "returns" in the spec, name the test that shows it.

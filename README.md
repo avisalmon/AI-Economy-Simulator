@@ -1,20 +1,20 @@
 # AI Economy Simulator
 
-A research initiative to explore how artificial intelligence and automation may change employment, household income, wealth distribution, purchasing power and the economy as a whole.
+A simulator, now being specified, of how a **change** spreads through a stable economy: through jobs, household income, wealth, purchasing power and prices. Artificial intelligence is the use case that started the project; the model itself knows nothing about it, and an earthquake or a change in taste is an equally valid change.
 
 ## Research question
 
-How does an economy adjust when AI changes demand for labor unevenly across professions and individuals? A young worker with limited savings and a veteran worker with income-producing assets can face the same employment shock yet experience very different outcomes.
+Under which conditions does a change end well or badly, and for whom? For example, when AI changes the demand for labor unevenly across professions. A young worker with limited savings and a veteran worker with income-producing assets can face the same employment shock yet experience very different outcomes.
 
 ## Modeling approach
 
 - Model households by labor income, liquid savings, income-producing assets, debts, age, occupation, skills and adaptability.
-- Start with a calibrated baseline economy and introduce occupation-specific shocks to labor demand, wages, productivity and job creation.
+- Start with an abstract, stable economy and introduce a change in a cause, such as the work needed for a product, never in a result such as unemployment.
 - Allow households and firms to respond through consumption, savings, retraining, hiring and investment.
 - Model feedback through demand, supply, prices, profits, income and asset values.
 - Maintain stock-flow consistency and test assumptions using multiple scenarios and sensitivity analysis.
 
-The initial focus is to compare existing economic models, notably agent-based models, heterogeneous-agent models and task-based automation models, before choosing an implementation. The simulator should not assume that AI necessarily causes mass unemployment, growth or deflation.
+Existing economic models were compared first; the decision is an own model in Python. It does not assume that a change causes mass unemployment, growth or falling prices.
 
 ## Documents
 
@@ -36,10 +36,10 @@ env/bin/python -m pip install -r requirements-dev.txt
 
 ## Roadmap
 
-1. Survey existing research, simulation code and datasets.
-2. Select a model architecture and calibrate a baseline economy.
-3. Build a minimal reproducible simulator.
-4. Test scenarios and publish results with uncertainty and limitations.
+1. Survey existing research (done) and write the spec (now).
+2. Build the abstract model, with no real data.
+3. Fill it with the data of a real economy.
+4. Publish results with uncertainty and limitations.
 
 ## Project status
 

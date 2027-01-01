@@ -4,6 +4,9 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-01
 
+- **Calculate the resting point.** Cause: the ending depended on a starting guess.
+- **Write what a test leaves out.** Cause: a stable test without machines.
+- **Check a promise against the mechanism.** Cause: "prices are anchored" was not true.
 - **Write the rule you tested,** not one that sounds like it. Cause: the tax rule.
 - **A stabilizing rule can decide the answer.** Cause: "normal" unemployment.
 - **Balanced money can still be nonsense.** In the first walkthrough every account added up while the firm sold goods it had never made. Check things as well

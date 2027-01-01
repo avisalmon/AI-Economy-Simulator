@@ -2,4 +2,7 @@
 
 Newest first. One or two lines each: the rule and what caused it. The full rule goes in [methodology.md](methodology.md).
 
-_(Nothing yet. The lessons we started with are in section 7 of the methodology.)_
+## 2027-01-01
+
+- **The use case is not the model.** The first draft of the intent was written around AI, because the repo and the research are about AI.
+  The owner corrected it: the model is about any change. Before naming something in the model, ask whether it is the mechanism or only an example of it.

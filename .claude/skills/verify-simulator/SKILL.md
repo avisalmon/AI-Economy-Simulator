@@ -29,8 +29,8 @@ Use the interpreter in `env/`.
 2. `env/bin/python -m ruff check .`
 3. **Money balances** in every period of a full run, not only at the end.
 4. **Same seed twice:** identical results. **Different seeds:** different results.
-5. **Baseline:** with no shock, the economy stays within the limits set in the spec.
-6. **Zero-size shock** gives exactly the baseline.
+5. **Baseline:** with no change, the economy stays within the limits set in the spec.
+6. **A change of size zero** gives exactly the baseline.
 7. **Extremes:** nobody works, everything is automated, no savings. It must behave sensibly or refuse clearly.
 8. **Break it on purpose:** disable one accounting rule and confirm the check catches it. Restore it.
 9. **Look at the charts** and compare the numbers with the inputs.

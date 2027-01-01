@@ -68,8 +68,8 @@ These are strong defaults. An exception is written down when it is made.
    Checked in every period, in the code and in the tests. A run that fails the check stops; it is never "corrected" silently.
 2. **Same seed, same result.** All randomness comes from one seeded generator passed in, never from global state.
    Each run saves its seed, parameters and code version next to its results.
-3. **The baseline comes first.** With no AI shock the economy must stay stable, within limits set in the spec.
-   No shock result is reported before this passes; otherwise we would be measuring the model's own drift.
+3. **The baseline comes first.** With no change introduced, the economy must stay stable, within limits set in the spec.
+   No result of a change is reported before this passes; otherwise we would be measuring the model's own drift.
 4. **Parameters are data, not code.** They live in one place, each with a name, unit, value, source and range.
    No unexplained number inside a formula.
 5. **Units are explicit:** period (month, quarter), currency, real or nominal, person or household.
@@ -111,3 +111,8 @@ Chosen because they apply here. The number is the mistake number in the original
 - **A green test run says how many tests ran** (148). Zero tests also looks green.
 - **A new count of something already counted uses the same definition** (153). One function computes unemployment; everything calls it.
 - **Report only what exists** (10). Never describe intent as progress.
+
+## 8. Our own lessons
+
+- **The use case is not the model.** Before naming something in the spec or the model, ask: is this the mechanism, or an example of it? Examples stay in
+  scenarios. (2027-01-01: the first draft of the intent was built around AI; the owner wanted a model of change in general.)

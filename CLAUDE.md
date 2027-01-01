@@ -1,7 +1,8 @@
 # Instructions for Claude working in this repo
 
-This repo is an **economy simulator**: it explores how AI and automation may change jobs, income, wealth, prices and the
-economy as a whole. It is a Python project, not a website. The **owner** is Avi, an experienced hardware and software
+This repo is an **economy simulator**: it builds a stable abstract economy, changes something in it, and follows how the
+change spreads through jobs, income, wealth and prices. **The model knows nothing about AI**: AI is the use case that started the project, and
+an earthquake or a shift in demand is an equally valid change. It is a Python project, not a website. The **owner** is Avi, an experienced hardware and software
 engineer who is not an economist: explain economic terms briefly the first time they appear, and do not explain programming basics.
 
 The development method is adapted from Avi's [FullStackBKM](https://github.com/avisalmon/FullStackBKM).
@@ -39,7 +40,7 @@ updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.
 6. **This repo is public.** Never commit secrets, `.env`, or restricted data (for example research-room microdata from the
    Central Bureau of Statistics or the National Insurance Institute). Read `git status --short` before staging; stage files by name.
 7. **Every number has a source or is marked `ASSUMPTION`.** Never present a scenario as a forecast.
-   Do not assume AI leads to mass unemployment, growth or falling prices: those are outputs, not inputs.
+   Do not assume a change leads to mass unemployment, growth or falling prices: those are outputs, not inputs.
 8. **Tell the truth about status.** Say what exists, not what is intended. Say "unverified" when it is.
 9. **Commits and pushes.** Small commits whose message says what and why. Pushing finished, tested work to `main` is fine when the
    owner asked for that work. Anything beyond the request: ask first. `index.html` is the public project page, so a push updates it.

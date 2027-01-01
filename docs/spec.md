@@ -8,32 +8,36 @@
 
 > **DRAFT, waiting for the owner's approval.** Written from the owner's [intent document](AI_Economy_Model_Intent_HE.pdf), what he said in
 > conversation, and the research report. Where the intent document and the conversation differ, the conversation wins because it is newer.
+> Revised once: the first draft was about AI; the owner corrected it to changes in general.
 
 ### The question
 
-**When AI changes how much human work each profession needs, under what conditions do income, wealth, opportunity and purchasing power
-shift, and how does the whole economy adjust over time?**
+**When something changes in a stable economy, how does the change spread through people, firms and prices, who gains and who loses, and where
+does the economy settle?**
+
+The change can be anything: an earthquake that destroys part of the production, a sudden rise or fall in demand for something, a new tax, or a technology
+that needs fewer workers. **AI is the use case that started this project. It is not part of the model.**
 
 ### The idea
 
-The same shock does not hit everyone the same way. Two people in profession A lose the same job on the same day. One is young, with little
+The same change does not hit everyone the same way. Two people in profession A lose the same job on the same day. One is young, with little
 saved and a loan to repay. The other is experienced and owns assets that bring in income. For the first it is a crisis; for the second it may be
 an inconvenience, or even a gain if prices fall. An average unemployment figure hides this completely.
 
 It also does not stop with the person who was hit. People who earn less spend less. Firms then sell less, and change prices, profits, hiring
-and investment. That reaches people who were never exposed to AI at all, and comes back again to those who were.
+and investment. That reaches people who were far from the original change, and comes back again to those who were hit first.
 
 So we build an economy **from the individual up**, and watch both levels at once: what happens to each person, and what it adds up to.
 
 ### What we are building
 
-A simulator: a small artificial economy that runs step by step through time. The user defines it, introduces an AI shock, and watches what follows.
+A simulator: a small artificial economy that runs step by step through time. The user defines it, lets it settle, changes something, and watches what follows.
 
 1. **Define** professions, people and their attributes: income from work, savings, assets that bring in income, debts, expenses, age, experience,
    skills, and how able they are to change profession.
-2. **Run it without AI** and see that the economy is stable. This is the baseline everything is compared with.
-3. **Introduce a shock:** how much of a profession's work AI can do, how fast it is adopted, how much it raises productivity, and whether
-   new work is created.
+2. **Run it with no change** and see that the economy is stable. This is the baseline everything is compared with.
+3. **Change something.** A change is described in general terms: what changes, for whom, by how much, when, how fast, and whether it is
+   temporary or permanent. We call it a **change**, not a shock: a change can be slow, and a shock is simply a change that is sudden.
 4. **Follow the reaction:** people look for work, retrain, cut spending, use savings, sell assets or fall into debt. Firms hire, dismiss, invest and
    change prices. Each reaction feeds the next step.
 5. **Change an assumption and run again.** What matters is not one result but which conditions lead to which result.
@@ -43,17 +47,30 @@ A simulator: a small artificial economy that runs step by step through time. The
 In stage 1 there are no real professions and no real data. There is profession A and profession B, each defined only by its attributes. This lets us
 understand the mechanism itself before arguing about numbers, and change anything freely.
 
-The simulator never knows what "profession A" stands for. That is what makes stage 2 possible: real data, for example from Israel, is loaded
-into the same model instead of building a new one.
+The simulator never knows what "profession A" stands for, and never knows **why** something changed. It only sees that demand for a product fell, or that
+a profession's work now needs fewer hours. That is what makes the next steps possible: real data, for example from Israel, and real causes, such as
+AI, are loaded into the same model instead of building a new one.
+
+### Example changes
+
+| Story outside the model | What the model sees |
+|---|---|
+| Earthquake | Part of the firms' means of production disappears at once; demand for building work jumps for a while |
+| Fashion or taste | Demand moves from product X to product Y |
+| AI | A profession's output needs fewer work hours, gradually and permanently; new kinds of work may appear |
+| New tax or benefit | A payment between people, firms and government changes |
+
+These are illustrations of the idea, not a list of requirements.
 
 ### What we do not assume
 
-AI may destroy jobs, create them, or change them. Prices may fall because costs fall, or because people can no longer buy. Owners of assets may
-gain from cheaper goods or lose when their assets lose value. The starting hypothesis is that work will **not** necessarily disappear, and that is also
-only a hypothesis. Unemployment, prices, growth and inequality are **results of the run, never settings**.
+A change may destroy jobs, create them, or move them. Prices may fall because costs fall, or because people can no longer buy. Owners of assets may
+gain from cheaper goods or lose when their assets lose value. Unemployment, prices, growth and inequality are **results of the run, never
+settings**. For the AI use case the starting hypothesis is that work will **not** necessarily disappear; that too is only a hypothesis to test.
 
 ### What it is not
 
+- **Not an AI model.** AI is one scenario among others.
 - **Not a forecast.** It answers "what happens if", not "what will happen".
 - **Not a list of professions at risk.** It is about the connection between the person and the economy.
 - **Not a measure of people's worth.** A wage measures economic reward, not social value.
@@ -67,7 +84,7 @@ that nobody has done it.
 
 ### What must be true for us to trust it
 
-Money is never created or lost without a defined mechanism: every payment leaves one side and reaches another. Without a shock the economy
+Money is never created or lost without a defined mechanism: every payment leaves one side and reaches another. Without a change the economy
 stays stable. Results are shown as ranges over repeated runs and different assumptions, not as one line.
 
 ### Interview
@@ -82,7 +99,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | 4 | Which economy: an invented small one, Israel, or any country? | In stages. First a fully abstract economy: profession A, profession B, with attributes such as number of people and experience; no real names and no real data. Then real data from a specific economy, for example Israel, placed on the same abstraction to play real scenarios |
 | 5 | What time span and step: months, quarters, years? | *(intent document)* A step of a month or a year, to be chosen; horizon 10-20 years |
 | 6 | What does a person see at the end of a run? | *(intent document)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, real purchasing power, poverty, inequality, profit share, government revenue. Which of these belong in stage 1 is open |
-| 7 | How will we know that it works? | *(intent document)* Consistent accounting, a stable run without a shock, sensitivity tests. Fit to real data belongs to stage 2 |
+| 7 | How will we know that it works? | *(intent document)* Consistent accounting, a stable run without a change, sensitivity tests. Fit to real data belongs to stage 2 |
 
 ### Stages
 
@@ -110,6 +127,8 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | The term is **change**, not shock. Speed is an attribute of a change: from slow to sudden (a shock) | Owner's decision |
+| 2027-01-01 | The model is about **changes** in a stable economy, whatever their cause. AI is only a use case and does not appear in the model | Owner's correction of the first draft of section 0 |
 | 2027-01-01 | Work only on the spec for now; no simulator code | Owner's decision |
 | 2027-01-01 | Build in stages: abstract model first, then a real-life model on the same abstraction | Owner's decision |
 | 2027-01-01 | Stage 1 has no real profession names and no real data | Owner: it is about defining professions and people and playing with them |

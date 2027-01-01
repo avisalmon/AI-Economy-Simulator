@@ -19,13 +19,13 @@ Output: [docs/data_model.md](../../../docs/data_model.md). This is the most impo
 3. **Relationships.** For each pair: can one A have many Bs? Can one B have many As? Does the link carry facts of its own, such as a wage on a job
    or a share of ownership? Then the link is a thing in itself.
 4. **Two sides to everything.** For every asset ask "who owes this?", and for every payment "who receives it?" If there is no answer, the model leaks money.
-   The usual leaks: firm profits nobody owns, interest from nowhere, payments to foreign AI suppliers, assets of people who die, unpaid debts.
+   The usual leaks: firm profits nobody owns, interest from nowhere, payments to foreign suppliers, assets of people who die, unpaid debts.
 5. **Person or household?** Work, age and skills belong to a person; savings, debts and spending are often shared. Settle this explicitly.
 6. **Stock or flow?** A stock is an amount at a moment (savings). A flow is an amount per period (wage). Never mix them in one field.
 7. **Stored or calculated?** Anything that can be calculated from other fields is not stored.
 8. **Order of events.** What happens first within a period, and who sees which information when.
 9. **Beginnings and endings.** Retirement, death, bankruptcy, default, a new firm, a new occupation.
-10. **Walk one person through a shock.** A named example: loses a job in month 3, has savings for four months, a mortgage, and a neighbouring
+10. **Walk one person through a change.** A named example: loses a job in month 3, has savings for four months, a mortgage, and a neighbouring
     occupation she could move to. Follow each field through each period, with numbers. This finds most of the gaps.
 11. **Test it with the spec's questions.** An awkward answer means the model needs work.
 

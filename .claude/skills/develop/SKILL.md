@@ -25,7 +25,7 @@ would choose and why. Record each answer in the table in the owner's meaning, no
 
 **Data model.** Use the `data-model-coach` skill. Stop for approval.
 
-**Full spec.** Only after approval. High-level chapters: purpose, agents and rules of behaviour, markets, the AI shock, scenarios, starting data,
+**Full spec.** Only after approval. High-level chapters: purpose, agents and rules of behaviour, markets, how a change is described, scenarios, starting data,
 outputs, validation, limits. Give each requirement an ID. Each behaviour rule states its formula, where it comes from, and what it assumes.
 
 **Backlog.** Epics, then sprints. The first sprint is the smallest whole economy that balances.

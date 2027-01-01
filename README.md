@@ -20,6 +20,7 @@ The initial focus is to compare existing economic models, notably agent-based mo
 
 - [Research intent (Hebrew, PDF)](docs/AI_Economy_Model_Intent_HE.pdf)
 - [Deep research prompt (Hebrew)](docs/AI_Economy_Deep_Research_Prompt_HE.txt)
+- [Deep research report (Hebrew)](docs/AI_Economy_Deep_Research_Report_HE.md)
 
 ## Roadmap
 

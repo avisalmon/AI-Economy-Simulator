@@ -1,2 +1,35 @@
-# AI-Economy-Simulator
-Research and simulation of AI-driven changes in employment, household wealth, prices and the economy.
+# AI Economy Simulator
+
+A research initiative to explore how artificial intelligence and automation may change employment, household income, wealth distribution, purchasing power and the economy as a whole.
+
+## Research question
+
+How does an economy adjust when AI changes demand for labor unevenly across professions and individuals? A young worker with limited savings and a veteran worker with income-producing assets can face the same employment shock yet experience very different outcomes.
+
+## Modeling approach
+
+- Model households by labor income, liquid savings, income-producing assets, debts, age, occupation, skills and adaptability.
+- Start with a calibrated baseline economy and introduce occupation-specific shocks to labor demand, wages, productivity and job creation.
+- Allow households and firms to respond through consumption, savings, retraining, hiring and investment.
+- Model feedback through demand, supply, prices, profits, income and asset values.
+- Maintain stock-flow consistency and test assumptions using multiple scenarios and sensitivity analysis.
+
+The initial focus is to compare existing economic models, notably agent-based models, heterogeneous-agent models and task-based automation models, before choosing an implementation. The simulator should not assume that AI necessarily causes mass unemployment, growth or deflation.
+
+## Documents
+
+- [Research intent (Hebrew, PDF)](docs/AI_Economy_Model_Intent_HE.pdf)
+- [Deep research prompt (Hebrew)](docs/AI_Economy_Deep_Research_Prompt_HE.txt)
+
+## Roadmap
+
+1. Survey existing research, simulation code and datasets.
+2. Select a model architecture and calibrate a baseline economy.
+3. Build a minimal reproducible simulator.
+4. Test scenarios and publish results with uncertainty and limitations.
+
+## Project status
+
+Research definition and initial documentation. No calibrated model or economic forecasts are available yet.
+
+[Project website](https://avisalmon.github.io/AI-Economy-Simulator/)

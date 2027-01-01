@@ -1,7 +1,7 @@
 # Data model
 
 > Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
-> central bank. Not written yet: professions, products, and the change itself. **Needs the owner's approval before the full spec is written.**
+> central bank. Professions and moving between them: first draft. Not written yet: products, and the change itself. **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
@@ -172,6 +172,49 @@ who is also in A. With `s = 0.5` it is 60%.
 
 Later the table can depend on more than the profession, for example income or experience.
 
+### Profession
+
+Abstract: A, B, C. The model never knows what it stands for. Fields are **proposed**.
+
+| Field | Type | Meaning |
+|---|---|---|
+| name | text | Only a label |
+| skills required | list of (skill, level 0 to 1) | What the work demands. Skills are abstract too: skill 1, skill 2 |
+| going wage | money per period | What this work usually pays; moves with shortage and surplus |
+
+How much a profession is needed is not stored here. It comes from the firms, because each product needs a different mix of professions.
+
+### Movement table: changing profession
+
+People cannot simply be moved to where the work is. Changing profession has a **cost in time and in money**, and it depends on both where the person comes
+from and where they are going. So it is a two-dimensional table, from profession to profession (**decided**).
+
+| For each pair (from, to) | Unit | Meaning | Status |
+|---|---|---|---|
+| time | periods | How long retraining takes; no work in the new profession until it ends | decided |
+| money | money | What it costs | decided |
+| chance of success | 0 to 1 | How likely it is to work | proposed |
+
+The table is **not symmetric**: A to B can be easy while B to A is hard. Some moves can be impossible. The person then scales the numbers: age and
+adaptability make the same move easier or harder (**proposed** form).
+
+**Filling the table without typing every pair (proposed).** Ten professions have 90 moves. The table can instead be calculated from the skills: a move costs
+according to the skills that are **missing**, and skills the person already has cost nothing. Any pair can still be set by hand.
+
+Illustration with invented levels, using real names only to make the story clear:
+
+| | Technical skill | Medical skill |
+|---|---|---|
+| Engineering profession 1 | 0.8 | 0 |
+| Engineering profession 2 | 0.9 | 0 |
+| Medical profession | 0.3 | 0.9 |
+
+Missing skill from engineering 1 to engineering 2: 0.1, easy. To medicine: 0.9, very hard. From medicine to engineering 1: 0.5, in between.
+The direction matters, and nobody had to state it.
+
+**What this produces.** Open jobs and unemployed people can exist side by side, because the people cannot do those jobs yet. That is how long unemployment
+appears in the model, without being a setting.
+
 ### Firm
 
 Makes a product and sells it. It must be modelled completely, with its own assets and members, to have the full picture (**decided**). The fields are
@@ -190,12 +233,12 @@ Makes a product and sells it. It must be modelled completely, with its own asset
 | expected demand | number | units per period | What it thinks it will sell |
 
 Each period it estimates demand, hires or dismisses, produces, sets its price, pays wages, and pays part of its profit to the owners as dividends.
-The rules stay simple at first. Starting with **one firm per product**, and adding competitors later without changing the model, is proposed.
+Firms create the demand for work. New firms can also be established, and that creates new demand (**decided**); when and by whom is open (M16).
 
 ### Bank: a special kind of firm
 
 Like a firm it has workers, owners and profit. Two things are different: what it sells is credit, and **its balance sheet is reversed**: people's savings are
-what the bank owes, and people's loans are what the bank owns. (**Proposed**; one bank at first.)
+what the bank owes, and people's loans are what the bank owns. (**Proposed**.)
 
 | Field | Type | Unit | Meaning |
 |---|---|---|---|
@@ -243,6 +286,7 @@ economy most money is created this way ([Bank of England, 2014](https://www.bank
 - An adult has one job or none. The wage belongs to the job; the money goes to the household.
 - The government pays each household an allowance for each of its children.
 - A firm, the bank and the government each have many jobs. A job belongs to one employer and is held by one adult.
+- A profession requires skills. Between every two professions there is a move, in each direction, with its own time and cost.
 - A firm makes one product. A household can own shares in many firms, and a firm can have many owners.
 - Households and firms keep their money in the bank, and may owe it money.
 - The central bank sets the rate from which the bank sets its own rates.
@@ -336,7 +380,7 @@ _(What we do not model, and what that could distort.)_
 |---|---|---|
 | M1 | Do children grow up, become adults and enter the labour market during a run? It matters over 10-20 years | OPEN |
 | M2 | Can households change: couples form or separate, children are born, people retire or die? | OPEN |
-| M3 | Who employs people? | PARTLY: firms, the bank and the government. Open: start with one firm per product? |
+| M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
 | M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
 | M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
@@ -346,6 +390,9 @@ _(What we do not model, and what that could distort.)_
 | M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
 | M11 | Can anyone besides households own firms, such as a pension fund or foreign owners? Foreign owners mean money leaves the economy and must be given a way back | OPEN |
 | M12 | Which households own shares at the start, and how concentrated is it? This decides who gains when profits rise | OPEN |
-| M13 | How simple can the bank and central bank be in the first version? A fixed interest rate may be enough | OPEN |
+| M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
 | M14 | Who lends to the government when it spends more than it collects? | OPEN |
 | M15 | Does the government hire and dismiss in reaction to a change, or stay constant? | OPEN |
+| M16 | When is a new firm established, and who pays for it? | OPEN |
+| M17 | Who pays for retraining, and what does the household live on meanwhile? | OPEN |
+| M18 | Who receives the money paid for retraining? It must go to some employer that provides it | OPEN |

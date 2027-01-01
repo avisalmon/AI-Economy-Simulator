@@ -127,6 +127,9 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Define the elements of the model first. How to start and what to simplify is discussed later | Owner |
+| 2027-01-01 | Changing profession costs time and money, in a two-dimensional table from profession to profession, and also depends on the person | Owner: an engineer moves easily to another engineering profession, but not to a medical one |
+| 2027-01-01 | Demand for work comes from firms, including newly established ones | Owner |
 | 2027-01-01 | Firms are modelled completely, with their own assets and members | Owner: needed for the full picture |
 | 2027-01-01 | The household part of the model is enough for now | Owner |
 | 2027-01-01 | Households can react to risk before a job is lost (caution). It is an option that can be switched on or off | Owner: "something that we can use or not, but we can model it" |

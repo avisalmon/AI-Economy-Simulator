@@ -10,7 +10,7 @@
 | Development method adapted and in the repo | DONE |
 | Interview | WIP |
 | Thin spec (spec section 0): draft written, waiting for approval | WIP |
-| Data model: households, firms, bank, government and central bank drafted; professions, products, the change itself and order of events still to do | WIP |
+| Data model: households, firms, bank, government, central bank and professions drafted; products, the change itself and order of events still to do | WIP |
 | Full spec, approved | TODO |
 | Epics and first sprint planned, approved | TODO |
 

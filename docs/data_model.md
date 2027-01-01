@@ -99,6 +99,27 @@ Same work, same needs, same change, very different outcome.
 The user defines the distribution (average and spread), not each household. The draw uses the run's seed, so a run can be repeated exactly. At first
 it does not depend on income or profession; such a link can be added later.
 
+### Caution: reacting before anything happens (optional)
+
+A household may cut its spending because it is worried, before anyone loses a job. That this is in the model, and that it can be **used or not**, is
+**decided**. The form is **proposed**.
+
+| Field | Type | Meaning |
+|---|---|---|
+| caution | number, 0 or more, drawn at random per household | How strongly it cuts spending when worried. 0 means it does not react |
+| worry | calculated each period, 0 to 1 | The shortfall the household expects, as a share of its needs |
+
+```
+worry             = expected(needs not covered by income) / needs
+spending on top of needs = (the amount from the spending profile) * max(0, 1 - caution * worry)
+```
+
+Needs themselves are never cut by worry. **With the option off, or caution 0, the result is exactly the spending profile above**; this is a test.
+
+Why the expected shortfall, and not simply the chance of losing a job: it gives the right order for couples. Invented numbers: each partner earns 10, needs
+are 16, and each has a 10% chance of losing work. If the risks are independent the worry is 7.75%. If they always fall together it is 10%. With caution 5,
+the first couple cuts its extra spending by 39% and the second by 50%.
+
 ### Matching table: who lives with whom
 
 Used once, when the population is created, to place adults into households. That there must be statistics for who is matched with whom is
@@ -202,6 +223,6 @@ _(What we do not model, and what that could distort.)_
 | M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
 | M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
 | M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
-| M9 | Does a household react to risk before a job is lost, or only after? | OPEN |
+| M9 | Does a household react to risk before a job is lost, or only after? | ANSWERED: before, as an option that can be switched off. See "Caution" |
 | M10 | If it reacts before: where does its expected risk come from? For example, from how many people in the same profession recently lost work | OPEN |
 

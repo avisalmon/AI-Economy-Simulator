@@ -32,7 +32,7 @@ Date: 2027-01-01. Ten independent reviewers, each with a different role, on four
 | Bank capital and rescue are undefined | 1 | Accepted |
 | A new profession stops all production | 1 | Accepted: recipes, REQ-48 |
 | One skill number against a list of required skills | 3 | Accepted: a level per skill |
-| Experience has no effect; who is dismissed first | 1, and known before | **Decided by the owner:** a linear scale, a senior costs twice and is worth twice (M27). The order of dismissal is a setting |
+| Experience has no effect; who is dismissed first | 1, and known before | **Decided by the owner:** a linear scale, a senior costs twice and is worth twice (M27). People are dismissed at random |
 | Units and money are mixed in needs | 2 | Accepted: amounts in units, per product |
 | "Ends well" is not defined | 1 | Accepted, REQ-86 |
 | Write the expectation before the run; switch loops off | 1 | Accepted, REQ-94 and REQ-99 |

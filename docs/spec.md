@@ -133,7 +133,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | ID | Requirement |
 |---|---|
 | REQ-10 | Create the people and households from the population description, using the matching table. The number of people in each profession comes out as requested |
-| REQ-11 | Draw personal numbers (spending, caution, adaptability, experience) from distributions the user gives |
+| REQ-11 | Draw personal numbers (spending, caution, learning ability) from distributions the user gives |
 | REQ-12 | Divide shares in firms between households by one concentration setting, from equal to very concentrated |
 | REQ-13 | Find the start: first solve the average economy on paper (one page of equations in which nothing changes), spread it over the people, then let it run. **Settled** means the limits of REQ-74 hold for 24 months in a row, within 600 months; otherwise stop and name what drifts |
 | REQ-14 | Give each person a learning ability and an education. By default they are independent of family and wealth; links are settings |
@@ -158,10 +158,10 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | ID | Requirement | Rule |
 |---|---|---|
 | REQ-30 | How much work is needed | The production that is really possible (plan, machines, materials) × hours per unit for each profession, counted as beginner hours. People cover it according to their level (REQ-38) |
-| REQ-31 | Fewer or more jobs | The firm moves towards the hours it needs, by at most `<MAX SHARE>` a month and at least one person. Working hours stay full: it dismisses, it does not cut everybody's hours. First it does not replace people who leave. Then it dismisses in the order of a setting between *newest first*, *least experienced first* and *most expensive first*. New capacity has no limit on hiring |
+| REQ-31 | Fewer or more jobs | The firm moves towards the hours it needs, by at most `<MAX SHARE>` a month and at least one person. Working hours stay full: it dismisses, it does not cut everybody's hours. First it does not replace people who leave. Then it dismisses at random, without regard to experience. New capacity has no limit on hiring |
 | REQ-37 | Normal movement | Every month a share `<QUIT RATE>` leave their job, also in calm times, and an application succeeds with a chance below 1 |
-| REQ-38 | Experience | `level = 1 + min(1, experience in this profession / years to senior)`. Wage = going wage × level, and work done = level. A new profession starts at level 1, and coming back to an old one keeps its experience |
-| REQ-32 | Applying | A person looking for work applies to jobs in professions they can do, better paid first. When there are not enough jobs, the order is drawn at random, weighted by skill and experience |
+| REQ-38 | Experience | At the start, experience is spread evenly from 0 to a full working life in every profession. `level = 1 + min(1, experience in this profession / working life)`. Wage = going wage × level, and work done = level. A new profession starts at level 1, and coming back to an old one keeps its experience |
+| REQ-32 | Applying | A person looking for work applies to jobs in professions they can do, better paid first. When there are not enough jobs, the order is drawn at random, without regard to experience |
 | REQ-33 | Deciding to retrain | After `<PATIENCE>` months without work, a person compares: `chance of a job * new wage at level 1, rising with experience * months left to work` against staying and the cost. `chance = min(1, open jobs / (seekers + people already training for it))`. They go only if the other income and savings cover needs until the end. Partners do not start in the same month |
 | REQ-34 | Cost of a move | From the movement table, or from missing skills: `time = <MONTHS PER SKILL> * missing skill / adaptability`. Adaptability comes from learning ability, education and age |
 | REQ-35 | Wages | For each profession: `change = <SPEED> * (open jobs per seeker - normal)`, within limits. The same speed up and down, as tested; slower downwards is a setting. Normal is taken from the settled economy. Everyone in a job follows the going wage |
@@ -198,7 +198,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 | ID | Requirement |
 |---|---|
-| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be an industry, a profession, an age, or a range of experience levels |
+| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be all, an industry or a profession |
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
@@ -504,6 +504,7 @@ profession; whether it ends well depends on how easily firms open and on who own
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Experience is spread evenly in every profession, and juniors are not a separate problem in the model. Dismissal is at random; a change cannot aim at a range of experience | Owner's decision |
 | 2027-01-01 | Experience is a linear scale: a senior costs twice as much as a beginner and is worth twice as much (M27). Replaces the proposal of separate junior and senior work | Owner's decision |
 | 2027-01-01 | One firm stands for a whole industry. Competition becomes a number per industry; a "new firm" becomes new capacity or a new product | Owner: each firm represents the whole |
 | 2027-01-01 | Intelligence and education are in the model. Intelligence is called *learning ability* and does only that; education is built up and can be paid for | Owner asked for both; the form is Claude's proposal |

@@ -111,7 +111,7 @@ Both are in the model at the owner's request. They are two different things, and
 |---|---|---|
 | What it is | How fast a person learns | What a person has already learned |
 | Where it comes from | Drawn at random when the person is created; does not change | Built up over years; costs time and money |
-| What it does | Shortens retraining, raises its chance of success, and speeds up gaining experience | Gives skills, and so opens professions |
+| What it does | Shortens retraining and raises its chance of success | Gives skills, and so opens professions |
 | Can policy change it? | No | Yes |
 
 ```
@@ -243,32 +243,31 @@ Abstract: A, B, C. The model never knows what it stands for. Fields are **propos
 | name | text | Only a label |
 | skills required | list of (skill, level 0 to 1) | What the work demands. Skills are abstract too: skill 1, skill 2 |
 | going wage | money per month | What a beginner in this work is paid; moves with shortage and surplus. Experience multiplies it, see below |
-| years to senior | years | After how much experience the scale below reaches its top; fewer years with a higher learning ability |
+| working life | years | From the first job to retirement, for example 40. The scale below rises over all of it |
 
-**Experience is one straight scale (decided).** A senior costs twice as much as a beginner and is worth twice as much, and everything between is linear:
+**Experience is one straight scale, and people are spread evenly along it (decided).** Somebody at the end of working life costs twice as much as a beginner and is worth twice as much, and everything
+between is linear. In every profession, experience at the start is spread evenly from 0 to a full working life.
 
 ```
-level = 1 + min(1, experience in this profession / years to senior)        from 1 (beginner) to 2 (senior)
+level = 1 + min(1, experience in this profession / working life)        from 1 (beginner) to 2 (senior)
 wage  = going wage * level
 work done in an hour = level
 ```
 
-Example with 10 years to senior and a going wage of 10:
+Example with a working life of 40 years and a going wage of 10:
 
 | Experience | Level | Wage | Work done | Cost of one unit of work |
 |---|---|---|---|---|
 | 0 years | 1 | 10 | 1 | 10 |
-| 5 years | 1.5 | 15 | 1.5 | 10 |
-| 10 years or more | 2 | 20 | 2 | 10 |
+| 20 years | 1.5 | 15 | 1.5 | 10 |
+| 40 years | 2 | 20 | 2 | 10 |
 
 What follows from it:
 
-- **The firm does not care who does the work,** because a unit of work costs the same from everybody. So price and production do not depend on the mix of ages. Who is hired or dismissed is decided
-  by the order of dismissal (REQ-31), not by cost.
-- **The household cares a lot.** When a senior changes profession, they start again at level 1: the wage falls by half, and climbs back only over years. A beginner who moves loses nothing. So the
-  same change hurts experienced people more in money, even if they find new work at once.
-- **Losing seniors costs more output than the number of people shows.** Replacing one senior takes two beginners.
-- By itself this does **not** make beginners suffer first from a technology. That happens only if the change, or the order of dismissal, says so (M30).
+- **The average level in every profession is 1.5,** and it stays so: each year some retire at the top and the same number begin at the bottom.
+- **The firm does not care who does the work,** because a unit of work costs the same from everybody. So people are dismissed and hired **at random**, without regard to experience.
+- **The household does care.** Who changes profession starts again at level 1, so an experienced person loses up to half of the wage.
+- **The model does not deal with junior and senior workers as a separate problem.** This is the owner's decision; see section 9.
 
 How much a profession is needed is not stored here. It comes from the firms, because each product needs a different mix of professions.
 
@@ -401,7 +400,7 @@ Makes a product and sells it. It must be modelled completely, with its own asset
 | Field | Type | Unit | Meaning |
 |---|---|---|---|
 | product | link | | What it makes |
-| workers | list of jobs | | Its members, each in a profession and level, with the month they started |
+| workers | list of jobs | | Its members, each in a profession and level |
 | cash | stock | money | Kept as a deposit in the bank |
 | goods in stock | stock | units and value | Made and not yet sold |
 | capital | stock | value | Machines and buildings; wears out, and is renewed by investment |
@@ -498,15 +497,12 @@ What the user introduces into a stable economy. The word is *change*, not shock;
 | Field | Meaning | Example: technology | Example: disaster |
 |---|---|---|---|
 | what | The number in the model that changes | Hours of profession A per unit of product X | Machines of the firms |
-| for whom | All, or a chosen part: an industry, a profession, an age, or a range of experience | All firms that make X; only work up to level 1.3 | A third of the machines |
+| for whom | All, or a chosen part: an industry or a profession | All firms that make X | A third of the machines |
 | how much | To a new value, or by a share | Down by 40% | Down by 50% |
 | start | When it begins | Period 24 | Period 24 |
 | speed | From sudden to slow; how many periods until it is complete | 60 periods | Sudden |
 | lasting | Permanent, or returns after some periods | Permanent | Permanent; firms must rebuild |
 
-- **A change can hit only part of the experience scale.** Example: "from month 24, a technology does the work of profession A up to level 1.3". Then the hours it takes over are
-  taken first from people at or below that level: they are dismissed first, and firms stop hiring people at that level for this work. It can never take over more work than those people did. Later fewer
-  people gain experience, so a shortage of seniors can follow by itself.
 - **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), purchases by the government, orders from outside, machines or people that disappear, taxes, welfare rules, moving costs, outside prices.
   Results such as unemployment, total income or inequality can never be changed directly.
 - **Several changes can run together**, for example a technology that removes hours from profession A and creates the need for a new profession.
@@ -755,7 +751,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 **Proposed**, from section 0 of the spec and the conversation.
 
-1. Who is hurt by a change, and who gains: by profession, level, age, education, wealth, and mix of professions at home?
+1. Who is hurt by a change, and who gains: by profession, age, education, wealth, and mix of professions at home?
 2. How far does a change spread to people it did not touch, and by which road: spending, prices, jobs, worry, or children?
 3. Does the economy settle, where, and how long does it take?
 4. Under which conditions does it end well? What is the smallest thing that turns a bad ending into a good one?
@@ -768,6 +764,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 |---|---|
 | Different firms in the same industry | No winners and losers inside an industry; competition is a number, not a struggle |
 | Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs, unless the firm may go back to the old recipe |
+| Beginners and experienced people being hit differently | The model cannot show a technology that hurts young workers first. Our research reports such a result for the United States |
 | Places and commuting | Moving is easier in the model than in life |
 | Separation and remarriage | Households are more stable than in life |
 | Illness, unpaid work, part time by choice | Hardship and effort that money does not show |
@@ -806,4 +803,4 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |
 | M29 | Is necessity the same for every household? | PROVISIONAL: yes |
-| M30 | Can a change hit only part of the experience scale? | YES: "for whom" may name a range of levels. Proposed by Claude, the owner said to go on with it |
+| M30 | Can a change hit only part of the experience scale? | NO. The owner does not want to deal with juniors separately |

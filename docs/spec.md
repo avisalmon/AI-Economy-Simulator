@@ -334,7 +334,7 @@ The model has many settings, so almost any result can be produced by choosing th
 | REQ-88 | The size of a study is planned first. The first one: 50 settings × 10 seeds × with and without the change = 1,000 runs. There are two seeds: the **population seed** creates the people, and the **run seed** the events. The settled start is saved for each setting and population seed |
 | REQ-99 | Each loop of 1.7a can be switched off, to see which one causes a result |
 
-### 1.10a The core (proposed)
+### 1.10a The core (decided)
 
 Everything above stays in the model. To be able to find a fault, it starts with a core, and the rest is switched on one part at a time, each after the checks of 1.8 pass again.
 
@@ -350,7 +350,17 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 | | Outside world: none |
 | | Firms that use more people when pay falls (REQ-49): off |
 
-Then, one at a time: passing of time with pensions; education; future professions; caution; firms that use more people when pay falls; homes; shares; the outside world; the central bank's rule; service. The owner has not decided this order.
+Then the rest is switched on, one at a time, in this order (**decided**):
+
+1. Passing of time: people age, enter work, retire and receive pensions
+2. Education
+3. Future professions
+4. Caution
+5. Firms that use more people when pay falls (REQ-49)
+6. Trade in homes, and then in shares
+7. The outside world, the central bank's rule, and compulsory service
+
+**The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement, and passing of time is the first part to be added.
 
 ### 1.11 Not in stage 1
 
@@ -652,6 +662,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-01 | The core and the order of adding the other parts (1.10a) | Owner agreed with Claude's suggestion |
 | 2027-01-01 | The economy normally starts with 5% unemployment; the user can set another value, and tests cover 3% to 8% | Owner agreed with Claude's suggestion |
 | 2027-01-01 | Technology stays in the background: it lowers the work needed for each unit, and does not raise pay directly. There is no setting for a direct share of the gain (M33). How many jobs remain in total is a result | Owner's decision, against Claude's suggestion to make it a setting |
 | 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |

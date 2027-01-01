@@ -68,6 +68,23 @@ A change may destroy jobs, create them, or move them. Prices may fall because co
 gain from cheaper goods or lose when their assets lose value. Unemployment, prices, growth and inequality are **results of the run, never
 settings**. For the AI use case the starting hypothesis is that work will **not** necessarily disappear; that too is only a hypothesis to test.
 
+### The economy by itself: the government does not react
+
+**Decided by the owner.** We want to see how the **economy** responds to a change: people, firms, wages and prices. If the government also acted to help, we would measure the help and the economy together, and could not tell them apart.
+So the government behaves as it does when everything is stable, as in an experiment in which one thing is changed and the rest is held still.
+
+| The government | In the model |
+|---|---|
+| Goes on as before | The same welfare rules, the same purchases, the same public jobs. A person who loses a job receives the benefit that the rule already gave; that is not a reaction |
+| Keeps its books | It borrows when it receives less than it pays, and its tax rates then move slowly until the debt is back at a **fixed** goal. So it does not add money without end. This is the only thing that moves *(proposed by Claude; the reason is below)* |
+| Does **not** do | New help, new spending, changed rules, pushing prices or jobs back, lowering interest to help |
+
+**Help by the government is a separate experiment.** It is a change like any other, chosen by the user, and is compared with the run without it. Then we can say what the economy does alone, and what the help adds.
+
+**Why tax rates are not simply frozen.** We tried it in the tiny model (300 random settings, one industry). With frozen rates only 5 settled after a technology change, and prices fell almost to zero, because nothing held them. With rates that follow the debt 223 settled.
+
+**What we accept because of this.** After a permanent change prices may settle at a new level and not return to the old one. They stop, but they are not pushed back. A bad ending in this model means "the economy alone did not recover", not "nothing could be done".
+
 ### What it is not
 
 - **Not an AI model.** AI is one scenario among others.
@@ -196,11 +213,12 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-51 | Unpaid loans | The bank takes the loss from its own capital |
 | REQ-52 | Taxes | Four rates: wages, profits, purchases, income from assets |
 | REQ-53 | Welfare | A list of general rules: condition, amount, duration. Three are given at the start, each with its number in 1.14: unemployment benefit, child allowance, and income support up to a line. **How much hardship there is depends directly on them,** so a result about hardship is always shown for several values |
-| REQ-54 | Government debt | `target = starting rate * (1 + <DEBT STRENGTH> * (debt - goal) / goal)` for the taxes the user lists, by default all four alike, kept between 0 and 0.7. Each month the rate covers `<TAX SPEED>` of the way. `goal` grows each month by `<PRICE PULL> * (1 - price level / starting price level)`, the bracket kept between −1 and 1: this is what brings the price level back (M31). With `<PRICE PULL>` 0 the goal is a fixed amount of money, and prices stop sliding but do not return. The user's rate is a cause; the rate really paid is a result |
+| REQ-54 | Government debt | `target = starting rate * (1 + <DEBT STRENGTH> * (debt - goal) / goal)` for the taxes the user lists, by default all four alike, kept between 0 and 0.7. Each month the rate covers `<TAX SPEED>` of the way. The goal is a **fixed** amount of money. Policy option, off by default: `goal` grows each month by `<PRICE PULL> * (1 - price level / starting price level)`, the bracket kept between −1 and 1, which brings the price level back with new government debt. The user's rate is a cause; the rate really paid is a result |
 | REQ-55 | Pension fund | `<PENSION PART>` of each wage goes to the adult's own account. The fund holds shares and deposits, and every account gains and loses with them. In retirement an account pays itself out evenly over the expected months left (half of the months to the highest age). The fund keeps `<FUND CASH>` months of pensions as deposits. If that is not enough, all pensions of the month are paid in the same proportion, the rest stays in the account, and income support covers the household |
 | REQ-56 | Interest rates | Yearly, divided by 12. Base rate: fixed at `<BASE RATE>`, or with the central bank's rule on, `<BASE RATE> + <RATE STRENGTH> * price rise in the last 12 months`, never below 0. Government debt, reserves and central bank loans pay the base rate; loans pay `<LOAN SPREAD>` more; deposits pay `<DEPOSIT SPREAD>` less, never below 0. Paid in step 6. In stage 1 the rate acts only through these payments |
 | REQ-57 | Outside world, optional | Buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
 | REQ-58 | Government as buyer and employer | Each month it buys fixed amounts of each product and employs fixed numbers in each profession, set by the user; they do not react by themselves. It pays its share of needs (M7) |
+| REQ-69 | The government does not react | In every normal run its welfare rules, purchases and jobs stay as they were before the change; only its tax rates move, by REQ-54. Any other action of the government, or of the central bank, is a change that the user adds, and the result says so. A test compares them before and after the change |
 | REQ-59 | Compulsory service, optional | A share of new adults serves `<SERVICE MONTHS>` at a fixed pay before entering work |
 
 ### 1.7 The change
@@ -578,7 +596,7 @@ table) are in its own file and are not listed here.
 | `<BANK TARGET>` | share of loans, **above** the minimum | 0.04 | 0.01-0.1 |  |
 | `<DEBT STRENGTH>` | number | 0.9 | 0.2-2 | 0.9: debt 10% above its goal raises each tax rate by 9% of itself |
 | `<TAX SPEED>` | share per month | 0.1 | 0.03-0.3 |  |
-| `<PRICE PULL>` | share per month | 0.005 | 0-0.01 | 0: prices do not return to their old level |
+| `<PRICE PULL>` | share per month | 0 (off) | 0-0.01 | A policy of the government, not part of the normal run |
 | `<UNEMPLOYMENT BENEFIT>` | share of the last wage | 0.5 | 0.2-0.8 | For 12 months |
 | `<CHILD ALLOWANCE>` | share of the child's needs | 0.5 | 0-1 |  |
 | `<INCOME SUPPORT LINE>` | share of the household's needs | 0.8 | 0-1.1 | Below 1, the poorest are in hardship by this setting |
@@ -614,6 +632,9 @@ table) are in its own file and are not listed here.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | The government does not react to a change: fixed welfare rules, purchases and jobs. Help is a separate experiment. `<PRICE PULL>` is off | Owner: we want to check the response of the economy itself |
+| 2027-01-01 | So the price level stops moving after a permanent change, but may stay at a new level. This replaces the earlier "anchored" in M31 | Follows from the decision above |
+| 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | **Proposed by Claude,** with a test. Not confirmed by the owner yet |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
 | 2027-01-01 | Starting unemployment 5% is used for now | **Not decided.** Claude's suggestion, the owner has not answered |

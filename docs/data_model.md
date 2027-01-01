@@ -487,7 +487,7 @@ except the child allowance, which is **decided**.)
 | tax rules | four rates | | On wages, profits, purchases, and income from assets (M6) |
 | welfare rules | list of rules | | Who receives money, and how much; see below |
 | debt | stock | money | What it has borrowed to cover a deficit |
-| debt goal | number | money | Above it taxes rise, below it they fall. It moves slowly to bring the price level back (REQ-54) |
+| debt goal | number | money | Above it taxes rise, below it they fall. Fixed (REQ-54) |
 
 ### Public service: army, hospital, school
 
@@ -760,7 +760,7 @@ there after a small push.
 3. **Firms that expect empty places.** They advertise more jobs than they need to fill. Otherwise they are always short of goods, and the margin climbs by itself.
 4. **Slow buying of machines.** A firm closes only about 1% of the gap each month. At 4% and above, a small rise in sales brought a flood of orders for machines, which raised sales again, and the test went into long swings.
 5. **No trapped money** in firms or in the bank.
-6. **One anchor for prices.** The government's debt goal. By itself it stops prices from sliding forever, but does not bring them back. So the goal rises slowly while prices are below their starting level, and falls while they are above (`<PRICE PULL>`).
+6. **One anchor for prices.** The government's debt goal. It is a fixed amount of money. It stops prices from sliding forever, but does not bring them back to the old level. Bringing them back would be an initiative of the government, and that is off (spec, section 0).
 
 **What may stay different forever after a permanent change (decided by the owner):**
 
@@ -768,7 +768,7 @@ there after a small push.
 |---|---|---|
 | Unemployment | Yes, for many years | What people are "used to" slowly follows what really happens; `<HOLD>` decides how far |
 | The split between wages and profit | Yes | The margin has no normal value to return to; only new capacity above a barrier presses it down |
-| The general level of prices | No, it is anchored, but the way back can take decades | The debt goal, which moves with the price level. Single prices do move |
+| The general level of prices | Yes, once; then it stops | The fixed debt goal holds the amount of money. Without it prices would move without end |
 
 These rules were tested in a tiny throwaway model (one industry with machines, one average household, 100 workers, taxes on wages and profits, invented numbers; not in the repo). **Not in the test:** several professions, the bank, pensions, homes, ageing, retraining, luck.
 
@@ -788,7 +788,19 @@ Unemployment 10 years after the change began, compared with the start, in the ru
 | Less work needed | 2 | 46 | 144 | +3.2 | −0.6 to +11.2 |
 | More work needed | 93 | 248 | 26 | 0.0 | −5.0 to +4.7 |
 
-**What this says, and what it does not**
+**These runs had `<PRICE PULL>` on.** It is now off, because the government does not react. The same rules without it, and with frozen tax rates, in 300 random settings; the middle case of all runs:
+
+| After 20% less work needed | Tax rates follow the debt (**the normal run**) | Tax rates frozen |
+|---|---|---|
+| Settle | 223 | 5 |
+| Unemployment after 10 years | +4.8 points | +6.4 points |
+| Unemployment after about 80 years | the same as before | +4.9 points |
+| Prices after 10 years | −46% | −48% |
+| Prices after about 80 years | −60% | −98%, still falling |
+
+After the 3-month push 271 of the 300 settle, and after 15% more work needed also 271.
+
+**What this says, and what it does not** (about the runs with `<PRICE PULL>` on)
 
 - **The direction comes from the change, not from the rules:** the opposite change gives mostly the opposite result. With the earlier rules unemployment could only end higher. The first two groups overlap a little, and those between 1 point and the next group are not shown.
 - After a change that saves work, higher unemployment for about ten years is the common case here, and it then fades in nearly all runs that settle. That fading comes from our anchor and from falling wages and prices: **with the first values, the price falls by about half before it returns, which is hard to believe in life.** A test with several industries may look different.
@@ -909,7 +921,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M12 | Which households own shares at the start? | AGREED by the owner: One setting for concentration, from equal to very concentrated. Every important run is repeated at several values |
 | M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
 | M14 | Who lends to the government? | PROVISIONAL: the bank, without a limit in stage 1. The central bank only when the bank itself has failed |
-| M15 | Does the government hire and dismiss in reaction to a change? | PROVISIONAL: no. Its jobs stay constant; only taxes and welfare react by themselves |
+| M15 | Does the government react to a change? | ANSWERED by the owner: no. Its welfare rules, purchases and jobs stay as they were. Help is a separate experiment |
 | M16 | When does new capacity or a new product appear, and who pays for it? | AGREED by the owner for "new firms". Restated: capacity grows when demand needs it, and a high margin is pressed down by others who want to enter. Paid by cash, a loan, and new shares |
 | M17 | Who pays for retraining, and what does the household live on meanwhile? | AGREED by the owner: A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare |
 | M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people |
@@ -919,13 +931,13 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at the end of working life. Each adult has an account in the pension fund, paid out evenly over the expected years left; what remains is inherited |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
-| M25 | What does the government do when its debt moves away from its goal? | PROVISIONAL: all tax rates move in the same proportion, slowly; and the goal itself moves to bring prices back (REQ-54) |
+| M25 | What does the government do when its debt moves away from its goal? | PROPOSED: only bookkeeping. All tax rates move in the same proportion, slowly, until the debt is back at a fixed goal (REQ-54) |
 | M26 | How does a firm set its price? | PROVISIONAL: cost plus a margin that moves (REQ-42, REQ-47) |
 | M27 | Inside one profession, is a senior doing different work, or the same work faster? | ANSWERED by the owner: the same work. A senior costs twice and is worth twice, on a linear scale |
 | M28 | Is learning ability linked to family or wealth? | PROVISIONAL: no; a setting |
 | M29 | Is necessity the same for every household? | PROVISIONAL: yes |
 | M30 | Can a change hit only part of the experience scale? | NO. The owner does not want to deal with juniors separately |
-| M31 | What may stay different forever after a permanent change? | ANSWERED by the owner: unemployment and the split between wages and profit may; the general price level is anchored |
+| M31 | What may stay different forever after a permanent change? | ANSWERED by the owner: unemployment and the split between wages and profit. Revised: also the general price level, which stops but is not pushed back, because the government does not react |
 | M32 | Does part of the experience count after moving to a close profession? | PROPOSED: yes, by how close the skills are |
 | M33 | Does a technology that saves work raise pay directly? | ANSWERED by the owner: no. It lowers the workforce needed for each unit; pay moves only by how scarce workers are |
 | M34 | What unemployment does the economy start with? | **OPEN.** 5% is used for now, Claude's suggestion |

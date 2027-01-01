@@ -561,7 +561,7 @@ table) are in its own file and are not listed here.
 |---|---|---|---|---|
 | `<HABIT>` | months | 48 | 12-120 | How slowly the usual level follows |
 | `<HOLD>` | share | 0 | 0-1 | Part of the usual level that never adapts. 0: unemployment can settle at a new level (owner's decision); above 0 it returns in the end. Both are always run |
-| `<START UNEMPLOYMENT>` | share | 0.05 | 0.03-0.08 | **Provisional:** Claude's suggestion, the owner has not confirmed it |
+| `<START UNEMPLOYMENT>` | share | 0.05 | 0.03-0.08 | Decided by the owner as the normal start; each economy can set another value |
 | `<MATCH CHANCE>` | chance | 0.7 | 0.5-0.9 | Together with the quit rate it must allow the starting unemployment; otherwise the start is refused |
 | `<WAGE SPEED>` | per month | 0.03 | 0.01-0.05 | At 0.1 a reviewer found endless waves of pay and retraining |
 | `<SMOOTHING>` | share per month | 0.2 | 0.1-0.4 | Of the tightness that wages follow |
@@ -652,7 +652,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
-| 2027-01-01 | Starting unemployment 5% is used for now | **Not decided.** Claude's suggestion, the owner has not answered |
+| 2027-01-01 | The economy normally starts with 5% unemployment; the user can set another value, and tests cover 3% to 8% | Owner agreed with Claude's suggestion |
 | 2027-01-01 | Technology stays in the background: it lowers the work needed for each unit, and does not raise pay directly. There is no setting for a direct share of the gain (M33). How many jobs remain in total is a result | Owner's decision, against Claude's suggestion to make it a setting |
 | 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |
 | 2027-01-01 | Second revision of the rules: wages, margin, tax rule, household budget, retraining, debts of an industry, order of the month, settings table | Written exactly as tested in a tiny model where a test was possible |

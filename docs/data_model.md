@@ -936,7 +936,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M31 | What may stay different forever after a permanent change? | ANSWERED by the owner: unemployment and the split between wages and profit. Revised: also the general price level, which stops but is not pushed back, because the government does not react |
 | M32 | Does part of the experience count after moving to a close profession? | PROPOSED: yes, by how close the skills are |
 | M33 | Does a technology that saves work raise pay directly? | ANSWERED by the owner: no. It lowers the workforce needed for each unit; pay moves only by how scarce workers are |
-| M34 | What unemployment does the economy start with? | **OPEN.** 5% is used for now, Claude's suggestion |
+| M34 | What unemployment does the economy start with? | ANSWERED by the owner: 5% in the normal start; each economy can set another value |
 | M35 | Who bears it when a pension or a wage cannot be paid in a month? | PROVISIONAL: wages are never left unpaid, the firm dismisses first. Pensions are cut in proportion for that month, and income support covers the household |
 | M36 | When there are too many workers, does pay fall as easily as it rises? | ANSWERED by the owner: yes |
 | M37 | Do firms carry loans in calm times? | PROPOSED: yes, a normal loan that is renewed; otherwise the bank empties and cannot lend in a crisis |

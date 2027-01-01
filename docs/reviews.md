@@ -78,7 +78,7 @@ The same ten roles and models each time, without memory of the earlier rounds. I
 | A lasting new level of unemployment is impossible | 4 | `<HOLD>` 0 in the normal run |
 | The bank empties out | 4 | A normal loan for firms, REQ-50 |
 | Our own 20% limit forbids an answer | 4 | It applies before the change, not after, REQ-89 |
-| Only the government brings jobs back | 4 | **Owner:** the government does not react at all. Whether firms use more people when pay falls is open (M38) |
+| Only the government brings jobs back | 4 | **Owner:** the government does not react at all. Firms that use more people when pay falls are a later option (M38) |
 | Pay should fall more slowly than it rises | 4 | **Not accepted by the owner** |
 | The core is not defined | 3, 4 | Spec, 1.10a (proposed) |
 

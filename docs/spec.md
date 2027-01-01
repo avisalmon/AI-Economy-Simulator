@@ -204,6 +204,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-45 | New capacity and new products | Capacity grows by REQ-43, whenever demand needs it; **no high margin is required**. A high margin attracts others, and that is `<PRESS>` in REQ-47. Paid from cash, then by a loan. What is still missing comes from the owners: the firm first stops paying out, and then issues new shares to its present owners in proportion, at the price of the machines, **before** the machines are bought; what owners cannot pay is not bought. A product nobody makes yet can start when its normal amount becomes more than 0; its first margin is the average of all industries, and its first owners are all shareholders in proportion |
 | REQ-46 | Shrinking | In step 4 the firm counts the cash it has and can borrow. It dismisses at once the people whose wage it could not pay, before they work, so wages are never left unpaid. What it cannot carry is closed, and the rest stays responsible for the debt (data model, section 7) |
 | REQ-48 | New technology | A new recipe, used automatically along a curve, or only if the firm finds it cheaper; the user chooses. The old recipe goes on until the new one has people. A new recipe only changes the work (and machines and materials) needed for one unit. **It never raises pay directly**: pay moves only by REQ-35 |
+| REQ-49 | Cheaper people, optional | **Off in the core:** each unit needs a fixed amount of work, whatever people cost. As a later option, a firm may use more people and fewer machines when pay falls compared with the price of machines. Its rule is not written yet. A result about lasting unemployment says that this option was off, and is compared with it once it exists |
 
 ### 1.6 Bank, government, pension fund, central bank, outside world
 
@@ -347,8 +348,9 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 | Rent paid to the owners of homes, at a fixed rent | Trade in homes: off |
 | | Passing of time: off. Nobody ages, and retired people are a fixed group. The pension fund only passes contributions on to them |
 | | Outside world: none |
+| | Firms that use more people when pay falls (REQ-49): off |
 
-Then, one at a time: passing of time with pensions; education; future professions; caution; homes; shares; the outside world; the central bank's rule; service. The owner has not decided this order.
+Then, one at a time: passing of time with pensions; education; future professions; caution; firms that use more people when pay falls; homes; shares; the outside world; the central bank's rule; service. The owner has not decided this order.
 
 ### 1.11 Not in stage 1
 
@@ -642,6 +644,7 @@ table) are in its own file and are not listed here.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | In the core a product needs a fixed amount of work, also when pay falls. Later an option, to compare (REQ-49, M38) | Owner agreed with Claude's suggestion |
 | 2027-01-01 | Pay falls as easily as it rises: one limit for both directions | Owner's decision, against Claude's suggestion of slower falls |
 | 2027-01-01 | Fourth revision of the rules: slower wages, a floor for normal movement, `<HOLD>` 0, a normal loan for firms, a better rule for retraining, the core defined | Reviews of round four; tested with two industries, two professions and a bank (data model, section 5) |
 | 2027-01-01 | The government does not react to a change: fixed welfare rules, purchases and jobs. Help is a separate experiment. `<PRICE PULL>` is off | Owner: we want to check the response of the economy itself |

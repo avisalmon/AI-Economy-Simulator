@@ -940,4 +940,4 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M35 | Who bears it when a pension or a wage cannot be paid in a month? | PROVISIONAL: wages are never left unpaid, the firm dismisses first. Pensions are cut in proportion for that month, and income support covers the household |
 | M36 | When there are too many workers, does pay fall as easily as it rises? | ANSWERED by the owner: yes |
 | M37 | Do firms carry loans in calm times? | PROPOSED: yes, a normal loan that is renewed; otherwise the bank empties and cannot lend in a crisis |
-| M38 | Do firms use more people when pay falls? | **OPEN.** Now no: a recipe needs a fixed amount of work |
+| M38 | Do firms use more people when pay falls? | ANSWERED by the owner: not in the core; a recipe needs a fixed amount of work. Later an option, to compare with (REQ-49) |

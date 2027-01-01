@@ -120,13 +120,14 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? The owner said "probably a Python script"; not yet decided | OPEN |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | OPEN |
-| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later . Settled so far: a government that pays child allowances | OPEN |
+| Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances | OPEN |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
 ## 3. Decisions log
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Keep every element as general as possible. The cost of a child is a general model of how much money is needed to support them, for example for education, not a fixed rule | Owner's decision |
 | 2027-01-01 | Both levels exist: individuals with their own profession and job, inside a household that shares property, savings and debts | Owner: partners are affected differently, but one can support the other; a couple who are both hit is a different case |
 | 2027-01-01 | Children are in the model. They have no work and no wealth, they cost money, and they count for child allowances | Owner: the economy has to pay for them |
 | 2027-01-01 | The term is **change**, not shock. Speed is an attribute of a change: from slow to sudden (a shock) | Owner's decision |

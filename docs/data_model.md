@@ -28,9 +28,9 @@ One or more adults, and any number of children. Everything that is shared is her
 | savings | stock | money | Cash that can be used at once | decided |
 | assets | stock | money | Things owned that bring in income; details open | decided |
 | debt | stock | money | What it owes | decided |
-| basic expenses | flow | money per period | What it must spend to live; grows with each member, children included | decided |
 
 Calculated, never stored: **household income** = wages of its adults + income from assets + allowances and benefits − taxes.
+**Household needs** = the sum of the needs of its members, plus what is shared, such as housing.
 **Net wealth** = savings + assets − debt.
 
 ### Person: an individual
@@ -38,6 +38,7 @@ Calculated, never stored: **household income** = wages of its adults + income fr
 | Field | Type | Unit | Who | Meaning | Status |
 |---|---|---|---|---|---|
 | household | link | | all | Exactly one | decided |
+| needs profile | link | | all | How much money this person needs; see below | proposed form |
 | age | number | years | all | | decided |
 | profession | link | | adult | Profession A, B, ... | decided |
 | experience | number | years | adult | In the current profession | decided |
@@ -46,10 +47,23 @@ Calculated, never stored: **household income** = wages of its adults + income fr
 | job | link or none | | adult | None means not working | decided |
 | wage | flow | money per period | adult with a job | Paid into the household's savings | decided |
 
-**Child:** a person with no profession, no job, no wage and no wealth. A child adds to the household's expenses, and the household receives
+**Child:** a person with no profession, no job, no wage and no wealth. A child adds to the household's needs, and the household receives
 a child allowance for it.
 
 **A person never holds money.** Only the household does. This keeps one place for each amount, so nothing is counted twice.
+
+### Needs profile: how much money a person needs
+
+A general rule that the user defines, used for children and adults alike. Nothing about children is fixed in the model itself.
+
+| Field | Type | Unit | Meaning | Status |
+|---|---|---|---|---|
+| name | text | | For example "child 1", "adult 1" | proposed |
+| need | list of (category, age from, age to, amount) | money per period | How much is needed, by category and age. Categories are only labels the user chooses, for example living or education | proposed form |
+| can be cut | share per category | 0 to 1 | How much of it can be given up when money is short | proposed |
+
+The simplest profile is one category with one amount for all ages. The general principle (a model of how much money it takes to support a child, for
+education and the like) is **decided**; this form of it is proposed.
 
 ### Government (only what the household part needs so far)
 
@@ -57,6 +71,7 @@ Pays a child allowance per child. The money has to come from somewhere, so the g
 
 ## 3. Relationships, in words
 
+- Each person follows one needs profile. One profile serves many people.
 - A household has one or more people. A person belongs to exactly one household.
 - An adult has one profession. A profession has many adults.
 - An adult has one job or none. The wage belongs to the job; the money goes to the household.
@@ -109,4 +124,6 @@ _(What we do not model, and what that could distort.)_
 | M4 | What exactly are "assets": a home, shares in firms, or one general kind at first? Shares must be owned by someone for profits to have a destination | OPEN |
 | M5 | What does a household do first when money runs out: cut spending, use savings, sell assets or borrow? | OPEN |
 | M6 | Which other government payments exist, for example unemployment benefit, and which taxes pay for them? | OPEN |
+| M7 | Who pays for each need: the household, the government, or both? Education is the obvious case | OPEN |
+| M8 | Does money spent on a child's education change the skill they have as an adult? Only relevant if children grow up (M1) | OPEN |
 

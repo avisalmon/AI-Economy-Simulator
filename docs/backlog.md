@@ -13,6 +13,8 @@
 | Data model: complete first draft | DONE |
 | Data model: owner decides M1, M12, M16, M17 | DONE |
 | Data model: walk one family through a change, with numbers, and check the balance ([walkthrough](walkthrough.md)) | DONE |
+| The core: one example economy worked out in numbers, at the level of averages ([core](core.md)) | DONE, not reviewed |
+| The core: the same example with whole people | OPEN |
 | Data model, approved by the owner | DONE |
 | Full spec: first draft written, waiting for approval | WIP |
 | Epics and first sprint planned, approved | TODO |

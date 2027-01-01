@@ -817,15 +817,15 @@ finds everything else, so that nothing moves:
 | 2 | Costs and prices | For all products together: `price = (1 + margin) * (work * wage + materials * their prices + wear * price of machines)`. Linear equations, solved exactly |
 | 3 | Incomes and spending | REQ-20, 21 and 24 for the average household of each kind, with savings of step 6 |
 | 4 | Quantities | Each product = households + government + materials + worn machines + exports |
-| 5 | Scale of the recipes | For **each profession**, its work per unit in all recipes is multiplied by one number, so that the work needed equals the work available. So the user's numbers within a profession keep their proportions, and the mix of professions follows from how many people there are |
-| 6 | Stocks | Savings = `(1 - tendency) * surplus / use of savings`, never below 0. Cash of firms so that what is paid out equals the profit. Machines and stock at their wanted levels. Loans of firms at `<LOAN SHARE>`. Bank capital at its target, and the bank pays out all its profit. Then **government debt = deposits + bank capital + the government's account − loans − machines and homes of the bank**; the goal is set to it |
+| 5 | Mix of the recipes | For each profession, its work per unit in all recipes is multiplied by one number, so that the work needed of each profession equals the work available. **Only the mix can be found this way:** if all recipes were 20% smaller, people would simply buy more, and the same people would work. So the numbers are chosen so that their average, weighted by work, is 1, and the size stays as the user gave it |
+| 6 | Stocks | Savings = `(1 - tendency) * surplus / use of savings`, never below 0; the wallet also holds last month's income from assets. Cash of firms so that what is paid out equals the profit: `<CASH BUFFER>` × monthly costs + `(1 - <PAYOUT>) / 0.1 - 1` times the profit after tax. Machines and stock at their wanted levels. Loans of firms at `<LOAN SHARE>`. Bank capital at its target, and the bank pays out all its profit. Then **government debt = deposits + bank capital + the government's account − loans − machines and homes of the bank**; the goal is set to it |
 | 7 | Taxes | All the user's rates are multiplied by one number, so that the government receives what it pays out. The result is the *starting rate* of REQ-54 |
 | 8 | Open jobs | `leavers = <QUIT RATE> * people with a job + people who retire`. `Looking` = people without a job at the moment of applying, so this month's leavers and new adults are in it. Find the number of advertised jobs `V` for which `V * (1 - exp(-<MATCH CHANCE> * looking / V)) = leavers`. Starting tightness = V / (V + looking), and `usual` starts there |
 | 9 | Pensions | The number of retired people follows from REQ-17 to 19. What the fund owns is set so that contributions + its earnings = pensions |
 
 Steps 2 to 7 are repeated until nothing changes by more than one part in a billion, at most 1,000 times; then the start is refused. If a step has no answer, for example when leavers are more than the people looking could replace, the start is refused with the
 reason. Then the average is spread over people (REQ-10 to 14), and the version without luck runs until it settles (REQ-13).
-In the test, steps 2, 3, 6, 7 and 8 gave a start that moved by less than 0.2%. Steps 5 and 9 have not been tried.
+In the [core example](core.md), steps 1 to 8 gave a start in which no number moved for 240 months. That was with averages, without single people. Step 9 has not been tried with a fund that owns something.
 
 **Neither check shows that the model describes the real world.** That needs real data, which is stage 2.
 

@@ -8,11 +8,18 @@
 |---|---|
 | Deep research report in `docs/` | DONE |
 | Development method adapted and in the repo | DONE |
-| Interview | TODO |
+| Interview | WIP |
 | Thin spec, approved | TODO |
 | Data model, approved | TODO |
 | Full spec, approved | TODO |
 | Epics and first sprint planned, approved | TODO |
+
+## Later stages (not planned yet)
+
+| Item | Status |
+|---|---|
+| Stage 2: real data from a specific economy, for example Israel | IDEA |
+| Mathematical treatment of the model | IDEA |
 
 ## Epic 1 and on
 

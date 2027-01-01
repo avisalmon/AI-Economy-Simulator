@@ -2,7 +2,7 @@
 
 > Status: **draft in progress**, started at the owner's request while section 0 of the spec still waits for approval. Done so far: households and people (the owner considers this part enough), and a first draft of firms, bank, government and
 > central bank. Professions, moving between them, products, welfare rules
-> and the change: first draft. Not written yet: order of events, beginnings and endings. **Needs the owner's approval before the full spec is written.**
+> and the change: first draft. Order of events: first draft. Not written yet: beginnings and endings. **Needs the owner's approval before the full spec is written.**
 
 ## 1. Picture
 
@@ -531,7 +531,25 @@ there after a small push. We will look for a starting state in which every stock
 
 ## 6. What changes when
 
-_(Order of events in one period. For each event: what it reads and what it changes.)_
+One step is **one month** (**decided**). Twenty years are 240 steps. The order below is **proposed**.
+
+| # | What happens | Uses | Changes |
+|---|---|---|---|
+| 1 | The change, if there is one, moves to its value for this month | The change | The cause it touches |
+| 2 | Firms look at last month's sales, estimate demand, set prices, and plan production | Sales, stock, costs | Plans, prices |
+| 3 | Jobs: firms dismiss or open jobs; people apply, are hired, or start retraining | Plans, movement table | Jobs, activity |
+| 4 | Firms produce, using workers, machines, and materials already in hand | Jobs, machines, materials | Goods in stock |
+| 5 | Money comes in: wages (less tax and pension contribution), welfare, pensions, rent | Jobs, rules | Wallets |
+| 6 | Households decide how much to spend and buy; firms and government buy what they need | Wallets, needs, spending profile, caution, prices | Goods, wallets |
+| 7 | Firms settle: taxes, loan payments, investment, dividends | Sales, profit | Cash, loans, machines |
+| 8 | Bank and government settle: interest, new loans, missed payments, government borrowing; the central bank sets the rate | All of the above | Loans, debt, rates |
+| 9 | Time passes: people age and gain experience, retraining advances, machines wear out | | Ages, experience |
+| 10 | The balance check runs, and the month is recorded | Everything | Nothing |
+
+- **No circles inside a month.** Prices depend on demand, and demand depends on prices. To avoid that loop, firms decide by what they saw **last month**, like a
+  register in a digital circuit that breaks a combinational loop. The delay is also realistic: nobody knows today's total sales in advance.
+- **Firms pay wages before they sell.** So they need cash or a loan, and a firm can fail because it ran out of cash even if it is profitable.
+- **Nobody is always first.** When jobs or goods are short, the order of people and households is drawn at random each month, using the run's seed.
 
 ## 7. Beginnings and endings
 

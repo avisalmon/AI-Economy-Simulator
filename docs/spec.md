@@ -97,7 +97,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | 2 | Which questions must it answer? | *(intent document)* Under what conditions automation changes the distribution of income, assets, opportunity and purchasing power, and how the economy adapts over time |
 | 3 | What is it **not**? | *(intent document)* Not an economic forecast; not an average unemployment prediction or a list of professions at risk |
 | 4 | Which economy: an invented small one, Israel, or any country? | In stages. First a fully abstract economy: profession A, profession B, with attributes such as number of people and experience; no real names and no real data. Then real data from a specific economy, for example Israel, placed on the same abstraction to play real scenarios |
-| 5 | What time span and step: months, quarters, years? | *(intent document)* A step of a month or a year, to be chosen; horizon 10-20 years |
+| 5 | What time span and step: months, quarters, years? | A step of one month. Horizon 10-20 years *(intent document)* |
 | 6 | What does a person see at the end of a run? | *(intent document)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, real purchasing power, poverty, inequality, profit share, government revenue. Which of these belong in stage 1 is open |
 | 7 | How will we know that it works? | *(intent document)* Consistent accounting, a stable run without a change, sensitivity tests. Fit to real data belongs to stage 2 |
 
@@ -119,7 +119,7 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 |---|---|---|
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? The owner said "probably a Python script"; not yet decided | OPEN |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
-| Q3 | Time step: a month or a year? | OPEN |
+| Q3 | Time step: a month or a year? | ANSWERED: a month |
 | Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances, and firms. Discussed and drafted, not confirmed: one bank, and a central bank as a policy rule | OPEN |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
@@ -127,6 +127,7 @@ _(Written only after [data_model.md](data_model.md) is approved. High-level chap
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | One step is one month | Proposed by Claude, confirmed by the owner: savings can run out within months, and a yearly step would hide it |
 | 2027-01-01 | A household can own four kinds of assets: its home, a rental home, shares, and a pension | Proposed by Claude, confirmed by the owner |
 | 2027-01-01 | The model must pass two separate checks: balance (exact, every period) and stability (no change means it settles) | Owner: we must be able to calculate and stabilize it, with all the connections balanced |
 | 2027-01-01 | A product is described by what it takes to make a unit, and by how people want it | Claude's proposal, accepted by the owner |

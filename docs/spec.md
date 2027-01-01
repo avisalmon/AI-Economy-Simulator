@@ -359,6 +359,49 @@ The crowd is the heart of the screen, because it shows both levels of the model 
 - Charts on the screen can be pointed at and clicked, so they are drawn with Plotly. matplotlib stays for saved pictures.
 - Every chart can be saved as a picture, and its numbers as a table.
 
+#### What it looks like, and how it feels to understand a result
+
+**Proposed.** These are drawings, not output of a simulator, which does not exist yet. All numbers are invented, except in pictures 4 and 6, where
+they come from the [walkthrough](walkthrough.md). They show the form of an answer, not an answer.
+
+The feeling we want is of an investigation: each picture answers one question and raises the next one.
+
+**"I wonder what happens if…"** You complete a sentence, and see at once what you have asked for.
+
+![A sentence with blanks describing a change, and a curve of the change over time](images/ux-1-change.png)
+
+**"So what did it do?"** You see the gap open. Here unemployment doubles and then comes most of the way back, production falls and then ends higher, and prices fall. It
+looks almost like good news. But one line does not come back: hardship.
+
+![Four measures with and without the change](images/ux-2-effect.png)
+
+**"Who are these people?"** You go to the crowd and move through the months. The trouble starts in homes with profession A. In homes with two of them it turns
+red. Later a few marks change color in homes that have nothing to do with A. That is the change spreading, and you can see it happen.
+
+![Three hundred households as marks, colored by their state, in three different months](images/ux-3-crowd.png)
+
+**"What happened to this one?"** You click one mark, and it becomes a family. Both lose their jobs, six months of savings, and then the needs are not covered. A
+percentage has become a story.
+
+![One family's income, spending and savings month by month](images/ux-4-family.png)
+
+**"Why didn't they just move to another profession?"** Some did. You see where they went, and who is still looking: almost all from A.
+
+![Flows of people between professions](images/ux-5-moves.png)
+
+**"But if production is the same, where did the money go?"** Wages were cut in half, and a new arrow appeared: profit to the owners. Spending did not change, but
+it is other people who spend.
+
+![Money flows between households, firm and government before and after](images/ux-6-money.png)
+
+**"Is it always like this?"** The last and most important picture. This is no longer one story but a map of conditions: where firms open easily and ownership is
+spread, it ends well; in the opposite corner it does not. Beside it, how often each conclusion holds.
+
+![A grid of hardship by ownership and ease of opening firms, and how often conclusions hold](images/ux-7-conditions.png)
+
+**What the user should be able to say at the end:** not "AI causes unemployment", but *"in this economy, a change like this hurts mostly homes where both work in the same
+profession; whether it ends well depends on how easily firms open and on who owns them; and this held in most of the settings I tried."*
+
 #### Rules for the screen
 
 - **Every number is beside the same number without the change.** A number alone says little.

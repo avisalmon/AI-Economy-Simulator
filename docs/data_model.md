@@ -28,6 +28,7 @@ One or more adults, and any number of children. Everything that is shared is her
 | savings | stock | money | Cash that can be used at once | decided |
 | assets | stock | money | Things owned that bring in income; details open | decided |
 | debt | stock | money | What it owes | decided |
+| spending profile | attributes | | How much it tends to spend beyond its needs; see below | decided; form proposed |
 
 Calculated, never stored: **household income** = wages of its adults + income from assets + allowances and benefits − taxes.
 **Household needs** = the sum of the needs of its members, plus what is shared, such as housing.
@@ -64,6 +65,39 @@ A general rule that the user defines, used for children and adults alike. Nothin
 
 The simplest profile is one category with one amount for all ages. The general principle (a model of how much money it takes to support a child, for
 education and the like) is **decided**; this form of it is proposed.
+
+### Spending profile: how a household tends to spend
+
+Needs are what people must have. Spending is what the household chooses on top of that. Two households with the same needs and income can spend
+very differently. This is behaviour, and it is drawn at random for each household when the population is created (**decided**).
+
+| Field | Type | Unit | Meaning | Status |
+|---|---|---|---|---|
+| tendency to spend | number | 0 to 1 | Of the income left after needs, the share that is spent. 0 saves everything, 1 spends everything | proposed form |
+| use of savings | number | share per period, small | The share of existing savings that is spent each period | proposed |
+
+```
+spending = needs + tendency * (income - needs) + use_of_savings * savings        when income covers the needs
+```
+
+When income does not cover the needs, the order of actions in question M5 applies instead.
+
+**Why the second number exists.** Without it, a household that spends less than it earns piles up savings forever. That money never comes back to the
+firms, so the economy could not stay stable. With it, savings settle at a level of their own: `(1 - tendency) * (income - needs) / use_of_savings`.
+
+**Illustration** with invented numbers: income 20, needs 12, starting with no savings, and for simplicity `use of savings` = 0.
+
+| | Careful household (0.25) | Free-spending household (0.9) |
+|---|---|---|
+| Spends per period | 14 | 19.2 |
+| Saves per period | 6 | 0.8 |
+| Savings after 12 periods | 72 | 9.6 |
+| One wage is lost, income 10: short by 2 | lasts 36 periods | lasts 4.8 periods |
+
+Same work, same needs, same change, very different outcome.
+
+The user defines the distribution (average and spread), not each household. The draw uses the run's seed, so a run can be repeated exactly. At first
+it does not depend on income or profession; such a link can be added later.
 
 ### Matching table: who lives with whom
 

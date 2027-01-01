@@ -647,7 +647,7 @@ table) are in its own file and are not listed here.
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | ANSWERED: our own, in Python |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | ANSWERED: a month |
-| Q4 | Which parts of the economy are in the first version? | All are defined; the order of building is not decided (1.10a) |
+| Q4 | Which parts of the economy are in the first version? | ANSWERED: all are defined; the core and the order of the rest are in 1.10a |
 | Q5 | Who will use it: the owner alone, students, or others? | OPEN |
 
 ## 3. Decisions log

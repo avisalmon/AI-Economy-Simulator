@@ -255,7 +255,7 @@ separations and remarriage, regions and commuting, work without pay, working par
 | Random numbers | One NumPy generator per run, created from the seed and passed in | Same seed, same result (REQ-72) |
 | Money | **Whole numbers** of the smallest unit, never decimals | Decimal fractions in a computer are rounded, so sums drift. Whole numbers make the balance check exact (REQ-70) |
 | Results | Tables with pandas, saved as CSV, with the run's description beside them | Opens anywhere (REQ-85) |
-| Charts | matplotlib, in a separate module | The model never depends on it (REQ-95) |
+| Charts | Plotly on the screen, matplotlib for saved pictures; in a separate module | The model never depends on it (REQ-95) |
 | Running | A command in the terminal: economy file, change file, months, seed | Simple to repeat and automate |
 | Screen | Streamlit, in a separate module; see 1.13 (**decided**) | All in Python, little code, good for changing and comparing |
 | Many runs | Separate processes, one per run | Uses all the cores of the computer; runs do not affect each other (REQ-90, REQ-91) |
@@ -311,7 +311,55 @@ front end can replace the screen and use the same engine. The content of the scr
 | 5. People | Who won and who lost? | By profession, age, wealth and type of household. Choose one family and follow it month by month |
 | 6. Trust | Can I believe this? | Many runs with different seeds and settings: the range, how often the conclusion holds, and which settings move it most |
 
-**Rules for the screen**
+#### Feeding the data
+
+**Proposed.** The model has hundreds of numbers, and nobody should have to type them. So the user starts from something that works and goes deeper only where
+it matters.
+
+| Level | What the user does | Example |
+|---|---|---|
+| 1. Pick | Chooses a ready economy that is already stable | "Small economy: 3 professions, 2 products" |
+| 2. Dials | Moves a few dials, each of which sets many numbers | How concentrated ownership is; how often partners share a profession; how easily people change profession |
+| 3. Tables | Edits lists like in a spreadsheet | One row per profession, one per product |
+| 4. Files | Edits the text file | Everything |
+
+How each kind of data is fed:
+
+| Data | Best way | Why |
+|---|---|---|
+| Professions, products, firms | An editable table, with totals that are checked while typing | They are lists |
+| Personal numbers, such as tendency to spend | Average and spread, with the resulting curve drawn at once | The user thinks about a population, not about 1,000 people |
+| Movement table | A colored grid, filled from the skills; any cell can be changed by hand, and changed cells are marked | 10 professions have 90 cells; a grid shows at a glance who can go where |
+| Who lives with whom | One dial, with the full table behind it | See the matching table in the data model |
+| The change | **A sentence with blanks**, and a small curve that shows it over time | It reads as what it means |
+
+The sentence of a change: *"Starting in month **24**, over **60** months, product **X** needs **40%** fewer hours of profession **A**, **permanently**."*
+
+Each number shows its unit, its allowed range, and whether it is an assumption. A mistake is shown beside the field, in words, and not only when running.
+Undo and "back to the original" are always available.
+
+#### Presenting the results
+
+**Proposed.** From the whole to the person, and back.
+
+| Step | View | What it shows |
+|---|---|---|
+| 1 | **Headline** | Two or three sentences in plain words: what changed, who was hurt most, whether the economy settled |
+| 2 | **Two lines** | Each main measure with the change and without it. The space between the lines **is** the effect, so it is colored |
+| 3 | **The crowd** | Every household is one dot, colored by its state: fine, living on savings, in debt, in hardship. Dots are grouped by the professions in the home. A slider moves through the months, and one sees the trouble spread |
+| 4 | **Moves between professions** | A flow picture: from which profession people left, where they arrived, and who got stuck |
+| 5 | **One family** | Click a dot: its story month by month, like the walkthrough, with the events marked: lost a job, savings ran out, started retraining |
+| 6 | **Where the money went** | A map of the economy with arrows between households, firms, bank and government; the thickness is the amount. Comparing two months shows where the flow was cut |
+| 7 | **How sure** | The line becomes a band: the range over many runs |
+
+The crowd is the heart of the screen, because it shows both levels of the model at once: each person, and what they add up to.
+
+- At most three charts at once; the rest is one click away.
+- The same color means the same thing everywhere, and a state is never shown by color alone.
+- Charts on the screen can be pointed at and clicked, so they are drawn with Plotly. matplotlib stays for saved pictures.
+- Every chart can be saved as a picture, and its numbers as a table.
+
+#### Rules for the screen
 
 - **Every number is beside the same number without the change.** A number alone says little.
 - **Assumptions are visible.** Settings marked `ASSUMPTION` look different, and a result says which ones it rests on.
@@ -335,6 +383,10 @@ front end can replace the screen and use the same engine. The content of the scr
 | REQ-102 | What was set on the screen can be saved as the same text files the terminal uses, and opened again |
 | REQ-103 | A single household can be followed month by month: income, spending, savings, debts, jobs |
 | REQ-104 | A run that fails the balance check, or an economy that is not stable, is shown clearly and its results are not presented as valid |
+| REQ-106 | A new user can pick a ready economy, add a change and see the result without typing a number that is not part of the change |
+| REQ-107 | Each ready economy has passed the balance and stability checks |
+| REQ-108 | A change is shown as a sentence and as a curve before it is run |
+| REQ-109 | The crowd view shows every household in any month, and a click opens its story |
 | REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership |
 
 ## 2. Open questions

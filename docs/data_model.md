@@ -112,8 +112,10 @@ A general rule that the user defines, used for children and adults alike. Nothin
 | Field | Type | Unit | Meaning | Status |
 |---|---|---|---|---|
 | name | text | | For example "child 1", "adult 1" | proposed |
-| need | list of (category, age from, age to, amount) | money per period | How much is needed, by category and age. Categories are only labels the user chooses, for example living or education | proposed form |
-| can be cut | share per category | 0 to 1 | How much of it can be given up when money is short | proposed |
+| normal amount | list of (category, age from, age to, amount) | quantity per period, entered as money at the starting prices | How much is normally used, by category and age. Categories are only labels the user chooses, for example food, education or leisure | proposed form |
+
+How much of the normal amount **must** be bought depends on how necessary the product is; see the necessity scale under Product. That part is what this document calls
+*needs*; the rest is *extras*. Because a need is a quantity, **its cost rises when its price rises**.
 
 The simplest profile is one category with one amount for all ages. The general principle (a model of how much money it takes to support a child, for
 education and the like) is **decided**; this form of it is proposed.
@@ -274,13 +276,43 @@ exact fields are **proposed**.)
 
 | Field | Unit | Meaning |
 |---|---|---|
-| serves | needs category, or "extra" | Which category of the needs profile it satisfies. An extra is bought only from what is left after needs |
+| serves | category | Which category of the needs profile it satisfies |
+| **necessity** | 0 to 1 | Where it stands between a luxury (0) and a necessity (1); see below |
 | reaction to price | number | How much demand falls when the price rises. Economists call it price elasticity |
-| reaction to income | number | How much demand rises when people have more to spend |
+
+**The necessity scale**
+
+Products stand on a scale from necessity to luxury: bread is not like wine or a vacation (**decided**). The rule below is **proposed**. One number per product, from
+0 to 1, divides the normal amount in two:
+
+```
+must be bought = necessity * normal amount           (the need)
+may be bought  = (1 - necessity) * normal amount     (the extra; grows or shrinks with the money that is left)
+```
+
+Real names are used here only to make it clear. A household normally spends 20:
+
+| | Necessity | Normal: 20 | Money falls to 16 | Money falls to 12 |
+|---|---|---|---|---|
+| Bread | 0.9 | 10 | 9.5 (−5%) | 9 (−10%) |
+| Clothes | 0.5 | 6 | 4.5 (−25%) | 3 (−50%) |
+| Vacation | 0 | 4 | 2 (−50%) | 0 (−100%) |
+
+So the reaction to income does not have to be set separately; it follows from the necessity. Below 12 in this example the needs themselves are not covered: that is
+hardship, and the least necessary needs are cut first.
+
+What follows from the scale:
+
+- **A change travels to luxury first.** When people lose income, or only worry, the firms that make luxuries lose sales first, and their workers are hit next,
+  even if the change had nothing to do with them.
+- **A price rise in a necessity hurts the poor most.** If bread becomes 20% more expensive, the needs above cost 13.8 instead of 12. A household with 12 is short by 15% of
+  its money. A household with 40 pays the same 1.8 more, 4.5% of its money, and only gives up some extras.
+- **How safe a profession is depends also on what it makes,** not only on technology.
 
 Every needs category must be served by at least one product; otherwise people would need something nobody makes.
 
-A technology change enters through the first table: fewer hours of some profession per unit. A change in taste enters through the second.
+A technology change enters through the first table: fewer hours of some profession per unit. A change in taste enters through the second; necessity itself can also
+be changed, for example when something that was a luxury becomes something nobody can do without.
 
 ### Firm
 
@@ -625,4 +657,4 @@ _(What we do not model, and what that could distort.)_
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at a set age. The pension is recorded per adult inside the household, and follows the person |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |
 | M25 | What does the government do when its debt keeps growing? | PROVISIONAL: above a set limit it raises taxes or cuts spending step by step; a setting chooses which |
-| M26 | How does a firm set its price? | PROVISIONAL: it raises the price by a limited step when people want more than it has, and lowers it when goods are left over; never below cost for long |
+| M26 | How does a firm set its price? | PROVISIONAL: it raises the price by a limited step when people want more than it has, and lowers it when goods are left over; part of every change in cost also reaches the price (spec, REQ-42 and REQ-47); never below cost for long |

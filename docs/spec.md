@@ -145,7 +145,9 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-21 | Spending | `needs + tendency * (income - needs) + use_of_savings * savings`, when income covers needs |
 | REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)` |
 | REQ-23 | Short of money | Follows the list of steps in the settings (data model, section 5) |
-| REQ-24 | Choosing products | Needs go to the products that serve each category. What is left is divided between extras; a product's share falls as its price rises: `share ~ weight * price^(-<reaction to price>)` |
+| REQ-24 | Choosing products | For each product: the need, `necessity * normal amount`, is bought first. What is left is divided between the extras, `(1 - necessity) * normal amount`, in proportion. A product's share of the extras falls as its price rises: `share ~ weight * price^(-<reaction to price>)` |
+| REQ-26 | Necessity scale | Every product has a necessity from 0 (luxury) to 1 (necessity). When money is short, the least necessary is given up first |
+| REQ-27 | Needs are quantities | The cost of needs is calculated at this month's prices, so a more expensive necessity raises it |
 | REQ-25 | Hardship is counted | A household is in hardship in any month in which its needs are not covered |
 
 ### 1.4 Work
@@ -166,7 +168,8 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 |---|---|---|
 | REQ-40 | Expected demand | `expected = expected + <SPEED> * (last month's demand - expected)`. Demand includes what people wanted and could not get |
 | REQ-41 | Production | Plan = expected demand + wanted stock − stock. Actual = the smallest of: plan, what the workers can make, what the machines can make, what the materials allow |
-| REQ-42 | Price | Up by a limited step when people want more than there is; down when goods are left over; not below cost for more than `<MONTHS>` |
+| REQ-42 | Price | A result, never set except for its first value. Each month: `price = last price + <PASS-THROUGH> * change in cost per unit`, then a limited step up if people wanted more than there was, or down if goods were left over. Not below cost for more than `<MONTHS>` |
+| REQ-47 | Pass-through: how much of a change in cost reaches the price | From 0 (the firm keeps a saving as profit) to 1 (buyers get all of it). It rises with competition: `pass = base + (1 - base) * (1 - 1 / firms making the product)`. A firm alone uses `base` |
 | REQ-43 | Investment | Replaces machines that wear out; adds machines when they are nearly fully used for `<MONTHS>` |
 | REQ-44 | Profit | After tax and loan payments, `<SHARE>` is paid to owners if enough cash remains for next month's wages |
 | REQ-45 | New firm | Opens after `<MONTHS>` of profit above `<LEVEL>`, or of unmet demand above `<LEVEL>`. Paid for by households with spare money, and by the bank |
@@ -193,6 +196,45 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
+
+### 1.7a What influences what
+
+Three kinds of numbers:
+
+| Kind | Examples | Who sets it |
+|---|---|---|
+| Cause | Hours per product, necessity, normal amounts, tax rates, moving costs, pass-through | The user; a change may touch it |
+| Starting value | First prices and wages, savings, who owns the firms | The user or the setup; afterwards only the model |
+| Result | Prices, wages, jobs, income, spending, profit, unemployment, inequality | Only the model |
+
+Foreign prices are the exception: they are a price, but set from outside.
+
+```mermaid
+flowchart TD
+    Jobs[Jobs and wages] --> Income[Household income]
+    Income --> Spending[Spending: needs, then extras]
+    Spending --> Sales[Sales: shortage or leftover]
+    Sales --> Production[Production plan]
+    Production --> Jobs
+    Sales --> Price[Product price]
+    Jobs -->|cost, by pass-through| Price
+    Price --> Spending
+    Sales --> Profit
+    Price --> Profit
+    Profit -->|dividends| Income
+    Profit -->|new firms, investment| Production
+```
+
+| Loop | How it goes round | Effect |
+|---|---|---|
+| Spending | Fewer jobs, less income, less spending, fewer sales, fewer jobs | Makes a change bigger |
+| Price | Fewer sales, goods left over, lower price, people can buy more | Calms it down |
+| Cost | Cheaper to make, lower price if it is passed on, people buy more, more production | Calms it down; depends on pass-through |
+| Profit | Higher profit, then either richer owners or new firms that hire | Either way |
+| Moving | Jobs lost in one profession, people retrain, shortage elsewhere is filled | Calms it down, slowly |
+| Worry, optional | Jobs lost nearby, people spend less before anything happened to them | Makes a change bigger |
+
+Whether the economy settles depends on which loops are stronger. This is why the same change can end well or badly.
 
 ### 1.8 What must always be true
 
@@ -370,7 +412,8 @@ The feeling we want is of an investigation: each picture answers one question an
 
 ![A sentence with blanks describing a change, and a curve of the change over time](images/ux-1-change.png)
 
-**"So what did it do?"** You see the gap open. Here unemployment doubles and then comes most of the way back, production falls and then ends higher, and prices fall. It
+**"So what did it do?"** You see the gap open. Here unemployment doubles and then comes most of the way back, production falls and then ends higher, and prices fall (in this
+drawing; whether they do depends on pass-through, REQ-47). It
 looks almost like good news. But one line does not come back: hardship.
 
 ![Four measures with and without the change](images/ux-2-effect.png)
@@ -446,6 +489,8 @@ profession; whether it ends well depends on how easily firms open and on who own
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Products stand on a scale from necessity to luxury. This changes the approved data model: necessity replaces "extra", "can be cut" and "reaction to income" | Owner: bread is not like wine or a vacation |
+| 2027-01-01 | Prices are a result. A setting says how much of a change in cost reaches the price, and it rises with competition | Gap found by the owner's question; the addition was agreed by the owner |
 | 2027-01-01 | A thin screen in Streamlit on top of a pure Python engine with a terminal command. No Electron and no desktop GUI; JavaScript only if it becomes a public tool | Recommended by Claude, agreed by the owner |
 | 2027-01-01 | The full spec stays a draft. Each chapter is discussed before approval, and the backlog waits | Owner: "we have a long way to go before the backlog" |
 | 2027-01-01 | Our own model in Python, not an extension of BeforeIT | Recommended by Claude, agreed by the owner: according to our research BeforeIT has no professions and no individual household wealth, which are the heart of this model |

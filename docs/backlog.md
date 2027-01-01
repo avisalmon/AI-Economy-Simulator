@@ -9,7 +9,7 @@
 | Deep research report in `docs/` | DONE |
 | Development method adapted and in the repo | DONE |
 | Interview | WIP |
-| Thin spec, approved | TODO |
+| Thin spec (spec section 0): draft written, waiting for approval | WIP |
 | Data model, approved | TODO |
 | Full spec, approved | TODO |
 | Epics and first sprint planned, approved | TODO |

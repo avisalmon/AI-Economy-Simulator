@@ -444,7 +444,7 @@ Makes a product and sells it. It must be modelled completely, with its own asset
 | loans | stock | money | What it owes the bank |
 | owners | shares per household | | Who receives the profit. Without owners the profit has nowhere to go |
 | price | number | money per unit | What it charges |
-| margin | number | share of cost | The profit on each unit. **A result:** it moves, and may settle at a new level (owner's decision) |
+| margin | number | share of cost | The profit on each unit. **A result:** it moves, and may settle at a new level (owner's decision). A shortage adds a temporary part (REQ-47) |
 | competition | number | 0 to 1 | What share of the saving from a new recipe reaches the price at once. The rest goes into the margin. Wages and materials reach it in full |
 | barrier | number | share of cost | How high the margin can rise before it attracts new capacity that presses it down |
 | expected demand | number | units per period | What it thinks it will sell |
@@ -625,7 +625,7 @@ Rule 4 means a change can affect the economy **before** anyone loses a job: if m
 | Central bank's loans to the bank | | | − | | | + | | 0 |
 | Shares in firms and the bank | + | − | − | + | + | | + | 0 |
 | Pension rights | + | | | − | | | | 0 |
-| Goods in stock | | + | | | | | | real |
+| Goods in stock, and materials in hand | | + | | | | | | real |
 | Capital (machines, buildings) | | + | + | | + | | | real |
 | Homes | + | | + | | + | | | real |
 | **Net worth** | + | ± | ± | 0 | + or − | 0 | + or − | = all real things |
@@ -703,7 +703,7 @@ For every column: what came in − what went out, in both tables together = the 
 | Death | Everything moves to the heirs; debts are paid first, and what is missing is a loss for the bank |
 | Making, using, wearing out, destruction | Goods, materials, machines and homes appear and disappear, counted in units. Their value moves against an account of gains and losses of the owner |
 
-**Profit of a firm** = sales + change in stock at cost + interest on its deposits − wages − materials − training it pays − wear of machines − interest on loans. What was destroyed is taken from the owners' wealth, not from profit. When the profit is negative there is no tax, and the loss lowers the tax of later months. Repaying a loan is not a cost.
+**Cost of what was made** = all wages paid this month, also to people who had too little to do, + materials used + wear. **Profit of a firm** = sales + change in stock at cost + interest on its deposits − wages − materials − training it pays − wear of machines − interest on loans. What was destroyed is taken from the owners' wealth, not from profit. When the profit is negative there is no tax, and the loss lowers the tax of later months. Repaying a loan is not a cost.
 
 ### When income does not cover needs
 
@@ -821,7 +821,7 @@ finds everything else, so that nothing moves:
 | 6 | Stocks | Savings = `(1 - tendency) * surplus / use of savings`, never below 0; the wallet also holds last month's income from assets. Cash of firms so that what is paid out equals the profit: `<CASH BUFFER>` × monthly costs + `(1 - <PAYOUT>) / 0.1 - 1` times the profit after tax. Machines and stock at their wanted levels. Loans of firms at `<LOAN SHARE>`. Bank capital at its target, and the bank pays out all its profit. Then **government debt = deposits + bank capital + the government's account − loans − machines and homes of the bank**; the goal is set to it |
 | 7 | Taxes | All the user's rates are multiplied by one number, so that the government receives what it pays out. The result is the *starting rate* of REQ-54 |
 | 8 | Open jobs | `leavers = <QUIT RATE> * people with a job + people who retire`. `Looking` = people without a job at the moment of applying, so this month's leavers and new adults are in it. Find the number of advertised jobs `V` for which `V * (1 - exp(-<MATCH CHANCE> * looking / V)) = leavers`. Starting tightness = V / (V + looking), and `usual` starts there |
-| 9 | Pensions | The number of retired people follows from REQ-17 to 19. What the fund owns is set so that contributions + its earnings = pensions |
+| 9 | Pensions | The number of retired people follows from REQ-17 to 19. What the fund owns is set so that contributions + its earnings = pensions. In the core there are none |
 
 Steps 2 to 7 are repeated until nothing changes by more than one part in a billion, at most 1,000 times; then the start is refused. If a step has no answer, for example when leavers are more than the people looking could replace, the start is refused with the
 reason. Then the average is spread over people (REQ-10 to 14), and the version without luck runs until it settles (REQ-13).
@@ -847,6 +847,8 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | 10 | Firms and the bank settle: profit, tax, loan payments, dividends; who cannot pay shrinks or is rescued | REQ-44, 46, 51 | Cash, loans, machines |
 | 11 | Government: debt against its goal, tax rates for next month; base rate | REQ-54, 56 | Debt, rates |
 | 12 | Time passes: age, experience, school, retraining, births, deaths, wear. Then the balance check, and the month is recorded | REQ-15 to 19, 29, 38, 70, 71, 79 to 85 | People, machines |
+
+**Materials:** in step 8 a firm buys what this month's plan needs, and keeps `<SPARE>` more in hand, so that a small rise in sales does not stop it.
 
 **When goods are short** (REQ-65): everyone's needs first; then government, materials and machines for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet.
 

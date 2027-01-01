@@ -82,3 +82,26 @@ The same ten roles and models each time, without memory of the earlier rounds. I
 | Pay should fall more slowly than it rises | 4 | **Not accepted by the owner** |
 | The core is not defined | 3, 4 | Spec, 1.10a, agreed by the owner |
 
+## The core alone: five reviewers
+
+Asked with the owner's standard: good enough to estimate the influence of changes and shocks, not an accurate copy of the world. The scores cannot be compared with the rounds above, because the question was different.
+
+| Role | Good enough | Ready to build |
+|---|---|---|
+| The whole model | 6 | 5 |
+| Accounting, with a blind recalculation: 12 of 12 numbers the same | | 7 |
+| Labour market | 6 | 5 |
+| Testing and contradictions | | 6 |
+| Software design | | 4 |
+
+| Main finding | What was done |
+|---|---|
+| Averages only; nothing says how to get whole people | REQ-31, and the example with 1,000 single people |
+| People who stop looking hide a slump | Off in the core, REQ-32 |
+| Long training looks like a reward; who moves never gains experience | REQ-33, 38 |
+| Income support at 100% hides all hardship | 0.7, and hardship before the change is not counted |
+| Owners gain from an earthquake for years | The price of a shortage fades, REQ-47 |
+| Retraining has no seller, and the example has no skills | Only time in the core; skills added |
+| The direction of unemployment after technology is built in | It is not a conclusion, REQ-112 |
+| Nothing tests "good enough" | REQ-111 |
+| Homes, rent, retired people can wait | **Owner agreed:** out of the core |

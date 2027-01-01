@@ -4,6 +4,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-01
 
+- **Test with two of everything.** Cause: waves between two professions, invisible with one.
 - **Calculate the resting point.** Cause: the ending depended on a starting guess.
 - **Write what a test leaves out.** Cause: a stable test without machines.
 - **Check a promise against the mechanism.** Cause: "prices are anchored" was not true.

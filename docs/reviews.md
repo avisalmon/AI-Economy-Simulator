@@ -1,4 +1,6 @@
-# Ten reviews of the spec
+# Reviews of the spec
+
+## Round 1
 
 Date: 2027-01-01. Ten independent reviewers, each with a different role, on four AI models. They only read; this is a summary, not their full text. They are AI models, not human experts.
 
@@ -41,9 +43,42 @@ Date: 2027-01-01. Ten independent reviewers, each with a different role, on four
 | Postpone the crowd view | 1 | **Not accepted for now:** it shows the idea of the model best |
 | The 150 in the walkthrough is miscalculated | 1 | **Checked, not correct:** the arithmetic is right. But part of it came from empty shops, and the text now says so |
 
-## Not solved yet
+## Not solved after round 1
 
 - The full model has never been run. Only a tiny version of the new rules was tested.
 - The rules were compared with published models by one reviewer in 12 web calls; that is a beginning.
 - Pension amounts, prices of homes and shares, and the amount the government buys still need exact rules.
 - There is no full list of settings with units and ranges (REQ-7).
+
+## Rounds 2, 3 and 4
+
+The same ten roles and models each time, without memory of the earlier rounds. In round 2 some reviewers read while the files were changing, and the spec mentioned opinions from round 1, so that round was less independent.
+
+| Role | Round 1 | Round 2 | Round 3 | Round 4 |
+|---|---|---|---|---|
+| The whole model | 3 | 4 | 4 | 5 |
+| Accounting | 4 | 5 | 5.5 | 6 |
+| Stability | 4 | 5 | 5 | 5 |
+| Labour market | 5 | 5 | 6 | 5 |
+| Existing models | 5 | 6 | 7 | 7 |
+| Software design | 4 | 4 | 4 | 5 |
+| Testing and contradictions | 4 | 4 | 4 | 5 |
+| Household behaviour | 4 | 5 | 5 | 6 |
+| Sceptic | 4 | 3 | 4 | 4 |
+| **Average, ready to build** | **4.1** | **4.6** | **4.9** | **5.3** |
+| User experience, clarity only | 6 | 6 | 6 | 5 |
+
+| Main finding | Round | What was done |
+|---|---|---|
+| The rules decide the ending in advance | 2, 3 | Endings are free; both directions are tested, REQ-77 |
+| The start depends on a guess | 3 | It is calculated (data model, 5a) |
+| Wages fall during a shortage; leaving hides dismissals | 3 | Tightness between 0 and 1; fewer leave in bad times, REQ-35 and 37 |
+| Two professions make endless waves | 4 | Slower, smoothed wages; tested with two professions |
+| Hiring can stop for good | 4 | A floor for normal movement, REQ-37 |
+| A lasting new level of unemployment is impossible | 4 | `<HOLD>` 0 in the normal run |
+| The bank empties out | 4 | A normal loan for firms, REQ-50 |
+| Our own 20% limit forbids an answer | 4 | It applies before the change, not after, REQ-89 |
+| Only the government brings jobs back | 4 | **Owner:** the government does not react at all. Whether firms use more people when pay falls is open (M38) |
+| Pay should fall more slowly than it rises | 4 | **Not accepted by the owner** |
+| The core is not defined | 3, 4 | Spec, 1.10a (proposed) |
+

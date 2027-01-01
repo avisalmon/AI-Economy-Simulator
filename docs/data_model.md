@@ -139,7 +139,7 @@ retraining time = <MONTHS PER SKILL> * missing skill / adaptability
 ```
 
 ```
-education after one more school year = education + min(1, money spent on schooling / normal amount)      (M7 divides the cost)
+education after one more month at school = education + min(1, schooling bought / normal amount) / 12      (M7 divides the cost)
 skill at the start of working life   = the level a profession asks for * min(1, education / education it asks for)
 ```
 
@@ -236,7 +236,7 @@ worry             = max(0, expected(needs not covered by income) * horizon - sav
 spending on top of needs = (the amount from the spending profile) * max(0, 1 - caution * worry)
 ```
 
-Needs themselves are never cut by worry. **With the option off, or caution 0, the result is exactly the spending profile above**; this is a test.
+Worry looks only at danger to the **needs**. So a rich couple hardly reacts to the loss of one wage, and that is a limit of this rule. Needs themselves are never cut by worry. **With the option off, or caution 0, the result is exactly the spending profile above**; this is a test.
 
 Why the expected shortfall, and not simply the chance of losing a job: it gives the right order for couples. Invented numbers, for a couple with no savings: each partner earns 10, needs
 are 16, and each has a 10% chance of losing work. If the risks are independent the worry is 7.75%. If they always fall together it is 10%. With caution 5,
@@ -278,7 +278,6 @@ Abstract: A, B, C. The model never knows what it stands for. Fields are **propos
 | skills required | list of (skill, level 0 to 1) | What the work demands. Skills are abstract too: skill 1, skill 2 |
 | going wage | money per month | What a beginner in this work is paid; moves with shortage and surplus. The user gives the first one, also for a future profession |
 | education asked for | years | Below it, the missing part must be learned first |
-| working life | years | From the first job to retirement, for example 40. The scale below rises over all of it |
 
 **Experience is one straight scale, and people are spread evenly along it (decided).** Somebody at the end of working life costs twice as much as a beginner and is worth twice as much, and everything
 between is linear. In every profession, experience at the start is spread evenly from 0 to a full working life. This is done through age: the ages of adults are spread evenly, and experience is the years since they became adults.
@@ -649,12 +648,12 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Flow | Households | Firms | Bank | Pension fund | Government | Central bank | Outside world | Sum |
 |---|---|---|---|---|---|---|---|---|
 | Wages | + | − | − |  | − |  |  | 0 |
-| Unemployment benefit, child allowance, income support | + |  |  |  | − |  |  | 0 |
+| Transfers to households: benefits, allowances, income support, a one-time gift | + |  |  |  | − |  |  | 0 |
 | Purchases by households (purchase tax is a separate row) | − | + |  |  |  |  |  | 0 |
 | Purchases by the government |  | + |  |  | − |  |  | 0 |
 | Materials bought by firms |  | − + |  |  |  |  |  | 0 |
 | Machines |  | − + | − |  | − |  |  | 0 |
-| New homes and repairs | − | + |  |  |  |  |  | 0 |
+| New homes and repairs | − | + | − |  | − |  |  | 0 |
 | Training | − | − + |  |  | − + |  |  | 0 |
 | Fees for public services | − |  |  |  | + |  |  | 0 |
 | Rent | − + |  | + |  | + |  |  | 0 |
@@ -666,6 +665,8 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Tax on income from assets | − |  |  |  | + |  |  | 0 |
 | Pension contributions | − |  |  | + |  |  |  | 0 |
 | Pensions | + |  |  | − |  |  |  | 0 |
+| Pension account inherited | + |  |  | − |  |  |  | 0 |
+| Estate without heirs | − |  |  |  | + |  |  | 0 |
 | Dividends | + | − | − + | + | + |  | + | 0 |
 | Interest on loans | − | − | + |  |  |  |  | 0 |
 | Interest on deposits | + | + | − | + |  |  | + | 0 |
@@ -693,14 +694,16 @@ For every column: what came in − what went out, in both tables together = the 
 | Change | What moves |
 |---|---|
 | A new loan | The bank gains a loan and owes a new deposit; the borrower the opposite |
-| A loan that will not be repaid | The loan disappears; the bank's capital falls by the same amount |
+| A loan that will not be repaid | The loan disappears; the bank's capital falls and the borrower's wealth rises by the same amount |
+| The bank takes a home | The home moves to the bank at its price, and the loan falls by that amount. What the home is worth above the loan is paid to the household; what is missing is a loan that will not be repaid |
+| Destruction | Counted by itself, apart from profit, saving and wear |
 | A change in the value of shares | The owner's wealth changes, and the other side is the same amount in the "shares" row of the firm |
 | A change in the value of pension rights | Equal to the change in what the fund holds |
 | A change in the value of homes, machines, materials or stock | Only the owner's wealth changes. Goods, machines and materials stay at average cost, so they change only when used, worn or destroyed |
 | Death | Everything moves to the heirs; debts are paid first, and what is missing is a loss for the bank |
 | Making, using, wearing out, destruction | Goods, materials, machines and homes appear and disappear, counted in units. Their value moves against an account of gains and losses of the owner |
 
-**Profit of a firm** = sales + change in stock at cost + interest on its deposits − wages − materials − training it pays − wear of machines − interest on loans − the value of what was destroyed. Repaying a loan is not a cost.
+**Profit of a firm** = sales + change in stock at cost + interest on its deposits − wages − materials − training it pays − wear of machines − interest on loans. What was destroyed is taken from the owners' wealth, not from profit. When the profit is negative there is no tax, and the loss lowers the tax of later months. Repaying a loan is not a cost.
 
 ### When income does not cover needs
 
@@ -756,7 +759,7 @@ there after a small push.
 **What gives the economy a resting point (proposed, and tested in miniature).** The first rules had none: with no change at all, wages and prices went down forever. What is needed:
 
 1. **Normal movement.** People leave jobs and find new ones every month, also in calm times.
-2. **A level to compare with.** Wages move when tightness (open jobs / (open jobs + people looking)) differs from what people are used to, and the margin when stock differs from the wanted stock.
+2. **A level to compare with, and patience.** Wages move slowly when smooth tightness (open jobs / (open jobs + people looking)) differs from what people are used to, and the margin when stock differs from the wanted stock.
 3. **Firms that expect empty places.** They advertise more jobs than they need to fill. Otherwise they are always short of goods, and the margin climbs by itself.
 4. **Slow buying of machines.** A firm closes only about 1% of the gap each month. At 4% and above, a small rise in sales brought a flood of orders for machines, which raised sales again, and the test went into long swings.
 5. **No trapped money** in firms or in the bank.
@@ -766,47 +769,40 @@ there after a small push.
 
 | | May settle at a new level? | How |
 |---|---|---|
-| Unemployment | Yes, for many years | What people are "used to" slowly follows what really happens; `<HOLD>` decides how far |
+| Unemployment | Yes | What people are "used to" slowly follows what really happens, with `<HOLD>` 0 |
 | The split between wages and profit | Yes | The margin has no normal value to return to; only new capacity above a barrier presses it down |
 | The general level of prices | Yes, once; then it stops | The fixed debt goal holds the amount of money. Without it prices would move without end |
 
-These rules were tested in a tiny throwaway model (one industry with machines, one average household, 100 workers, taxes on wages and profits, invented numbers; not in the repo). **Not in the test:** several professions, the bank, pensions, homes, ageing, retraining, luck.
+These rules were tested in a throwaway model (two industries, two professions, retraining, machines, loans and a bank, one average household, a government that does not react, invented numbers; not in the repo). **Not in the test:** single people and families, luck,
+pensions, homes, ageing, new products, new professions.
 
-| Test | 500 random settings |
-|---|---|
-| The start is calculated, then no change | Possible in all 500. With the first values nothing moved for 1,200 months |
-| All spending of households 10% lower for 3 months | Settles in 465. Back within 10 years in 373 |
-| A quarter of the machines is destroyed | Settles in 452 of the 465. After 10 years unemployment differs by less than 1 point in 281 |
-| The government buys 20% less, permanently | Settles in 367 |
-| 15% **more** work needed for one unit (productivity 15% lower) | Settles in 342 |
-| 20% **less** work needed for one unit, over 60 months | Settles in 190 only; in the others something still moved after 80 years |
+300 random settings. In 21 the chosen quit rate and starting unemployment did not fit, and the start was refused, as it should be. In the other 279, with `<HOLD>` 0:
 
-Unemployment 10 years after the change began, compared with the start, in the runs that settle:
+| Change | Settles | Unemployment after 10 years, middle case (and 8 of 10 cases) | Prices after 10 years | Unemployment at the end |
+|---|---|---|---|---|
+| Households spend 10% less for 3 months | 279 | 0.0 (−0.2 to +0.1) | 0% | 0.0 |
+| Industry X needs 40% less work of profession A, over 60 months | 279 | +8.0 points (+5.9 to +11.0) | −17% | +6.9 |
+| Both industries need 20% less work | 279 | +9.7 (+7.3 to +14.1) | −24% | +9.3 |
+| Both need 15% more work | 248 | −3.2 (−5.2 to −1.6) | +53% | −3.2 |
+| A quarter of the machines of X is destroyed | 278 | +1.3 (+0.1 to +3.1) | +8% | +1.0 |
+| Taste moves from X to Y | 279 | +0.1 (−0.1 to +0.6) | +2% | 0.0 |
 
-| Change | Lower by more than half a point | Within 1 point | Higher by more than 1 point | Middle case | From - to |
-|---|---|---|---|---|---|
-| Less work needed | 2 | 46 | 144 | +3.2 | −0.6 to +11.2 |
-| More work needed | 93 | 248 | 26 | 0.0 | −5.0 to +4.7 |
+"The end" is about 80 years later. 264 of the 279 were back within 10 years after the small push.
 
-**These runs had `<PRICE PULL>` on.** It is now off, because the government does not react. The same rules without it, and with frozen tax rates, in 300 random settings; the middle case of all runs:
+| The same with | Settles after 20% less work | Unemployment at the end | Prices at the end |
+|---|---|---|---|
+| `<HOLD>` 0 (the normal run) | 279 | +9.3 points | −28% |
+| `<HOLD>` 0.5 | 122 | +0.7 | −62% |
+| `<HOLD>` 0, and wages three times faster | 277 | +6.3 | −45% |
 
-| After 20% less work needed | Tax rates follow the debt (**the normal run**) | Tax rates frozen |
-|---|---|---|
-| Settle | 223 | 5 |
-| Unemployment after 10 years | +4.8 points | +6.4 points |
-| Unemployment after about 80 years | the same as before | +4.9 points |
-| Prices after 10 years | −46% | −48% |
-| Prices after about 80 years | −60% | −98%, still falling |
+**What this says, and what it does not**
 
-After the 3-month push 271 of the 300 settle, and after 15% more work needed also 271.
-
-**What this says, and what it does not** (about the runs with `<PRICE PULL>` on)
-
-- **The direction comes from the change, not from the rules:** the opposite change gives mostly the opposite result. With the earlier rules unemployment could only end higher. The first two groups overlap a little, and those between 1 point and the next group are not shown.
-- After a change that saves work, higher unemployment for about ten years is the common case here, and it then fades in nearly all runs that settle. That fading comes from our anchor and from falling wages and prices: **with the first values, the price falls by about half before it returns, which is hard to believe in life.** A test with several industries may look different.
-- After a change that saves work, more than half of the settings never become quiet by our strict limits. So results are read at fixed moments (REQ-86), and never called "the final state".
-- The profit share ended close to its barrier in 129 of the 190. So `<BARRIER>` largely decides who keeps the saving; it is always examined (REQ-93).
-- `<WAGE LIMIT>` is the setting that most often stops the economy from settling when it is high.
+- The direction comes from the change: less work needed raises unemployment, more work needed lowers it.
+- **After work is saved, unemployment ended higher in every one of the 279 settings.** So in this small model it is not an open question, and we must say so. What could bring jobs back is missing from the test: new products, new professions, and firms that use more people when they are cheap. The last is missing from the whole model (section 9).
+- `<HOLD>` decides whether it lasts. 0 is a choice, made because the owner allows a new level; it is not a finding.
+- When work disappears slowly, almost nobody is dismissed: firms do not replace those who leave. So the loss falls on people who are looking, and later on new adults.
+- After an earthquake, a firm ran out of cash in 28 settings, because the bank could not lend more. There REQ-45 and REQ-46 decide, and they were not in the test.
+- An earlier version, with one industry, gave different numbers (prices −60%). So the sizes depend on the design, and only directions and comparisons may be trusted.
 
 All this shows that the rules **can** be stable. It does not show that the full model is, nor that the real economy behaves so.
 
@@ -817,19 +813,19 @@ finds everything else, so that nothing moves:
 
 | # | Calculates | How |
 |---|---|---|
-| 1 | Work available | In each profession: people × (1 − starting unemployment) × average level, less the government's jobs |
+| 1 | Work available | In each profession: people × (1 − starting unemployment), less the jobs of the government and the bank, × average level |
 | 2 | Costs and prices | For all products together: `price = (1 + margin) * (work * wage + materials * their prices + wear * price of machines)`. Linear equations, solved exactly |
 | 3 | Incomes and spending | REQ-20, 21 and 24 for the average household of each kind, with savings of step 6 |
 | 4 | Quantities | Each product = households + government + materials + worn machines + exports |
-| 5 | Scale of the recipes | The work per unit of each profession is multiplied by one number, so that the work needed equals the work available. The user therefore gives the **proportions** of a recipe, and the program its size |
-| 6 | Stocks | Savings = `(1 - tendency) * surplus / use of savings`. Cash of firms so that what is paid out equals the profit. Machines and stock at their wanted levels. Government debt = all deposits and reserves that no loan stands behind; the goal is set to it |
+| 5 | Scale of the recipes | For **each profession**, its work per unit in all recipes is multiplied by one number, so that the work needed equals the work available. So the user's numbers within a profession keep their proportions, and the mix of professions follows from how many people there are |
+| 6 | Stocks | Savings = `(1 - tendency) * surplus / use of savings`, never below 0. Cash of firms so that what is paid out equals the profit. Machines and stock at their wanted levels. Loans of firms at `<LOAN SHARE>`. Bank capital at its target, and the bank pays out all its profit. Then **government debt = deposits + bank capital + the government's account − loans − machines and homes of the bank**; the goal is set to it |
 | 7 | Taxes | All the user's rates are multiplied by one number, so that the government receives what it pays out. The result is the *starting rate* of REQ-54 |
-| 8 | Open jobs | `leavers = <QUIT RATE> * people with a job`. Find the number of advertised jobs `V` for which `V * (1 - exp(-<MATCH CHANCE> * people looking / V)) = leavers`. Starting tightness = V / (V + people looking), and `usual` starts there |
-| 9 | Pensions | Retired people so many that what is paid out equals what comes in plus what the fund earns |
+| 8 | Open jobs | `leavers = <QUIT RATE> * people with a job + people who retire`. `Looking` = people without a job at the moment of applying, so this month's leavers and new adults are in it. Find the number of advertised jobs `V` for which `V * (1 - exp(-<MATCH CHANCE> * looking / V)) = leavers`. Starting tightness = V / (V + looking), and `usual` starts there |
+| 9 | Pensions | The number of retired people follows from REQ-17 to 19. What the fund owns is set so that contributions + its earnings = pensions |
 
-Steps 2 to 7 are repeated until nothing changes by more than one part in a billion. If a step has no answer, for example when leavers are more than the people looking could replace, the start is refused with the
+Steps 2 to 7 are repeated until nothing changes by more than one part in a billion, at most 1,000 times; then the start is refused. If a step has no answer, for example when leavers are more than the people looking could replace, the start is refused with the
 reason. Then the average is spread over people (REQ-10 to 14), and the version without luck runs until it settles (REQ-13).
-In the tiny model, steps 2, 3, 6, 7 and 8 gave a start that did not move at all. Steps 4, 5 and 9, with several products and ages, have not been tried.
+In the test, steps 2, 3, 6, 7 and 8 gave a start that moved by less than 0.2%. Steps 5 and 9 have not been tried.
 
 **Neither check shows that the model describes the real world.** That needs real data, which is stage 2.
 
@@ -842,17 +838,17 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | 1 | The change moves to its value for this month | REQ-60 to 63 | The cause it touches |
 | 2 | Firms look at last month: cost, price, margin, recipe, expected demand, plan, machines they want. People update expected risk | REQ-40 to 43, 45, 47, 48, 22 | Plans, prices |
 | 3 | Wages move. Some leave jobs; firms dismiss or advertise; people apply, are hired, start retraining, or stop looking | REQ-30 to 39 | Wages, jobs, activity |
-| 4 | Firms make sure they can pay: cash, then a loan; who cannot be paid is dismissed before working | REQ-46, 50 | Loans, jobs |
+| 4 | Firms make sure they can pay wages, materials and machines: cash, a loan, no payout, new shares to present owners. Who cannot be paid is dismissed before working, and what cannot be paid is not ordered | REQ-45, 46, 50 | Loans, shares, jobs |
 | 5 | Production with workers, machines and materials in hand | REQ-36, 41 | Goods in stock |
 | 6 | Money comes in: wages (less tax and pension part), welfare, pensions, and all interest | REQ-20, 52, 53, 55, 56, 59 | Wallets |
-| 7 | **Each household closes its gap:** it knows its income and what it must pay, and follows the list of section 5, one round per line | REQ-23, 50, 66 to 68 | Assets, loans |
+| 7 | **Each household closes its gap:** it knows its income and what it must pay, and follows the list of section 5, one round per line. Buyers of shares and homes give their offers first, so a sale has a buyer and is paid at once; what is not sold stays | REQ-23, 50, 66 to 68 | Assets, loans |
 | 8 | Payments and shopping: needs with rent, loans due, extras. Firms buy materials for next month, and machines; government and outside world buy | REQ-21, 22, 24 to 29, 43, 57, 58, 65 | Goods, wallets |
-| 9 | Who has money to spare buys: new shares, and homes and shares on offer. Their prices move | REQ-45, 66, 67 | Assets |
+| 9 | Other trade in homes and shares, and their prices move | REQ-66, 67 | Assets |
 | 10 | Firms and the bank settle: profit, tax, loan payments, dividends; who cannot pay shrinks or is rescued | REQ-44, 46, 51 | Cash, loans, machines |
 | 11 | Government: debt against its goal, tax rates for next month; base rate | REQ-54, 56 | Debt, rates |
 | 12 | Time passes: age, experience, school, retraining, births, deaths, wear. Then the balance check, and the month is recorded | REQ-15 to 19, 29, 38, 70, 71, 79 to 85 | People, machines |
 
-**When goods are short** (REQ-65): everyone's needs first; then government, materials for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet.
+**When goods are short** (REQ-65): everyone's needs first; then government, materials and machines for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet.
 
 - **No circles inside a month.** Prices depend on demand, and demand depends on prices. To avoid that loop, firms decide by what they saw **last month**, like a
   register in a digital circuit that breaks a combinational loop. The delay is also realistic: nobody knows today's total sales in advance.
@@ -942,3 +938,6 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M33 | Does a technology that saves work raise pay directly? | ANSWERED by the owner: no. It lowers the workforce needed for each unit; pay moves only by how scarce workers are |
 | M34 | What unemployment does the economy start with? | **OPEN.** 5% is used for now, Claude's suggestion |
 | M35 | Who bears it when a pension or a wage cannot be paid in a month? | PROVISIONAL: wages are never left unpaid, the firm dismisses first. Pensions are cut in proportion for that month, and income support covers the household |
+| M36 | When there are too many workers, does pay fall as easily as it rises? | ANSWERED by the owner: yes |
+| M37 | Do firms carry loans in calm times? | PROPOSED: yes, a normal loan that is renewed; otherwise the bank empties and cannot lend in a crisis |
+| M38 | Do firms use more people when pay falls? | **OPEN.** Now no: a recipe needs a fixed amount of work |

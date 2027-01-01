@@ -233,18 +233,61 @@ The model has many settings, so almost any result can be produced by choosing th
 Real professions, real data and any forecast. Also left out, with what it may distort: several banks (no competition or chain of bank failures),
 separations and remarriage, regions and commuting, work without pay, working part time by choice, and people leaving or entering the country.
 
-### 1.12 The program
+### 1.12 Technology
+
+**Decided:** our own model, written in Python. The rest of this chapter is **proposed**.
+
+| Part | Choice | Why |
+|---|---|---|
+| Language | Python 3.12 or newer, with type hints | Owner's choice; quick to change while we are still learning what the model should be |
+| Structure | Object-oriented: a class for each element of the data model, in small modules | The code reads like the data model |
+| Describing an economy and a change | YAML text files | Easy to read and edit by hand, and to compare in git |
+| Checking the descriptions | pydantic | Refuses a wrong file with a clear message (REQ-6) |
+| Random numbers | One NumPy generator per run, created from the seed and passed in | Same seed, same result (REQ-72) |
+| Money | **Whole numbers** of the smallest unit, never decimals | Decimal fractions in a computer are rounded, so sums drift. Whole numbers make the balance check exact (REQ-70) |
+| Results | Tables with pandas, saved as CSV, with the run's description beside them | Opens anywhere (REQ-85) |
+| Charts | matplotlib, in a separate module | The model never depends on it (REQ-95) |
+| Running | A command in the terminal: economy file, change file, months, seed | Simple to repeat and automate |
+| Many runs | Separate processes, one per run | Uses all the cores of the computer; runs do not affect each other (REQ-90, REQ-91) |
+| Tests and style | pytest and ruff | Already in `requirements-dev.txt` |
+| Environment | `env/` stays local; `requirements.txt` is in git | The project's method. A package is added only in the sprint that first needs it |
+
+**Two design rules**
+
+1. **The ledger.** There is one class that moves money, and nobody else may touch a wallet. Every movement names the payer, the receiver, the amount and the
+   reason. Then money cannot appear or vanish by mistake, and we can always ask where it went. Goods have the same kind of ledger.
+2. **Behaviour is replaceable.** How a household spends or a firm sets its price is a separate piece that can be exchanged for another, because these are
+   exactly the rules we are least sure of.
+
+**How the code is divided**
+
+| Module | Holds |
+|---|---|
+| `elements` | Person, household, profession, product, firm, bank, government and the others |
+| `ledger` | Movement of money and goods, and the balance check |
+| `behaviour` | The replaceable decision rules |
+| `markets` | Jobs, goods, loans, homes and shares: who meets whom, and at what price |
+| `changes` | The change, and the list of causes it may touch |
+| `engine` | The order of events in a month |
+| `setup` | Reading the files, creating the people, finding the balanced start |
+| `results` and `charts` | Recording, comparing and drawing |
+
+**Not used, on purpose:** a database, a web site or a screen with sliders in stage 1. They can be added on top later, because the simulation runs without them.
+Agent-modelling frameworks such as Mesa are also not used at first: our order of events is our own, and the part such a framework would save is small.
+Speed comes second to clarity; if a run is too slow, we measure first and then speed up only the slow part.
 
 | ID | Requirement |
 |---|---|
 | REQ-95 | The simulation runs without any screen or chart; showing results is separate |
 | REQ-96 | 1,000 households over 240 months run in about a minute on an ordinary computer (`ASSUMPTION`), because conclusions need many runs |
+| REQ-97 | Money moves only through the ledger, in whole units. When an amount does not divide evenly, a fixed rule says who gets the remainder |
+| REQ-98 | A behaviour rule can be exchanged by a setting, without changing the engine |
 
 ## 2. Open questions
 
 | # | Question | Status |
 |---|---|---|
-| Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? The owner said "probably a Python script"; not yet decided | OPEN |
+| Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | ANSWERED: our own, in Python |
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | ANSWERED: a month |
 | Q4 | Which parts of the economy are in the first version? The intent document lists government, banks, credit, taxes and transfers, with foreign trade later. Settled so far: a government that pays child allowances, and firms. Discussed and drafted, not confirmed: one bank, and a central bank as a policy rule | OPEN |
@@ -254,6 +297,7 @@ separations and remarriage, regions and commuting, work without pay, working par
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-01 | Our own model in Python, not an extension of BeforeIT | Recommended by Claude, agreed by the owner: according to our research BeforeIT has no professions and no individual household wealth, which are the heart of this model |
 | 2027-01-01 | **Section 0 (intent) and the data model are approved.** Items marked provisional or proposed are approved as a starting point, and are still to be checked while building | Owner: "I approve it" |
 | 2027-01-01 | Agreed: time passes for people (with a switch); ownership of firms at the start is one dial; new firms open after months of high profit or unmet demand; the cost of retraining is divided by a setting | Proposed by Claude, agreed by the owner (M1, M12, M16, M17) |
 | 2027-01-01 | What a household does when money runs out is provisional and adjustable; it must always balance | Owner: looks right but not sure; we will figure it out as we build |

@@ -127,3 +127,6 @@ Chosen because they apply here. The number is the mistake number in the original
 - **When a result is surprisingly good, look inside one run first.** (2027-01-02: unemployment fell far below normal; the new firm had hired people who could do nothing.)
 - **Check that more gives more.** (2027-01-02: a larger earthquake looked milder; the test program had forgotten that goods, and not only money, can be missing.)
 - **Test with two of everything.** (2027-01-01: with one industry and one profession nothing could move between them; the first test with two showed endless waves of pay and retraining.)
+- **A price rule needs a limit.** (2027-01-02: a shortage raised a price every month, for 20 years. It was hidden in the core, where shortages are short.)
+- **Add a row that has only the suspected cause.** (2027-01-02: a new product got the credit for bringing jobs back; the extra spending alone did the same.)
+- **After changing an approved rule, run everything again, not one run.** (2027-01-02: one run of each size said that the earthquakes stayed nearly the same. The full runs, with one more correction, did not.)

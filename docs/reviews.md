@@ -126,3 +126,26 @@ Asked only for real errors, and for a recommendation. All three: **approve after
 | Smaller gaps: interest, training, dismissal, loans of firms | REQ-20, 31, 34, 46, 50, 113 |
 
 The corrections themselves were not reviewed again.
+
+## New products and policies: three reviewers
+
+They read the rules of REQ-114 to 117, the first test, and the corrected sentence in REQ-44.
+
+| Role | Model | Recommendation |
+|---|---|---|
+| The whole model | Fable 5.2 | Approve after fixes |
+| Independent rebuild from the written rules | Opus 5.6 | Approve after fixes |
+| Text, tests and fairness | Sonnet 5.6 | Not yet |
+
+| Main finding | What was done |
+|---|---|
+| The price of a shortage has no limit | REQ-47 corrected, **also for the core**; all its changes run again |
+| The program did not follow the rule for new money | Program corrected, rule written as a formula, and a row added: more spending without a new product |
+| The results for unemployment were stated too strongly | Withdrawn. Only: lasting job loss is no longer built in |
+| "The same money helps the poor twice as much" did not hold in the rebuild | Same amount in the same month; now undetermined |
+| Hidden guesses: hiring when nobody is trained yet, when "no history" ends, the starting tightness of a new profession | Written, extensions section 1 |
+| Reskilling was shown for one guess only | A second value: half as good did nothing for jobs |
+| Costs and who pays were not shown | Extensions section 3 |
+| REQ-45 and REQ-114 contradicted the new rules | Corrected |
+
+After the corrections the two programs agree on the direction in most rows. They still differ in size, and on how often a product with far skills starts without reskilling. The corrections were not reviewed again.

@@ -4,6 +4,9 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-02
 
+- **A price rule needs a limit.** Cause: a shortage pushed prices up for 20 years. Nobody saw it in the core, where shortages are short; a new product showed it.
+- **Add a row that has only the suspected cause.** Cause: the new product got the credit for the extra spending.
+- **After changing an approved rule, run everything again, not one run.** Cause: we said the earthquakes stayed nearly the same, and the full runs showed they did not.
 - **When a result is surprisingly good, look inside one run first.** Cause: idle people counted as a success.
 - **Let somebody rebuild it from the text.** Cause: about a dozen hidden guesses, found only this way.
 - **Check that more gives more.** Cause: hardship counted only missing money.

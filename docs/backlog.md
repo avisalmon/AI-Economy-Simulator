@@ -19,8 +19,10 @@
 | The core: last small review, and its corrections | DONE |
 | **The model definition of the core, approved by the owner (2027-01-02)** | DONE |
 | Data model, approved by the owner | DONE |
-| New products that need updated skills (REQ-114): rules written and tried ([extensions](extensions.md)) | DONE, not reviewed |
-| Policies compared with doing nothing (REQ-115 to 117): reskilling and giving the same money, tried with and without a new product | DONE, not reviewed |
+| New products that need updated skills (REQ-114): rules written, tried, reviewed and corrected ([extensions](extensions.md)) | DONE, waiting for the owner |
+| Policies compared with doing nothing (REQ-115 to 117): reskilling and giving the same money, tried with and without a new product, reviewed and corrected | DONE, waiting for the owner |
+| Two corrections in the approved core (REQ-44, 47), and its tables run again | DONE, waiting for the owner |
+| Explain the second bad time of the poor, 8 years after half of the machines is destroyed | TODO |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | Epics and first sprint planned, approved | TODO |
 

@@ -4,7 +4,7 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 
 - All numbers are invented. They describe no real economy, and **nothing here is a forecast**.
 - Sections 3 to 5 are calculated with **averages**: fractions of people are allowed, and all households are alike. Section 6 is calculated with **1,000 single people** in 500 households, and with luck. Both by throwaway programs that are not in the repo.
-- **Status: approved by the owner on 2027-01-02,** as the definition of the core. an earlier version of sections 3 to 5, with retired people and homes, was recalculated by an independent reviewer from the written rules alone, and all 12 compared numbers were the same. The simpler version was checked by three reviewers; one of them rebuilt it from the written rules (section 6). The table for half of the machines, and the numbers of this last run, are newer than that check.
+- **Status: approved by the owner on 2027-01-02,** as the definition of the core. **After the approval two of its rules were corrected** (REQ-44 and REQ-47, see section 8), and section 6 was calculated again; the earthquakes came out clearly milder. Sections 3 to 5 did not change. The owner has not confirmed this yet. An earlier version of sections 3 to 5, with retired people and homes, was recalculated by an independent reviewer from the written rules alone, and all 12 compared numbers were the same. The simpler version was checked by three reviewers; one of them rebuilt it from the written rules (section 6). The table for half of the machines, and the numbers of this last run, are newer than that check.
 
 ## 1. What is switched on
 
@@ -151,12 +151,12 @@ Each person has an age, experience, ability and partner of their own, and everyt
 |---|---|---|---|---|---|
 | All spend 10% less for 3 months | +2.3 | 0 / 0 | −4% | 0 / 0 / 0% | 0 / 0 / 0% |
 | X needs 20% less work of A, over 5 years | +2.8 | −2 / −3 | +4% | −2 / +3 / +7% | +4 / +6 / +8% |
-| X needs 40% less work of A, over 5 years | +5.9 | −4 / −6 | +8% | −2 / +6 / +13% | +12 / +13 / +14% |
-| The same 40%, at once | +6.7 | −9 / −5 | +10% | −1 / +11 / +23% | +13 / +15 / +15% |
-| Y needs 40% less work of B, over 5 years | +6.3 | −4 / −7 | +10% | +8 / +2 / −5% | +6 / +6 / +6% |
-| X needs 40% **more** work of A, over 5 years | −3.8 | +3 / −1 | −17% | −3 / −8 / −14% | −13 / −19 / −25% |
-| A quarter of the machines of X is destroyed | +6.9 | −7 / 0 | −9% | −15 / −14 / −14% | −2 / −1 / +1% |
-| Half of the machines of X is destroyed | +7.3 | −6 / −4 | −20% | −19 / −13 / −7% | −11 / −10 / −9% |
+| X needs 40% less work of A, over 5 years | +5.9 | −4 / −5 | +8% | −2 / +6 / +13% | +12 / +13 / +14% |
+| The same 40%, at once | +6.8 | −9 / −5 | +10% | −1 / +11 / +23% | +13 / +15 / +15% |
+| Y needs 40% less work of B, over 5 years | +5.9 | −4 / −7 | +10% | +8 / +2 / −4% | +6 / +6 / +6% |
+| X needs 40% **more** work of A, over 5 years | −4.1 | +3 / +3 | −16% | −3 / −8 / −14% | −7 / −20 / −32% |
+| A quarter of the machines of X is destroyed | +4.8 | −5 / +1 | −7% | −10 / −8 / −7% | +1 / 0 / −2% |
+| Half of the machines of X is destroyed | +7.3 | −2 / +1 | −20% | −13 / −6 / +2% | +1 / −1 / −4% |
 | Half of the extras spent on X move to Y | −0.6 | −1 / 0 | −2% | −6 / +1 / +9% | +1 / 0 / −1% |
 
 People in training are about 2% of the adults in the large changes, and count neither as unemployed nor as having a job.
@@ -168,40 +168,41 @@ In hardship = misses more than 5% of its needs, for lack of money or of goods (t
 | Change | All households: year 1 / 3 / 10 | The poor families: year 1 / 3 / 10 | All households, average of 10 years |
 |---|---|---|---|
 | X needs 40% less work of A, over 5 years | 0 / 0 / −1 | +1 / +2 / −6 | −0.2 |
-| X needs 40% **more** work of A, over 5 years | 0 / +4 / +10 | +2 / +42 / +86 | +7.2 |
-| A quarter of the machines of X is destroyed | +1 / +6 / +1 | +10 / +58 / +8 | +5.5 |
-| Half of the machines of X is destroyed | **+51** / +5 / +9 | +48 / +55 / +86 | +12.0 |
-| Half of the extras spent on X move to Y | 0 / +1 / 0 | 0 / +8 / +3 | +0.3 |
+| X needs 40% **more** work of A, over 5 years | 0 / +4 / +9 | +2 / +39 / +76 | +6.2 |
+| A quarter of the machines of X is destroyed | +1 / +2 / +1 | +9 / +20 / +5 | +1.1 |
+| Half of the machines of X is destroyed | **+51** / +2 / +2 | +47 / +19 / +21 | +7.4 |
+| Half of the extras spent on X move to Y | 0 / +1 / 0 | 0 / +9 / +2 | +0.3 |
 
 - **When half of the machines is gone, there are not enough goods for the needs of everybody.** In the first months most households go short, also those with money (84% in the run we looked at).
 - Otherwise the poor are hurt most **by what makes needs expensive.** Most of X is a need, and its price rises when it is scarce.
-- When half of the machines is gone, rebuilding takes about 15 years. It is slow, not stuck: in one run of 40 years all numbers came back.
-- When half is destroyed, families of B+B lose less in year 3 than when a quarter is. That is not an error: machines are made by Y, which employs mostly B, and more has to be rebuilt. Over ten years hardship is twice as high.
+- When half of the machines is gone, hardship is back to normal after about 12 years, and the machines after about 20 (10 runs of 30 years). It is not a straight way back: the poor families have a second bad time around year 8 (+41 points). We have not explained it yet.
+- When half is destroyed, families of B+B lose less in year 3 than when a quarter is. That is not an error: machines are made by Y, which employs mostly B, and more has to be rebuilt. Over ten years hardship is about seven times as high.
 
-**What held in every version we tried** (`<HOLD>` 0.5; no retraining; `<COMPETITION>` 0 and 1; a harder move; more concentrated ownership; 10 runs each): when X needs less work of A, couples of A+A do worst, A+B are in between, and B+B do best. In the table above this was so in all 30 runs, in year 3.
+**What held in every version we tried** (`<HOLD>` 0.5; no retraining; `<COMPETITION>` 0 and 1; a harder move; more concentrated ownership; 10 runs each): when X needs less work of A, couples of A+A do worst, A+B are in between, and B+B do best, in year 3. In the table above this was so in all 30 runs. These versions were run again after the corrections, with the same result.
 
 **What did not hold, or is undetermined**
 
-- **Whether saved work raises or lowers hardship for all.** With `<COMPETITION>` 0 it is a little higher over ten years (+0.4), with 0.5 a little lower (−0.2), with 1 lower (−0.7). Undetermined.
+- **Whether saved work raises or lowers hardship for all.** With `<COMPETITION>` 0 it is a little higher over ten years (+0.5), with 0.5 a little lower (−0.2), with 1 lower (−0.7). Undetermined.
 - **How badly A+A end.** With retraining they can buy 12% more in year 10; without it 16% less. So retraining decides the result, and the table of moves must always be examined.
 - **The order in year 10** is clear without retraining, and nearly gone with it.
-- **After a quarter of the machines is destroyed,** the three groups are hurt about equally; their order is luck.
+- **After a quarter of the machines is destroyed,** A+A were hurt most in 26 of 30 runs, by a small difference. Before the correction of the price rule it looked like luck. Not examined with other settings, so undetermined.
 - **Unemployment after a technology change** is higher after 10 years in every version. That is built in (REQ-112), and is not a conclusion.
 
 ### A first policy: investing in reskilling
 
-Not reviewed. X needs 40% less work of A over 5 years, and moving is hard: three quarters of a skill are missing. 30 runs each. *Reskilling* = from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. It costs 6 a month for each person in training, paid by the government. All three effects and the cost are guesses.
+Reviewed, and run again with the corrected rules. X needs 40% less work of A over 5 years, and moving is hard: three quarters of a skill are missing. 30 runs each. *Reskilling* = from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. It costs 6 a month for each person in training, paid by the government. The government buys product Y with it. All three effects and the cost are guesses. *Same money* = what reskilling cost in each month, paid to people out of work in equal parts.
 
-| Compared with no change, points or % | Do nothing | Reskilling | Higher benefit (70% of the wage instead of 50%) |
-|---|---|---|---|
-| Adults with a job, year 3 | −4.4 | −3.2 | −3.8 |
-| Adults with a job, year 10 | −6.3 | −5.3 | −5.7 |
-| Can buy, year 10: A+A / A+B / B+B | +6 / +12 / +17% | **+11** / +13 / **+15%** | +7 / +12 / +18% |
-| Poor families in hardship, average of 10 years | 0 | −2 | **−10** |
-| Spent on training, 10 years | 0 | 12,400 | 0 |
-| Spent on benefits and support, more than without the change | 30,400 | 22,900 | 60,800 |
+| Compared with no change, points or % | Do nothing | Reskilling | Same money | Higher benefit (70% of the wage instead of 50%) |
+|---|---|---|---|---|
+| Adults with a job, year 3 | −4.4 | −3.2 | −3.8 | −3.8 |
+| Adults with a job, year 10 | −6.3 | −5.3 | −6.4 | −5.7 |
+| Can buy, year 10: A+A / A+B / B+B | +6 / +12 / +17% | **+11** / +13 / **+15%** | +6 / +11 / +17% | +7 / +13 / +18% |
+| Poor families in hardship, average of 10 years | 0 | −2 | −2 | **−10** |
+| Spent on training, or given as money, 10 years | 0 | 12,600 | 12,600 | 0 |
+| Tax on wages, year 10 | +0.6 | +0.4 | +1.0 | +1.5 |
+| Spent on benefits and support, more than without the change | 30,400 | 22,900 | 31,000 | 60,700 |
 
-- **Reskilling shares the jobs more equally, but creates few.** Those who were hit gain, and the others gain less, because more people look for work in B. In the core the number of jobs hardly grows, whatever people learn. New products may change that (REQ-114), and that was not tested.
+- **Reskilling shares the jobs more equally, but creates few.** Those who were hit gain, and the others gain less, because more people look for work in B. In the core the number of jobs hardly grows, whatever people learn. New products can change that, if people spend more: [New products, and policies](extensions.md).
 - Reskilling pays back about 60% of its cost through lower benefits, in this example.
 - The higher benefit helps the poorest much more, and costs much more.
 
@@ -226,5 +227,7 @@ Not reviewed. X needs 40% less work of A over 5 years, and moving is hard: three
 | Nothing said whether people who are dismissed apply in the same month | REQ-32 |
 | The wallet also holds last month's income from assets | Data model, 5a, step 6 |
 | After an earthquake, firms earned more for ten years, because the price of the shortage never went away | REQ-47, `<FADE>` |
+| **After the approval:** that price still had no limit, and did not fade while goods were missing. A quarter of the machines gave five times the hardship it gives now | REQ-47 |
+| **After the approval:** a firm that misses any machine paid its owners nothing, and collected money | REQ-44 |
 | From work to whole people | REQ-31 |
 | A firm without spare materials is stopped by every small rise in sales | Data model, section 6 |

@@ -18,23 +18,24 @@
 | The corrections of the big review, adopted by the owner | DONE, not reviewed |
 | Open work: the questions in section 2 of the spec | TODO |
 | The model, with the input model, good enough to continue | DONE (owner, 2027-01-02); updated as we progress |
-| The screen chapter (spec 1.13): organization, visual language, and all screens drawn | DONE as a proposal, waiting for the owner's review |
-| The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE as a proposal, waiting for the owner's review |
-| The screen chapter: forms of the later parts (trade, groups, public services, library) | TODO |
+| The screen chapter (spec 1.13): organization, visual language, and all screens drawn | DONE, closed for now |
+| The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE, closed for now |
+| The screen chapter: forms of the later parts (trade, groups, public services, library) | TODO, when those parts are defined |
 | UX chapter completed (1.13), and a chapter for look and feel (1.13a) | DONE as a proposal |
 | Five designers criticize the designs and add two each ([reviews](reviews.md)) | DONE |
-| Put the designers' points into 1.13 | DONE, the owner reviews it |
+| Put the designers' points into 1.13 | DONE |
 | The owner chooses the style | DONE: 15, two sheets |
-| All screens drawn in the chosen style; the sheet really rolls | DONE, the owner reviews it |
+| All screens drawn in the chosen style; the sheet really rolls | DONE |
 | Entering data by a program (REQ-159 to 165), and the form of a record ([input model](input_model.md), section 11) | DONE as a description, not tried |
 | The screen for supervising researched numbers, and the form for building a help | DONE as drawings, not reviewed |
-| Choose and try a method for making numbers fit (Q34) | TODO |
-| Ten professions, drawn in this style with invented numbers | DONE, the owner reviews it |
+| Choose and try a method for making numbers fit (Q34) | DONE, tried on invented tables; large tables not |
+| Ten professions, drawn in this style with invented numbers | DONE |
 | Right to left (Hebrew) | DROPPED: English only (owner) |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
 | Sheet 2 on Why and One family; chance on Compare, and the debt there | DONE, not reviewed |
-| Why reskilling leaves fewer jobs in year 20 when spending keeps up | TODO |
+| Why reskilling leaves fewer jobs in year 20 when spending keeps up | DONE: one year misleads; averages are used (REQ-170) |
+| Third review cycle: the spec, the screens, and the new numbers, eight reviewers | WIP |
 | People and How sure on a phone | IDEA: an option for later (owner) |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

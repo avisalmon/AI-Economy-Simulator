@@ -494,11 +494,20 @@ A program delivers **records**, one for each number:
 - **`strength`**, from strong to weak: `by hand`, `official total`, `statistics`, `study`, `guess`. Without a source it is a `guess`.
 - When several records speak about the same place and year, the strongest is used, and among equals the newest. The others stay visible.
 
-**Making the numbers fit.** Researched one by one, they contradict each other: people bought 100, the bakeries sold 80.
+**Making the numbers fit.** Researched one by one, they contradict each other: people bought 100 (a guess, 85 to 115), the bakeries sold 80 (a study, 78 to 88). Both become 85: the guess stops at its low.
 
 1. Numbers set by hand and official totals stay.
 2. The others move as little as possible, the weaker ones more, and none leaves its low and high.
 3. If that is not enough, nothing is forced. The tool names the numbers that contradict each other, so that research returns to them, and the run does not start. The same when two numbers that may not move contradict each other.
 4. The original stands beside the adjusted number, always.
 
-Statistics offices do this with their own surveys and call it *balancing*. Which method does step 2 is not chosen (Q34).
+Statistics offices do this with their own surveys and call it *balancing*. Step 2 is *weighted least squares with limits*: among all sets of numbers that fit, take the one with the smallest sum of squared moves, each divided by the size of the number and by its weakness. Weakness is 1 for `statistics`, 2 for a `study`, 4 for a `guess` *(ASSUMPTION)*. Before it, a check finds out whether any set fits at all, and if not, which total cannot be met.
+
+Tried in a throwaway program, on invented tables of people by profession and industry, in which the truth was known:
+
+| Table | Wrong before | Wrong after | Moved on average: statistics, study, guess | Time |
+|---|---|---|---|---|
+| 10 × 10 | 7.8% | 4.9% | 0.5%, 1.9%, 4.7% | below 0.1 s |
+| 50 × 40 | 10.6% | 9.7% | 0.2%, 0.6%, 2.2% | 0.1 s |
+
+**It makes numbers agree; it does not make them right.** In the larger table nearly all of the error stayed. For many more professions a solver for sparse tables is needed; that was not tried.

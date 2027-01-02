@@ -504,7 +504,7 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 
 ### 1.13 User experience
 
-**Status: proposed on 2027-01-02. The owner saw it, and six reviewers from outside read it ([reviews](reviews.md#the-screens-in-the-chosen-style-six-outside-reviewers)). The owner confirmed the largest correction, the upward roll; the corrected screens were not reviewed again.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
+**Status: closed for now on 2027-01-02, by the owner's mandate; the forms of later parts are drawn when those parts are defined. The owner saw it, and six reviewers from outside read it ([reviews](reviews.md#the-screens-in-the-chosen-style-six-outside-reviewers)). The owner confirmed the largest correction, the upward roll; the corrected screens were not reviewed again.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
 and a thin screen sits on top of it, built with **Streamlit** (Python, opens in the browser on the user's own computer).
 
 All screens can be seen in one place, and some of them react: [the whole tool on screens](https://claude.ai/artifact/JBWsgcLbimFFGNKDu2wa2T) (private to the owner until he shares it). The pictures below are the same screens.
@@ -743,7 +743,7 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 
 ![Doing nothing, reskilling, and the same money to people](images/screen-6-compare.png)
 
-**A difference that could be chance says so:** under each option stands *could be chance* when the 95% range of its difference from doing nothing includes zero. **The bill is explained:** how much of a help comes back through more tax and less benefit ([core](core.md)).
+**A difference that could be chance says so:** under each option stands *could be chance* when the 95% range of its difference from doing nothing includes zero. **Jobs are averages over periods** (REQ-170). **The bill is explained:** how much of a help comes back through more tax and less benefit ([core](core.md)).
 
 **Building a help.** A help is a sentence with blanks, like a change (owner). One starts from a ready sentence and taps what should be different. The same help can be written by a program.
 
@@ -800,15 +800,16 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-157 | Each result screen leads to the next question with a button, also on a phone |
 | REQ-158 | A difference is written in words ("4.2 fewer", "lower") with its unit, not only with a sign, because fewer is bad for jobs and good for families in need |
 | REQ-159 | Everything that can be entered on a screen can also be entered by a program, and the other way round (owner). Both pass the same checks and change the same description |
-| REQ-160 | Each number that a program delivers is a record with value, low and high, unit, year, place, source, finder and date *(proposed)* |
-| REQ-161 | A program never overwrites a number that was set by hand. All records are kept, and each run names the ones it used *(proposed)* |
-| REQ-162 | The tool can list what is missing or weak, in a form a program can read, ordered by how much it moves the answer *(proposed)* |
+| REQ-160 | Each number that a program delivers is a record with value, low and high, unit, year, place, source, finder and date |
+| REQ-161 | A program never overwrites a number that was set by hand. All records are kept, and each run names the ones it used |
+| REQ-162 | The tool can list what is missing or weak, in a form a program can read, ordered by how much it moves the answer |
 | REQ-163 | A delivered number that passes the checks is used without approval. Approval by a person is an option that is off at the start (owner) |
-| REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so *(proposed)* |
+| REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so |
 | REQ-165 | When numbers contradict each other, the weakest moves, and only between its low and high. A number set by hand and an official total never move. What cannot be made to fit is named and not forced (owner) |
 | REQ-166 | A policy is written as a sentence with blanks, from ready sentences; a program can write the same. Only policies that the model can calculate are offered, and one that was never tried says so (owner: the sentence) |
 | REQ-169 | On Compare each difference from doing nothing that is within the range of chance is marked, and no title rests on such a difference |
-| REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
+| REQ-170 | A statement about jobs, pay or prices after the first years rests on the **average over a period**, not on one year: years 0 to 5, 5 to 10 and 10 to 20 after the change. Single years are shown in the charts |
+| REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
 | REQ-144 | Any number is entered in one box with four forms: one value, a guess, a trend, a table over time. It keeps its source |
@@ -919,7 +920,7 @@ Drawn with **invented numbers**, because the test program knows only two profess
 | REQ-151 | "No change", "undetermined" and the exact numbers are on the screen wherever the roll stands |
 | REQ-152 | The screen is built for a computer, in English (owner). It works with the keyboard, in gray, and with "less motion". A phone is an option for later |
 | REQ-167 | With more groups than colors, at most four are colored, all are in the table, and the user chooses which |
-| REQ-168 | With more than three groups a family belongs to the profession in the home that earned most when the change began *(proposed)* |
+| REQ-168 | With more than three groups a family belongs to the profession in the home that earned most when the change began |
 | REQ-153 | Yellow means "you can change this", on all screens, and is used for nothing else |
 
 ### 1.14 Settings
@@ -1026,10 +1027,7 @@ table) are in its own file and are not listed here.
 
 **Waiting for the owner**
 
-| # | Question | Where |
-|---|---|---|
-| Q31 | May an example use real names ("Programmers", "Teachers") before there is real data? A designer warns that it then reads as a forecast | 1.13, REQ-155 |
-| Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
+Nothing. On 2027-01-02 he asked Claude to conclude what it could. What was concluded that way is in the log, marked *Claude, by the owner's mandate*, and he can change it.
 
 **Work that is not done yet**
 
@@ -1041,7 +1039,6 @@ table) are in its own file and are not listed here.
 | Q18 | Sources for the facts of REQ-78 and REQ-131 | |
 | Q24 | The start of an economy whose population already grows | REQ-128 |
 | Q25 | Try the rest of the input model: groups, public services, new skills, wants that move, several drivers | [Input model](input_model.md), section 9 |
-| Q34 | The method for making researched numbers fit together. The rule is decided (REQ-165), the calculation is not chosen and not tried | [Input model](input_model.md), section 11 |
 | Q28 | Is the time slider quick enough in Streamlit, or do the result screens need one small page inside it? To be tried before the screen is built | 1.13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
@@ -1050,6 +1047,9 @@ Smaller points marked *proposed* or *provisional* are in the data model, section
 
 | # | Question | Answer |
 |---|---|---|
+| Q31 | May an example use real names before there is real data? | Only with "invented" in its title; ready economies use neutral names (REQ-155) |
+| Q12 | The ranges of the settings that decide | The ranges of 1.14 are used from the start. They are a starting point and not evidence: a conclusion that rests on them says so |
+| Q34 | How are researched numbers made to fit together? | The smallest total move, where a weak number moves more easily than a strong one, inside every low and high, and with the fixed numbers fixed (weighted least squares with limits). Tried on invented tables: [input model](input_model.md), section 11 |
 | Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | Our own, in Python |
 | Q2 | Is the basic unit a person or a household? | Both |
 | Q3 | Time step: a month or a year? | A month |
@@ -1076,6 +1076,8 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | The screen chapter is closed for now. Q12, Q31 and Q34 are answered, and the proposals of REQ-155, 160 to 162, 164 and 168 are adopted | Claude, by the owner's mandate ("conclude as much as you feel comfortable") |
+| 2027-01-02 | Results after the first years are read as averages over a period (REQ-170), because on sheet 2 jobs and pay swing between the professions and one year can mislead | Claude, by the owner's mandate |
 | 2027-01-02 | Both sheets on Why and One family. Compare has 24 runs, marks what could be chance, and explains why reskilling lowers the debt on sheet 1 in year 10. Not reviewed | Claude |
 | 2027-01-02 | **English only. The computer comes first; a phone is an option** | Owner |
 | 2027-01-02 | The style was tested with ten professions, in invented numbers, and holds with REQ-167 and 168. New group colors that pass a check for color-blind readers | Claude, for the owner's review |

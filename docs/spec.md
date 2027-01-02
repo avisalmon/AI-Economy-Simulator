@@ -166,6 +166,127 @@ The questions this chapter started from, with the newest answers. *(PDF)* = from
 | 2. Real-life model | Data from a specific economy, for example Israel, fills the same abstraction | Later |
 | 3. Beyond | Open. A mathematical treatment is one possibility the owner mentioned | Not defined |
 
+## 0a. The road: ten epics
+
+> **For the owner's review, 2027-01-02.** The ten titles are agreed with the owner. The intent paragraphs, and the requirements of epics 1 to 4, were written by Claude and are not approved.
+
+Each epic ends with something one can run or learn from. Epics 1 to 5 together are the first useful version (1.10a).
+
+**How to read the requirements.** They say what must exist, and be true, when an epic is finished. The rules themselves stand in chapter 1 and are not repeated: the last column says where. If the two ever differ, chapter 1 wins, and the difference is a fault to correct. Epics 5 to 10 have only their intent so far.
+
+### Epic 1. A small economy that stands still
+
+**Intent.** Before we can ask what a change does, we need an economy in which nothing happens by itself. We build the smallest whole one: families, two professions, two products, a bank and a government, as in the [core example](core.md). People still lose and find jobs every month, firms buy and sell, and taxes are paid, but the averages stay where they are for 20 years, and every coin can be followed from one hand to another. If this economy drifted, or lost money, everything we later say about a change would be worthless.
+
+| ID | When the epic is finished | Rules |
+|---|---|---|
+| REQ-178 | **Described in files.** The economy of the core example is written in the exact form of the input model, and a user can copy it and change its numbers. A wrong file is refused before the run, with what is wrong and where | REQ-1, 3, 6 to 8, 118, 134 |
+| REQ-179 | **The people.** From that description the program creates 1,000 working adults in 500 families, each with a profession, age, experience, ability, partner and savings. The requested totals come out exactly | REQ-10 to 12, 14 |
+| REQ-180 | **The start is calculated, not searched for.** It gives the numbers of the core example, section 3, to the last printed digit | REQ-13, 76 |
+| REQ-181 | **A month** has twelve steps, always in the same order, and each rule runs only in its own step | REQ-64, 65 |
+| REQ-182 | **Families** receive income, pay for their needs first, then buy extras or save. Who is short gives up the least necessary first | REQ-20, 21, 23 to 27 |
+| REQ-183 | **Work.** People leave jobs, look for work, are hired or dismissed, gain experience and retrain, also in quiet times. Pay follows how hard it is to find people | REQ-30 to 39 |
+| REQ-184 | **Firms** plan, produce, set a price, buy machines and pay their owners | REQ-40 to 47 |
+| REQ-185 | **The bank and the government** lend, tax, pay help, buy and employ. The government does not react, and only its tax rates follow its debt | REQ-50 to 54, 56, 58, 69, 110 |
+| REQ-186 | **Nothing appears or vanishes.** Each month all money and all things are counted. If one unit is missing, the run stops and says where. A test that breaks a payment on purpose is caught | REQ-70, 71, 97 |
+| REQ-187 | **Exact check, with averages and without luck.** One month gives the table of the core example, section 4, to the last printed digit, and in 240 months no number moves | REQ-76, 113 |
+| REQ-188 | **It stands still with single people and luck.** Without a change, the economy stays within the limits of REQ-74, and close to the core example, section 7, test 3 | REQ-74, 76, 90 |
+| REQ-189 | **It comes back after a small push.** Families spend 3% or 10% more or less for 3 months, and the economy returns and stays there. These pushes are built-in tests. The user cannot yet enter a change | REQ-75 |
+| REQ-190 | **Both sheets exist from the first day.** They begin at the same start, and each passes REQ-186 to 189 by itself | REQ-130 |
+| REQ-191 | **Repeatable.** The same files and the same seed give exactly the same result, and the result carries the files, the seed and the version that made it | REQ-72, 85 |
+| REQ-192 | **One command in the terminal** runs it, and writes a table with a row for each month, and a plain chart of jobs, pay, prices, production and government debt. The time of a run is measured against REQ-96 | REQ-79, 80, 84, 95, 96, 98 |
+
+**Not here:** a change made by the user, people who grow old, and any conclusion about an economy.
+
+### Epic 2. Something changes
+
+**Intent.** Now one thing changes: a product needs less work of one profession, over some years. We follow what comes after, month by month: who loses a job, whose pay moves, what becomes cheaper, and how this reaches people who had nothing to do with it. Every result is the difference between two runs with the same luck, one with the change and one without it. We look at families, because two people who lose the same job do not live through the same thing. This epic tests whether the mechanism works. It gives no conclusion yet, because in it nobody grows old and nobody starts to work.
+
+| ID | When the epic is finished | Rules |
+|---|---|---|
+| REQ-193 | **A change is a file of its own.** The economy is not touched, so it can meet many changes. Several changes can run together. Only a cause can be changed: a file that sets unemployment or a price is refused | REQ-2, 60 to 62 |
+| REQ-194 | **The main change:** one product needs less, or more, work of one profession. The user says how much, when it starts, over how many years or at once, and whether it stays | REQ-60; [input model](input_model.md), section 5 |
+| REQ-195 | **The other changes of the core example** can be run too: part of the machines is destroyed, taste moves from one product to the other, and everybody spends less for some months. They are there to test the model with something that is not about work | REQ-60, 76 |
+| REQ-196 | **The change goes only through the recipe.** The firm needs less work, its cost falls, and a part of the saving reaches the price. Jobs, pay and sales then follow from the normal rules, and nothing sets them directly | REQ-31, 42, 47, 48 |
+| REQ-197 | **Exact check.** With averages, the first month of a change gives the tables of the core example, section 5, to the last printed digit | REQ-76, 113 |
+| REQ-198 | **Always two runs with the same luck,** with and without the change. A change of size zero gives exactly the run without a change | REQ-4, 72, 73 |
+| REQ-199 | **Who is hurt.** For families with both adults in A, one in each, and both in B: what they can buy on average, and how many of them can buy clearly less. Each family is compared with itself | REQ-81, 84, 154 |
+| REQ-200 | **In what order, and by which road.** For jobs, pay, prices and production, and for each kind of family, the result says in which year it first moved clearly away from *no change*. It says "came after", not "because of" | REQ-139, 169 |
+| REQ-201 | **Who goes short.** How many families miss part of their needs because of the change, for the poor families and for all | REQ-12, 25 |
+| REQ-202 | **Jobs are never one number.** They are shown for both sheets, with *no change* beside each. If the sheets disagree, the result says *undetermined* | REQ-112, 130 |
+| REQ-203 | **One family can be followed** month by month: work, income, needs and savings, with the change and without it | REQ-83 |
+| REQ-204 | **The model did not choose the winner.** In an economy where A and B are alike in everything, swapping their names swaps the result. And when X needs **more** work of A instead of less, the order of the three kinds of family in year 3 turns round | REQ-77, 111 |
+| REQ-205 | **The simple guess stands beside the result:** the same lost jobs, counted only as lost wages. If it gives the same order of families, the result says that the model added nothing to it | REQ-133 |
+| REQ-206 | **Compared with the core example.** For each of its changes, with 30 runs: the same order of families and the same direction of hardship, where section 7, test 4 asks for it. If not, both programs are examined; neither is right by itself | REQ-76 |
+| REQ-207 | **Shown as tables and plain charts,** averaged over periods after the first years. Every page says "invented economy, not a forecast", and until epic 3 also "test: nobody grows old here" | REQ-140, 170, 175 |
+
+**Not here:** AI with a price and a pace for each industry (epic 7), new products (epic 8), help (epic 4).
+
+### Epic 3. People come and go
+
+**Intent.** In the first two epics the same people work for ever, so a profession can shrink only if somebody is dismissed or retrains. In life much of it happens quietly: older people stop working, and young people choose something else. We add exactly this and nothing more, because in our trials it changed the answer about who stays behind. Then we hold the model against long experience: for a very long time work has become more efficient each year, and unemployment did not keep rising or falling. From here on a result may be read as a result, with its conditions beside it.
+
+| ID | When the epic is finished | Rules |
+|---|---|---|
+| REQ-208 | **People grow older, and are replaced.** Who reaches the end of working life stops, and a young adult takes the place in the same family. The number of people, and the family's money, stay as they were | REQ-5, 129 |
+| REQ-209 | **The young choose a profession** by what it pays and how easy it is to find work there, so a shrinking profession gets fewer of them. They begin without experience, with an ability of their own, and without a benefit before their first job | REQ-15, 129 |
+| REQ-210 | **Poor families stay a part of the economy.** With no change, the share of them that goes short does not move by more than 2 points between the first and the last ten years of 40 (`ASSUMPTION`) | REQ-129 |
+| REQ-211 | **It can be switched off,** and then every result is exactly the one of epic 2 | REQ-5, 72 |
+| REQ-212 | **It still stands still.** The checks REQ-186 and 188 to 190 pass again with people who come and go | REQ-70, 71, 74, 75 |
+| REQ-213 | **The changes of epic 2 are run again,** with and without replacement, side by side. So one sees what the young people do and what the rest of the economy does | REQ-4, 129 |
+| REQ-214 | **The history test** is one command: every product needs 1% less work each year for 20 years, and then 2%. The result is reported for both sheets and in both directions. **A sheet that fails is a finding and does not stop the epic** | REQ-131 |
+| REQ-215 | **Each change shows its speed:** the part of all work that it saves in a year. Beside every number of jobs stands whether that sheet passed the history test at this speed. If one of them did not, jobs are *undetermined* | REQ-112, 131 |
+| REQ-216 | **The verdict:** ends well, does not end well, or undetermined, and what decided it. It is read over years 5 to 10 and 10 to 20 | REQ-86 |
+| REQ-217 | **A difference gets one of three words:** clear, too small to matter, or not known yet. The number of runs stands beside it | REQ-90, 169, 170 |
+| REQ-218 | **What may be said from here on:** a result for these settings. Until epic 5 every page also says "the guesses were not tested" | REQ-91, 111 |
+
+**Not here:** pensions, births, deaths, children who grow up, and education. They are in epic 10.
+
+### Epic 4. What helps?
+
+**Intent.** When we know who is hurt, we can ask what would help. The first help is teaching people a new profession. Against doing nothing, almost any help looks good, because money was spent. So it is always compared also with giving people the same money, and with spending it on goods. How well training works is our guess, so we always look at a weaker version too. The result says who gains, who gains less because of it, what it costs and who pays. The tool does not choose: it shows the price of each choice.
+
+| ID | When the epic is finished | Rules |
+|---|---|---|
+| REQ-219 | **A help is added by the user** to a change, in the same file. Without one the government does nothing new. A help of size zero gives exactly the run without it | REQ-69, 73, 115 |
+| REQ-220 | **Learning a new profession** is described by: when it begins and ends, after how many months without work it is offered, how much shorter training becomes, how many fewer fail, what a month costs, and how it is paid | REQ-116; [input model](input_model.md), section 5 |
+| REQ-221 | **Always also half as good:** half of the time saved, and half of the failures avoided | REQ-116 |
+| REQ-222 | **Always beside the same money given to people** who are out of work and not in training | REQ-117 |
+| REQ-223 | **Always beside the same money spent on goods,** with no training. So one sees how much of the effect is only the spending | REQ-117 |
+| REQ-224 | **The same money is the same.** A test checks, for each month and on both sheets, that the three cost the same to the last unit. In our trial this was wrong on sheet 2, and nobody saw it | REQ-97, 116, 117 |
+| REQ-225 | **Paid in two ways:** by debt, and by higher taxes at once. If the order of the helps changes, the result says that it depends on how they are paid | REQ-115 |
+| REQ-226 | **The bill:** what was paid, and the government's debt against doing nothing, after 10 and after 20 years | REQ-115 |
+| REQ-227 | **Who gains and who gains less,** against doing nothing: each kind of family, and the poor families. If a group gains less because of the help, it is named beside the result | REQ-115, 154 |
+| REQ-228 | **One table for each sheet,** with a column for each option. *Doing nothing* is shown against *no change*, and each help against *doing nothing*, over years 0 to 5, 5 to 10 and 10 to 20, with the three words of REQ-217 | REQ-115, 169, 170 |
+| REQ-229 | **The title says only what also holds when the help is half as good,** and on both sheets. No option is marked as the best | REQ-116, 169 |
+| REQ-230 | **Compared with the core example.** Where its table of 96 runs shows a clear difference in jobs, this program gives the same direction. If not, both are examined | REQ-76 |
+
+**Not here:** other kinds of help, also the higher benefit that the input model mentions; a training firm with teachers; and help together with a new product.
+
+### Epic 5. How sure are we?
+
+**Intent.** The model is full of guesses, and almost any answer can be produced by choosing them. This epic turns that weakness into the main result. Each guess is moved from its low to its high value, and we see which ones change the answer, and at which value. So the tool does not say "there will be fewer jobs". It says "yes if, no if", and names the one fact that is worth finding out in the real world. With this epic the first version is complete.
+
+### Epic 6. See it
+
+**Intent.** Until now the answers are tables, plain charts and a command in the terminal. Here they become the screens that we designed (1.13 and 1.13a), so that somebody who knows no economics can ask a question, guess the answer, see what happened to people, and understand how far to believe it. The screens add no economics of their own: everything they show could also be read in the files.
+
+### Epic 7. AI as a change
+
+**Intent.** This epic leads to the question that started the project: "will AI do ...?" AI does not reach one product at one moment. It reaches many industries, each at its own pace, where it is worth its price, and the money for it may leave the country. So we add changes that touch many products, with a pace and a price, and with them trade with other countries. The model still does not know the word AI: an invention of another kind would use the same form.
+
+### Epic 8. New products and professions
+
+**Intent.** A change does not only take work away. New products appear, and with them work that asks for skills nobody has yet. Whether that happens is a guess of the user and never a result of the model. What the model can show is what follows: who learns the new work, how long it takes, and whether people spend more or only spend differently. So each result stands beside the same change without the new product.
+
+### Epic 9. A real economy
+
+**Intent.** The same model is filled with the numbers of a real country, for example Israel. Nobody types them one by one: research fills them in automatically, each with its source, and the user can change any of them by hand. Numbers from different sources do not fit together, so the tool has to make them fit and show what it moved. Then we hold the model against years that have already passed. Even then it does not forecast. It says which conditions lead to which result, now in an economy that one recognizes.
+
+### Epic 10. A fuller life
+
+**Intent.** Parts of life that we left out come in one at a time: children who grow up, education, pensions, homes and rent, loans of families, caution in bad times, and trade in shares. Each one joins only if it could turn an answer around, and we check what it changed before the next one enters. The aim is not a complete copy of the world. It is to learn which of these parts really matter for who is hurt and who recovers.
+
 ## 1. Full spec
 
 > **The core is APPROVED by the owner (2027-01-02); the rest is a DRAFT.** Values marked `ASSUMPTION` and sentences marked as Claude's proposal were approved as a starting point, not as facts. Built on the approved [data model](data_model.md), which defines every element and field; they are not repeated here.
@@ -427,28 +548,32 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 | | Passing of time: off in the example. Nobody ages. Who moved to a new profession does gain experience in it |
 | | Outside world: none. Firms that use more people when pay falls (REQ-49): off |
 
-Then the rest is switched on, one at a time, in this order (**decided**, 2027-01-02, after the owner set the main goal):
+Then the rest is switched on, one part at a time. **The order is now that of the [epics](#0a-the-road-ten-epics)** (2027-01-02), and it replaces the earlier list of nine steps. Which part belongs to which of the later epics is Claude's proposal:
 
-1. **People are replaced** (REQ-129), and the history test (REQ-131)
-2. **Drivers that save work, with a pace and without a price** (REQ-121, 122)
-3. **Policies**, compared with doing nothing and with the same money, to people and on goods (REQ-115 to 117)
-4. New products and professions (REQ-114), and skills that differ (REQ-125)
-5. Trade (REQ-57), and then drivers with a price (REQ-123)
-6. Firms that use more or fewer people when pay changes (REQ-49)
-7. The full passing of time, with pensions, births and deaths; then education
-8. The same work with new skills (REQ-124), public services that follow the population, population groups (REQ-126), the library (REQ-127)
-9. Caution; homes, rent, loans of households, trade in homes and in shares; the central bank's rule; compulsory service
+| Epic | Parts that join |
+|---|---|
+| 1 and 2 | The core of the table above, and the simple changes of REQ-60 |
+| 3 | People are replaced (REQ-129), and the history test (REQ-131) |
+| 4 | Policies, compared with doing nothing and with the same money, to people and on goods (REQ-115 to 117) |
+| 5 | No new part of the economy: the guesses are tested (1.10) |
+| 6 | No new part of the economy: the screens (1.13) |
+| 7 | Drivers with a pace (REQ-121, 122); then trade (REQ-57), and drivers with a price (REQ-123); then firms that use more or fewer people when pay changes (REQ-49), and the same work with new skills (REQ-124) |
+| 8 | New products and professions (REQ-63, 114), skills that differ (REQ-125), and the library (REQ-127) |
+| 9 | Numbers from a program (REQ-159 to 165, 171 to 177), population groups (REQ-126), and public services that follow the population |
+| 10 | The full passing of time, with pensions, births and deaths; then education; then caution, homes, rent, loans of households, trade in homes and in shares, the central bank's rule, and compulsory service |
+
+**Two things changed against the earlier list:** trade and AI with a price now come before new products, and real data comes before pensions, homes and the rest.
 
 **Why people come first.** In the test without retraining, families of A+A could buy 24% less after 10 years in the core, and 5% **more** when people are replaced: young adults simply choose the other profession. And a new profession with far skills was never made in the core without reskilling, and was made when young people could choose it.
 
-**The first useful version** is the core and steps 1 to 3, with a command in the terminal, tables and simple charts. It answers: *"One profession loses 40% of its work in N years. Who is hurt, in what order, by which road, which help is better, and on which guess does that turn?"*
+**The first useful version** is epics 1 to 5, with a command in the terminal, tables and simple charts. It answers: *"One profession loses 40% of its work in N years. Who is hurt, in what order, by which road, which help is better, and on which guess does that turn?"*
 
 **What the first version contains, and nothing else:**
 
 | In | Requirements |
 |---|---|
 | The core, and people who are replaced | 1.1 to 1.7 as far as the table above, REQ-129 |
-| The change "one product needs less, or more, work of one profession, over N years, for good or for a time". Step 2 adds no more than this: no driver with a price, no adoption | REQ-60 |
+| The change "one product needs less, or more, work of one profession, over N years, for good or for a time". No driver with a price, no adoption. The other changes of the core example are there as tests (REQ-195) | REQ-60 |
 | Both sheets, and the history test | REQ-130, 131 |
 | Policies: reskilling as written and half as good, the same money to people and on goods, paid by debt or by taxes at once | REQ-115 to 117 |
 | Who loses: each kind of family, on average and how many can buy clearly less | REQ-154 |
@@ -456,7 +581,7 @@ Then the rest is switched on, one at a time, in this order (**decided**, 2027-01
 | The reading rules | REQ-86, 88, 140, 169, 170 |
 | Input from text files, output as tables and plain charts from a command in the terminal | REQ-1, 2, 134 |
 
-**Not in it:** the screens of 1.13 (REQ-135 to 168, except 140 and 154), numbers from a program (REQ-159 to 177, except 169 and 170), other rules (REQ-87, 99), and everything from step 4 on. So the first version can be planned without them. Only the names of things in the files must be ready for them.
+**Not in it:** the screens of 1.13 (REQ-135 to 168, except 140 and 154), numbers from a program (REQ-159 to 177, except 169 and 170), other rules (REQ-87, 99), and everything from epic 6 on. So the first version can be planned without them. Only the names of things in the files must be ready for them.
 
 **What the core alone cannot say:** in it nobody enters work and nobody retires. So it is a place to find errors, and **no conclusion is drawn from it alone**.
 
@@ -1049,7 +1174,11 @@ table) are in its own file and are not listed here.
 
 **Waiting for the owner**
 
-Nothing. On 2027-01-02 he asked Claude to conclude what it could. What was concluded that way is in the log, marked *Claude, by the owner's mandate*, and he can change it.
+| # | Question | What Claude suggests |
+|---|---|---|
+| Q35 | Is the screen Trends built right after epic 2, or with all the others in epic 6? | After epic 2: a picture also shows errors that tables hide. Until this is decided it stays in epic 6 |
+
+On 2027-01-02 he asked Claude to conclude what it could. What was concluded that way is in the log, marked *Claude, by the owner's mandate*, and he can change it.
 
 **Work that is not done yet**
 
@@ -1097,6 +1226,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | **The road is ten epics, and their titles are in section 0a.** They replace the nine steps of 1.10a. The requirements of epics 1 to 4 (REQ-178 to 230) wait for the owner's review | Owner (titles); Claude (texts) |
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
 | 2027-01-02 | Compare shows who gains less, the help half as good, and the same money on goods. *Withdrawn:* that reskilling helps for ten years on both sheets, and that it lowers the debt | Claude, after the third review, with 96 new runs |
 | 2027-01-02 | **The verdict of REQ-86 is read over years 5 to 10 and 10 to 20, and can be *undetermined*.** Before, a disagreement on jobs could be hidden behind "ends well". *This changes what the owner agreed on 2027-01-01* | Claude, after the third review; the owner can turn it back |

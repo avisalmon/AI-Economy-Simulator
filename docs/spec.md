@@ -167,14 +167,17 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 
 | ID | Requirement |
 |---|---|
-| REQ-1 | The user describes an economy in a text file: professions, products, firms, population, rules and settings. No change to the program is needed |
-| REQ-2 | The user describes changes in a separate file, so the same economy can meet different changes |
+| REQ-1 | The user describes an economy in a text file: skills, professions, population groups, products, public services, government, bank and ownership. No change to the program is needed. The form of everything the user writes is the [input model](input_model.md) *(draft)* |
+| REQ-2 | The user describes changes in a separate file, the scenario, so the same economy can meet different changes. A third file says how to run, and a library holds new professions and products to choose from |
 | REQ-3 | A run takes an economy, zero or more changes, a number of months and the seeds (REQ-88), and produces results |
 | REQ-4 | A run with a change is always compared with the same run without it, using the same seeds |
 | REQ-5 | Options can be switched on and off one by one: caution, passing of time for people, education, homes and rent, loans of households, trade in homes, trade in shares, outside world, the central bank's rule, compulsory service, people who stop looking for work (REQ-32), and firms that use more people when pay falls (REQ-49). Which are off in the core is in 1.10a. With passing of time off nobody ages, enters work or retires, and there are no retired people and no pensions |
 | REQ-6 | A wrong description is refused before the run starts, with a message saying what and where: shares that do not add up, an unknown profession, a need that no product serves |
 | REQ-7 | Every setting has a name, unit, value, allowed range and source, or is marked `ASSUMPTION` |
 | REQ-8 | **Units are fixed in one table** (data model, section 2a): work, money, goods, rates, and how each is rounded |
+| REQ-118 | **Any number of skills, professions, groups, products and drivers** (owner). No limit is written in the program; only the time to calculate grows |
+| REQ-119 | A cause can be written as a number, as a trend, or as a table of months (owner). A result never has a trend; real numbers of a result are compared with what comes out |
+| REQ-120 | Each number can have a low, an expected and a high value (owner asked for defaults). Each result names the guesses that matter most |
 
 ### 1.2 Creating the starting economy
 
@@ -211,7 +214,7 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 | ID | Requirement | Rule |
 |---|---|---|
 | REQ-30 | How much work is needed | The production the firm plans and its machines allow (REQ-41) × work per unit for each profession. Work is counted in *beginner months*: one month of one beginner. People cover it according to their level (REQ-38) |
-| REQ-31 | Fewer or more jobs | By firm and profession. The firm moves towards the work it needs. First it does not replace people who leave. Then it dismisses at random, without regard to experience, at most `<MAX SHARE>` of the jobs it had **in that profession** at the beginning of the month and at least one person. Working hours stay full. **From work to people:** the firm dismisses one person after another, as long as the work of those who stay still covers what it needs; if the person drawn cannot be spared, dismissals end for this month. People missing = work missing / average level of its people in that profession, rounded to the nearest whole number. It advertises `people missing / share filled`, rounded up, at most `<ADVERT CAP>` times the people missing, and stops hiring when the work is covered. `Share filled` moves each month a fifth of the way to last month's filled / advertised, where *filled* counts every advertised job for which at least one suitable person applied, also when the firm no longer needed to hire, and is at least 0.05 |
+| REQ-31 | Fewer or more jobs | By firm and profession. The firm moves towards the work it needs. First it does not replace people who leave. Then it dismisses at random, without regard to experience, at most `<MAX SHARE>` of the jobs it had **in that profession** at the beginning of the month and at least one person. The one exception is REQ-124. Working hours stay full. **From work to people:** the firm dismisses one person after another, as long as the work of those who stay still covers what it needs; if the person drawn cannot be spared, dismissals end for this month. People missing = work missing / average level of its people in that profession, rounded to the nearest whole number. It advertises `people missing / share filled`, rounded up, at most `<ADVERT CAP>` times the people missing, and stops hiring when the work is covered. `Share filled` moves each month a fifth of the way to last month's filled / advertised, where *filled* counts every advertised job for which at least one suitable person applied, also when the firm no longer needed to hire, and is at least 0.05 |
 | REQ-37 | Normal movement | Each month a share `<QUIT RATE> * (<QUIT FLOOR> + (1 - <QUIT FLOOR>) * min(1.5, tightness / starting tightness))` leave their job. **Tightness** = open jobs / (open jobs + people looking at the moment of applying), by profession, between 0 and 1; when there are neither, it keeps its last value. Who has the skills of several professions is counted in each, in parts that add up to one. The floor is needed: without it fewer openings mean fewer leavers, and hiring can stop for good. Why each person left is recorded: chose to, was dismissed, or retired |
 | REQ-38 | Experience | `level = 1 + min(1, experience in this profession / working life)`. Wage = going wage × level, and work done = level. At the start the ages of adults are spread evenly over working life in every profession, and experience = years since `<ADULT AGE>`, so experience is spread evenly and nobody has more of it than their age allows. Experience grows by one month for each month of work, and never above the years since `<ADULT AGE>`. At the start everybody is at that limit, so with passing of time off only people who moved gain experience. In a new profession, years count by how close the skills are (M32). Coming back to an old one keeps its experience |
 | REQ-32 | Applying | Each person looking, also who left or was dismissed in this month, sends one application a month, to an advertised job in a profession they have the skills for, with a chance in proportion to the wage they would get. The person suits the job with the chance `<MATCH CHANCE>`. Among those who suit it one is chosen at random. Option, **off in the core**: after `<GIVE UP>` months a person stops looking. It is off because people who stop looking make a slump look healthy again, and then wages rise without new jobs. With the option on, such a person looks again in a month in which the household is short of money or tightness is above its starting level |
@@ -248,16 +251,16 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 | REQ-54 | Government debt | `target = starting rate * (1 + <DEBT STRENGTH> * (debt - goal) / goal)` for the taxes the user lists, by default all four alike, kept between 0 and 0.7. Each month the rate covers `<TAX SPEED>` of the way. The goal is a **fixed** amount of money. Policy option, off by default: `goal` grows each month by `<PRICE PULL> * (1 - price level / starting price level)`, the bracket kept between −1 and 1, which brings the price level back with new government debt. The user's rate is a cause; the rate really paid is a result |
 | REQ-55 | Pension fund | `<PENSION PART>` of each wage goes to the adult's own account. The fund holds shares and deposits, and every account gains and loses with them. In retirement an account pays itself out evenly over the expected months left (half of the months to the highest age). The fund keeps `<FUND CASH>` months of pensions as deposits. If that is not enough, all pensions of the month are paid in the same proportion, the rest stays in the account, and income support covers the household |
 | REQ-56 | Interest rates | Yearly, divided by 12. Base rate: fixed at `<BASE RATE>`, or with the central bank's rule on, `<BASE RATE> + <RATE STRENGTH> * price rise in the last 12 months`, never below 0. Government debt, reserves and central bank loans pay the base rate; loans pay `<LOAN SPREAD>` more; deposits pay `<DEPOSIT SPREAD>` less, never below 0. Paid in step 6, except interest on loans, which is in the loan payment (REQ-28). In stage 1 the rate acts only through these payments |
-| REQ-57 | Outside world, optional | Buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
-| REQ-58 | Government as buyer and employer | Each month it buys fixed amounts of each product and employs fixed numbers in each profession, set by the user; they do not react by themselves. It pays its share of needs (M7) |
-| REQ-69 | The government does not react | In every normal run its welfare rules, purchases and jobs stay as they were before the change; only its tax rates move, by REQ-54. Any other action of the government, or of the central bank, is a change that the user adds, and the result says so. A test compares them before and after the change |
+| REQ-57 | Outside world, optional | A small part of it comes first: a supplier of AI abroad, to whom money is paid (REQ-123). The whole of it buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
+| REQ-58 | Government as buyer and employer | In the core it buys fixed amounts of each product and employs fixed numbers in each profession, set by the user. Later also by a **fixed rule for each public service** (owner): work and purchases for each person served, for example teachers for each child, with a trend the user gives ([input model](input_model.md)). They do not react by themselves. It pays its share of needs (M7) |
+| REQ-69 | The government does not react | In every normal run its welfare rules, purchases and jobs follow the rules they had before the change (for example, teachers for each child); only its tax rates move, by REQ-54. Any other action of the government, or of the central bank, is a change that the user adds, and the result says so. A test compares them before and after the change |
 | REQ-59 | Compulsory service, optional | A share of new adults serves `<SERVICE MONTHS>` at a fixed pay before entering work |
 
 ### 1.7 The change
 
 | ID | Requirement |
 |---|---|
-| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be all, an industry or a profession. The list of causes is in the data model, and includes how much households spend. **A change of taste** moves money between products inside the extras, one for one at starting prices; needs stay as they were. Changing what people need is another change, and is said separately |
+| REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be all, an industry, a public service, a profession or a population group. The list of causes is in the data model, and includes how much households spend. **A change of taste** moves money between products inside the extras, one for one at starting prices; needs stay as they were. Changing what people need is another change, and is said separately. All changes are written as drivers (REQ-121) |
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change: a new recipe of an old product, or a new product (REQ-114) |
@@ -265,6 +268,19 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 | REQ-115 | **Comparing policies** (owner's requirement): a policy is an action of the government or of others that the user adds to a change. The same change is run, with the same luck, (a) without any action, (b) with the policy, (c) with other policies. Shown for each: the three tests of REQ-86, who gains and who loses against doing nothing, **what it costs** and who pays through taxes, and after how long it helps. A policy is never free: its money goes to somebody and comes from somebody |
 | REQ-116 | First policy: **investing in reskilling.** The user sets how much shorter training becomes, how many more succeed, after how many months without work it is offered, what one month of training costs, and who pays. How effective training is **is a guess of the user**, so the result is shown for several values; in the first test there was a threshold. Until there is a training firm, the money buys product Y. Next policies: a higher or longer benefit, support for the poorest, a tax cut, public jobs |
 | REQ-117 | A policy is always compared also with **giving people the same money** directly. The same amount, in the same month, in equal parts to people out of work and not in training, without tax. Otherwise every policy looks good against doing nothing *(proposed)* |
+
+**Drivers, new skills and groups.** Asked for by the owner on 2027-01-02. The rules are in the [input model](input_model.md): a draft, not reviewed and not tried.
+
+| ID | Requirement |
+|---|---|
+| REQ-121 | **Drivers.** What affects the economy from outside is a driver, with a name, a strength over time and a list of effects. AI is one of them, with nothing special. Each effect says what it touches: less work for a unit, the same work with new skills, wants that move to another product, wants that change, or machines that are lost. Price, pay and jobs are never effects; they follow |
+| REQ-122 | **Adoption.** For each product or public service the user gives when it starts, how many years it takes, how far it goes and how large the effect is. An industry uses the driver only as far as it is worth its price, and never faster than its pace. This replaces the two modes of REQ-48 when a driver brings the new recipe |
+| REQ-123 | **The supplier of AI can be abroad,** and then AI is only a cost (owner): its price over time is entered. The money paid leaves the country; how much of it comes back as orders is `<MONEY COMES BACK>`, **not decided** |
+| REQ-124 | **The same work with new skills** (owner's example: teachers). People learn while working; who does not manage is dismissed, and people with the skills are hired. This is the only exception to random dismissal (REQ-31) |
+| REQ-125 | **Skills differ in how hard they are to get** (owner): each has years to learn, and if wanted a learning ability it asks for. The time of a move is the sum over the missing skills. This replaces the one setting `<MONTHS PER SKILL>` for skills that have years |
+| REQ-126 | **Population groups** (owner): the population is made of groups with attributes: professions, adults who do not look for work, education, families, who lives with whom, tendency to spend, ownership. The model never reads a group's name. Learning ability has the same spread in every group |
+| REQ-127 | **A library of imaginary new professions and products** (owner), also when the rest of the economy is real. A product can be of fully human value: AI does not affect it |
+| REQ-128 | The population is steady (REQ-17), or free: then the number of children decides whether it grows (owner). With free, stability is measured for each person. How to calculate the start of a growing economy is open |
 
 ### 1.7a Months, shortage, homes and shares
 
@@ -403,6 +419,8 @@ Then the rest is switched on, one at a time, in this order (**decided**, 2027-01
 6. Caution
 7. Homes, rent, loans of households and trade in homes, and then trade in shares
 8. The outside world, the central bank's rule, and compulsory service
+
+**Asked for later, and not yet placed in this order** (open question Q23): drivers with adoption and a supplier abroad (REQ-121 to 124), skills that differ (125), population groups (126), public services that follow the population (REQ-58), and the library (127). Three of them are needed before the model can answer the owner's question about AI: drivers, the supplier, and new products.
 
 **The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement. Passing of time comes fourth; until then every result says so.
 
@@ -631,7 +649,7 @@ table) are in its own file and are not listed here.
 | `<PATIENCE>` | months | 6 | 3-12 |  |
 | `<CHOICE SHARPNESS>` | number | 8 | 4-12 | How strongly new adults follow the better prospect |
 | `<GIVE UP>` | months | 24 | 12-60 |  |
-| `<MONTHS PER SKILL>` | months | 24 | 6-60 | For a whole missing skill at adaptability 1 |
+| `<MONTHS PER SKILL>` | months | 24 | 6-60 | For a whole missing skill at adaptability 1. Used when a skill has no years of its own (REQ-125) |
 | `<FAIL RATE>` | share | 0.3 | 0-0.6 |  |
 | `<TRAINING COST>` | months of an average wage | 6 | 0-24 | For a whole missing skill |
 | `<AGE LOSS>` | share | 0.3 | 0-0.6 | How much adaptability falls over a working life |
@@ -684,6 +702,10 @@ table) are in its own file and are not listed here.
 | `<YEARS OF PROFIT>` | years | 12 | 5-25 |  |
 | `<SPARE MONEY>` | months of needs | 12 | 6-36 |  |
 | `<NEW MONEY>` | share | 0.5 | 0-1 | How much of the spending on a new product comes on top of other spending. Decides the result, so it is always shown from 0 to 1. Not in the core |
+| `<MONEY COMES BACK>` | share | not decided | 0-1 | Of what was paid abroad. May decide the result, so it is always shown from 0 to 1. Not in the core |
+| `<DIFFERENCES>` | share | 0.5 | 0.1-0.9 | How much the gain from a driver differs inside an industry. Not in the core |
+| `<LEARNING AT WORK>` | share | 0.5 | 0.2-1 | Speed of learning a new skill beside the job, compared with full-time training. Not in the core |
+| `<TIME TO ADAPT>` | months | 24 | 6-60 | How long a person may take to learn it before being dismissed. Not in the core |
 | `<HOME STEP>` | share per month | 0.01 | 0.002-0.03 |  |
 | `<FIRST PART>` | share of the price | 0.25 | 0.1-0.5 |  |
 | `<RETURN LIMIT>` | months | 120 | 60-240 |  |
@@ -711,7 +733,9 @@ table) are in its own file and are not listed here.
 | # | Question | Where |
 |---|---|---|
 | Q6 | How do we show the trend of the economy, and of each group? *The owner wants to discuss it with the screen chapter, later* | Interview 6, 1.9, 1.13 |
-| Q20 | What does the user enter, and in what exact form? *Being discussed now* | REQ-1, 2, 6, 11; the sketch in the [core example](core.md), section 2 |
+| Q20 | Do we approve the input model? | [Input model](input_model.md), REQ-118 to 128 |
+| Q22 | Money paid abroad for AI: how much of it comes back as orders for our products? | REQ-123 |
+| Q23 | In what order do the new parts join the core? | 1.10a |
 | Q21 | Should people grow older from the first studies, because runs of 10 to 20 years are long? *Raised by the owner; Claude suggests to move it up in the order* | 1.10a, REQ-15 to 19 |
 | Q7 | How long is a run: 10 years, 20, or the user's choice? | Interview 5 |
 | Q8 | Are the questions in the data model, section 8, the right ones? | Interview 2 |
@@ -730,6 +754,8 @@ table) are in its own file and are not listed here.
 | Q16 | A training firm that receives the money of reskilling. Until then it buys product Y | REQ-116, M18 |
 | Q17 | Investors in a new firm pay in step 4 of the month; in the test they paid after shopping | [New products](extensions.md), section 1 |
 | Q18 | Sources for the facts of REQ-78 | REQ-78 |
+| Q24 | The start of an economy whose population grows | REQ-128 |
+| Q25 | Try drivers, adoption, new skills and groups in a small program | [Input model](input_model.md) |
 | Q19 | The start with single people and **without luck** was never tried | REQ-13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
@@ -750,6 +776,8 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | What the user enters is a model of its own: economy, library, scenario and run. With drivers and adoption, skills that differ in difficulty, population groups, public services that follow the population, imaginary new work, guesses with a range, and no limit on the number of elements | Owner, in conversation; the exact form is Claude's proposal |
+| 2027-01-02 | The supplier of AI can be abroad; then it is only a cost | Owner |
 | 2027-01-02 | Families differ in their number of children, by statistics the user gives; the population stays steady; nobody dies before retirement, except through a change | Owner agreed with Claude's suggestion. The earlier rule, as many births as deaths, was tried in a small program with 400 children at the start: working people became 7% fewer in 10 years and 14% in 20. The new rule kept their number exactly, for 40 years |
 | 2027-01-02 | The user must see the trend of the economy over time, for each group. How to show it is decided later, in the screen chapter | Owner |
 | 2027-01-02 | The whole spec was made consistent with itself: outdated answers, questions and pictures marked, and hidden numbers listed (1.14) | Owner's request, before his own review |

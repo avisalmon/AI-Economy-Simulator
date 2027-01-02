@@ -49,5 +49,5 @@ updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.
 
 ## Layout
 
-`docs/` spec, data model, backlog, method, lessons, research · `.claude/skills/` the playbooks · `requirements*.txt` dependencies ·
+`docs/` spec, data model, input model, backlog, method, lessons, research · `.claude/skills/` the playbooks · `requirements*.txt` dependencies ·
 `index.html` project page. Source and test folders are created in the first code sprint, as the full spec defines them.

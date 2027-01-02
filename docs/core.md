@@ -14,7 +14,7 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 | In the core, in a simple form | REQ-32: nobody stops looking. REQ-56: a fixed base rate. REQ-34: no cost in money. REQ-45: what a firm cannot pay is not bought |
 | Before any conclusion, not for the first run | REQ-77, 78, 87 to 94, 99, 111 |
 | Off | REQ-15 to 19, 22, 28, 29, 49, 55, 57, 59, 63, 66 to 68, and the central bank's rule in REQ-56 |
-| Added after the core | REQ-114 to 117: [new products, and policies](extensions.md) |
+| Added after the core | REQ-114 to 117: [new products, and policies](extensions.md). REQ-118 to 128: [input model](input_model.md); its form is used in the core, with what it adds switched off |
 | Later, not part of the engine | REQ-100 to 109, the screen |
 
 ## 2. What the user gives
@@ -44,7 +44,7 @@ tax_rates_before_scaling: {wages: 0.20, profits: 0.25, purchases: 0.10, income_f
 settings: the first values of spec 1.14
 ```
 
-This is a sketch of the content. The exact form of the file is not decided. In sections 3 to 5 everybody out of work receives the benefit, also after 12 months.
+This is a sketch of the content, older than the [input model](input_model.md), which gives the exact form (draft). In sections 3 to 5 everybody out of work receives the benefit, also after 12 months.
 
 ## 3. The start
 

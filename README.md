@@ -21,7 +21,7 @@ Existing economic models were compared first; the decision is an own model in Py
 - [Research intent (Hebrew, PDF)](docs/AI_Economy_Model_Intent_HE.pdf)
 - [Deep research prompt (Hebrew)](docs/AI_Economy_Deep_Research_Prompt_HE.txt)
 - [Deep research report (Hebrew)](docs/AI_Economy_Deep_Research_Report_HE.md)
-- [Spec](docs/spec.md), [data model](docs/data_model.md), [the core example](docs/core.md), [new products and policies](docs/extensions.md) and [backlog](docs/backlog.md)
+- [Spec](docs/spec.md), [data model](docs/data_model.md), [input model](docs/input_model.md), [the core example](docs/core.md), [new products and policies](docs/extensions.md) and [backlog](docs/backlog.md)
 - [Reviews of the spec](docs/reviews.md)
 - [How we develop](docs/methodology.md)
 

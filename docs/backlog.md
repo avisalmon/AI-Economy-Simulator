@@ -10,6 +10,8 @@
 | Development method adapted and in the repo | DONE |
 | Interview | WIP: question 5 (length of a run) is not confirmed, 6 (what a person sees) is answered in principle and waits for the screen chapter, and the list of question 2 is not confirmed |
 | The spec made consistent with itself, before the owner's own review | DONE |
+| Input model: what the user enters ([input model](input_model.md)) | DONE as a draft; not reviewed, not tried |
+| Input model: try drivers, adoption and new skills in a small program | TODO |
 | The owner's review of the whole spec, and then a big round of reviewers | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |

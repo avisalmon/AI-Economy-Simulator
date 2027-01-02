@@ -1,6 +1,7 @@
 # Data model
 
 > Status: **APPROVED by the owner on 2027-01-01.** Parts marked *proposed* or *provisional* are approved as a starting point and are checked while building.
+> What the **user writes** is a model of its own: the [input model](input_model.md), a draft. It adds to this page, when it is approved: a *skill* with years to learn, a *population group* of each household, a *driver*, its use in each industry and its supplier abroad, and the *work for each person served* of a public service.
 > Tested by hand in the [walkthrough](walkthrough.md). A later change to this document needs the owner's agreement.
 > Revised on 2027-01-01 and 2027-01-02 with the owner's later decisions; they are listed in the decisions log of the spec.
 

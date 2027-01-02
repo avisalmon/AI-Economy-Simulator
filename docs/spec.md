@@ -386,19 +386,18 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 | | Passing of time: off. Nobody ages. Who moved to a new profession does gain experience in it |
 | | Outside world: none. Firms that use more people when pay falls (REQ-49): off |
 
-Then the rest is switched on, one at a time, in this order (**decided**):
+Then the rest is switched on, one at a time, in this order (**decided**, 2027-01-02, after the owner set the main goal):
 
-1. Passing of time: people age, enter work, retire, and receive pensions from the fund
-2. Education
-3. Future professions
-4. Caution
-5. Firms that use more people when pay falls (REQ-49)
-6. Homes, rent, loans of households and trade in homes, and then trade in shares
-7. The outside world, the central bank's rule, and compulsory service
+1. Policies, compared with doing nothing (REQ-115 to 117); they can already run on the core
+2. New products and professions with updated skills (REQ-63, REQ-114)
+3. Firms that use more people when pay falls (REQ-49)
+4. Passing of time: people age, enter work, retire, and receive pensions from the fund
+5. Education
+6. Caution
+7. Homes, rent, loans of households and trade in homes, and then trade in shares
+8. The outside world, the central bank's rule, and compulsory service
 
-**Proposed change of this order, after the owner set the main goal (not decided):** first policies (REQ-115 to 117), which can already run on the core; then new products and professions (REQ-114); then REQ-49; and only then passing of time and the rest.
-
-**The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement, and passing of time is the first part to be added.
+**The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement. Passing of time comes fourth; until then every result says so.
 
 ### 1.11 Not in stage 1
 
@@ -701,6 +700,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | New order after the core: policies, new products, firms that use more people when pay falls, and then passing of time and the rest | Owner agreed with Claude's suggestion |
 | 2027-01-02 | The user can assume new products that need updated skills (REQ-114) | Owner |
 | 2027-01-02 | The tool helps to decide on a policy, for example investing in reskilling compared with doing nothing (REQ-115, 116) | Owner. It fits the earlier decision: the government does nothing by itself, and help is a separate experiment |
 | 2027-01-02 | Anyone can use it. The main goal: answer "will AI do ...?", and show by simulation how the economy adapts | Owner |

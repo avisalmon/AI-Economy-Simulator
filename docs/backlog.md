@@ -30,10 +30,11 @@
 | The screen for supervising researched numbers, and the form for building a help | DONE as drawings, not reviewed |
 | Choose and try a method for making numbers fit (Q34) | TODO |
 | Ten professions, drawn in this style with invented numbers | DONE, the owner reviews it |
-| Right to left (Hebrew), drawn in this style | TODO, before the screen is built |
+| Right to left (Hebrew) | DROPPED: English only (owner) |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
-| People and How sure on a phone; sheet 2 on Why and One family; chance on Compare, and the debt there | TODO |
+| Sheet 2 on Why and One family; chance on Compare, and the debt there | WIP |
+| People and How sure on a phone | IDEA: an option for later (owner) |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |
 | Thin spec (spec section 0), approved | DONE |

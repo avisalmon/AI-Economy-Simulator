@@ -755,7 +755,7 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 **Two more rules:**
 
 - **A run starts when the user asks,** not at every movement of a slider. Progress is shown, and a run can be stopped. The first repeat is shown at once, marked "one run".
-- **A phone is for reading,** not for building: the same screens in one column.
+- **The computer comes first** (owner). A phone is an option for later, and then for reading and not for building.
 
 #### Three ways to use the same engine
 
@@ -873,7 +873,7 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 | Groups on light | `#B34700`, `#00806A`, `#1F55B5`, and a fourth `#D6409F` | Contrast 3.8 or more; names are always written in ink. Checked by calculation: also color-blind readers can tell all four apart |
 | Groups on dark | `#E87A35`, `#2BB08F`, `#5F8BFF`, `#C957C9` | Contrast 4.1 or more. Same check |
 | Can be changed | `#FFD447`, in fields `#FFE58A` | Contrast of the ink 12 or more |
-| Letters | Titles Bitter, everything else Source Sans 3 | Free. Hebrew needs another pair *(whether these two have Hebrew letters was not checked)* |
+| Letters | Titles Bitter, everything else Source Sans 3 | Free |
 | Sizes | Finding 31, titles 19, text 16, small labels 13 or more **as seen on the screen** | Letters inside a picture shrink with it. The drawings still break this on narrow windows |
 | Movement | The sheet follows the finger. Nothing moves when nobody touched it, except *Play* | |
 
@@ -899,8 +899,6 @@ Drawn with **invented numbers**, because the test program knows only two profess
 | What | What is done |
 |---|---|
 | In gray, orange and blue are nearly the same (contrast 1.3 and 1.0) | The kind of line carries the difference. Where there is no line, as in the crowd, the name of the group stands above it |
-| A version for right to left is not drawn yet | The same |
-| The drawing of People and How sure on a phone is missing; only Trends has one | To be drawn before the screen is built |
 | On *Why* and *One family*, sheet 2 is not calculated | The same |
 | On *Compare*, how much of a difference is chance is not calculated. And debt is lower with reskilling than without, although it costs money: not explained yet | Said on the screen (chance) and here (debt). To be checked before anybody uses it |
 | Dark and light are taken by the two sheets, so there is no "dark mode" | Accepted |
@@ -912,7 +910,7 @@ Drawn with **invented numbers**, because the test program knows only two profess
 | REQ-149 | Before the screen is called finished, five people who have not seen it do the tasks of 1.13, and the result is written down, also when it fails. One of them has lost a job, if possible |
 | REQ-150 | The style is separate from what is shown: colors, letters and the drawing of marks are in one place, and changing them changes no number, word or order |
 | REQ-151 | "No change", "undetermined" and the exact numbers are on the screen wherever the roll stands |
-| REQ-152 | The screen works with the keyboard, in gray, on a phone, and with "less motion" |
+| REQ-152 | The screen is built for a computer, in English (owner). It works with the keyboard, in gray, and with "less motion". A phone is an option for later |
 | REQ-167 | With more groups than colors, at most four are colored, all are in the table, and the user chooses which |
 | REQ-168 | With more than three groups a family belongs to the profession in the home that earned most when the change began *(proposed)* |
 | REQ-153 | Yellow means "you can change this", on all screens, and is used for nothing else |
@@ -1071,6 +1069,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | **English only. The computer comes first; a phone is an option** | Owner |
 | 2027-01-02 | The style was tested with ten professions, in invented numbers, and holds with REQ-167 and 168. New group colors that pass a check for color-blind readers | Claude, for the owner's review |
 | 2027-01-02 | **A help is a sentence with blanks, with ready sentences to start from** | Owner agreed with Claude's suggestion |
 | 2027-01-02 | **The weakest number gives way; numbers set by hand are never moved** | Owner |

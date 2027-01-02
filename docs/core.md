@@ -4,7 +4,7 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 
 - All numbers are invented. They describe no real economy, and **nothing here is a forecast**.
 - Sections 3 to 5 are calculated with **averages**: fractions of people are allowed, and all households are alike. Section 6 is calculated with **1,000 single people** in 500 households, and with luck. Both by throwaway programs that are not in the repo.
-- **Status:** an earlier version of sections 3 to 5, with retired people and homes, was recalculated by an independent reviewer from the written rules alone, and all 12 compared numbers were the same. The simpler version was checked by three reviewers; one of them rebuilt it from the written rules (section 6). The table for half of the machines, and the numbers of this last run, are newer than that check.
+- **Status: approved by the owner on 2027-01-02,** as the definition of the core. an earlier version of sections 3 to 5, with retired people and homes, was recalculated by an independent reviewer from the written rules alone, and all 12 compared numbers were the same. The simpler version was checked by three reviewers; one of them rebuilt it from the written rules (section 6). The table for half of the machines, and the numbers of this last run, are newer than that check.
 
 ## 1. What is switched on
 

@@ -17,9 +17,9 @@
 | The core: the same example with 1,000 single people | DONE, rebuilt by a reviewer |
 | The core: an example economy in which some families are poor, so that hardship can be seen | DONE |
 | The core: last small review, and its corrections | DONE |
-| **The model definition of the core: the owner's approval** | WAITING FOR THE OWNER |
+| **The model definition of the core, approved by the owner (2027-01-02)** | DONE |
 | Data model, approved by the owner | DONE |
-| Full spec: first draft written, waiting for approval | WIP |
+| Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | Epics and first sprint planned, approved | TODO |
 
 ## Later stages (not planned yet)

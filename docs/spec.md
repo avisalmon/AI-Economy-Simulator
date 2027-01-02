@@ -1,6 +1,6 @@
 # Simulator spec
 
-> Status: **section 0 approved on 2027-01-01. Section 1 is a draft waiting for approval.** Nothing below is decided until it is written here and approved.
+> Status: **section 0 approved on 2027-01-01. The model definition of the core approved on 2027-01-02** (1.10a, and the requirements listed as in the core in the [core example](core.md)). The rest of section 1 is a draft: parts that are switched off in the core, technology (1.12) and the screen (1.13).
 > Method: [methodology.md](methodology.md). Background: [deep research report](AI_Economy_Deep_Research_Report_HE.md),
 > [research intent](AI_Economy_Model_Intent_HE.pdf). These are input to the spec, not decisions.
 
@@ -141,7 +141,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 ## 1. Full spec
 
-> **DRAFT, waiting for the owner's approval.** Built on the approved [data model](data_model.md), which defines every element and field; they are not repeated here.
+> **The core is APPROVED by the owner (2027-01-02); the rest is a DRAFT.** Values marked `ASSUMPTION` and sentences marked as Claude's proposal were approved as a starting point, not as facts. Built on the approved [data model](data_model.md), which defines every element and field; they are not repeated here.
 >
 > **About the formulas.** They are deliberately simple and all are `ASSUMPTION`: reasonable first rules of a kind used in agent-based models, not yet checked
 > against a source. Each has a number that can be changed. Capital letters in `<...>` are settings.
@@ -681,6 +681,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | **The model definition of the core is approved** | Owner, after the final check by three reviewers. It does not start the backlog or any code |
 | 2027-01-02 | In the core the bank does not lend to households | Owner agreed with Claude's suggestion |
 | 2027-01-02 | One household in ten starts close to the edge | Owner agreed with Claude's suggestion |
 | 2027-01-02 | In hardship = misses more than 5% of its needs | Claude's proposal, not confirmed |

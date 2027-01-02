@@ -1,6 +1,6 @@
 # Simulator spec
 
-> Status: **section 0 approved on 2027-01-01. The model definition of the core approved on 2027-01-02** (1.10a, and the requirements listed as in the core in the [core example](core.md)). The rest of section 1 is a draft: parts that are switched off in the core, technology (1.12) and the screen (1.13).
+> Status: **section 0 approved on 2027-01-01. The model definition of the core approved on 2027-01-02** (1.10a, and the requirements listed as in the core in the [core example](core.md)). New products and policies (REQ-114 to 117), and two corrections to the core (REQ-44, 47), were reviewed and **wait for the owner**. The rest of section 1 is a draft: other parts that are switched off in the core, technology (1.12) and the screen (1.13). What is still open is listed in [section 2](#2-open-questions).
 > Method: [methodology.md](methodology.md). Background: [deep research report](AI_Economy_Deep_Research_Report_HE.md),
 > [research intent](AI_Economy_Model_Intent_HE.pdf). These are input to the spec, not decisions.
 
@@ -74,6 +74,7 @@ settings**. For the AI use case the starting hypothesis is that work will **not*
 
 What this means for the rest of the spec *(Claude's reading)*:
 
+- *Anyone* means: anyone can download it and run it on their own computer. A public web site is not planned at this stage.
 - The model still knows nothing about AI. A question about AI is translated into a change, for example "this product needs 40% less work of profession A, over 5 years", and the translation is shown with the answer.
 - The answer is never only yes or no. It has the form "**in this economy, yes if ..., no if ...**", or "undetermined", and says who is hurt and in what order.
 - It also helps to **choose a policy**: for example, if we invest in reskilling, what changes compared with doing nothing (REQ-115)? This is the second purpose, set by the owner.
@@ -133,17 +134,17 @@ stays stable. Results are shown as ranges over repeated runs and different assum
 
 ### Interview
 
-Answers marked *(intent document)* come from the PDF and were not yet confirmed for stage 1.
+The questions this chapter started from, with the newest answers. *(PDF)* = from the intent document, not confirmed by the owner in conversation.
 
-| # | Question | Answer |
-|---|---|---|
-| 1 | Who is it for, and what should they be able to do with it? | Partly answered. *What:* define abstract professions and people with attributes, and play with them in simulation (maybe mathematically later). *Who:* not answered yet |
-| 2 | Which questions must it answer? | *(intent document)* Under what conditions automation changes the distribution of income, assets, opportunity and purchasing power, and how the economy adapts over time |
-| 3 | What is it **not**? | *(intent document)* Not an economic forecast; not an average unemployment prediction or a list of professions at risk |
-| 4 | Which economy: an invented small one, Israel, or any country? | In stages. First a fully abstract economy: profession A, profession B, with attributes such as number of people and experience; no real names and no real data. Then real data from a specific economy, for example Israel, placed on the same abstraction to play real scenarios |
-| 5 | What time span and step: months, quarters, years? | A step of one month. Horizon 10-20 years *(intent document)* |
-| 6 | What does a person see at the end of a run? | *(intent document)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, real purchasing power, poverty, inequality, profit share, government revenue. Which of these belong in stage 1 is open |
-| 7 | How will we know that it works? | *(intent document)* Consistent accounting, a stable run without a change, sensitivity tests. Fit to real data belongs to stage 2 |
+| # | Question | Answer | Status |
+|---|---|---|---|
+| 1 | Who is it for, and what should they be able to do with it? | Anyone can use it. The main goal is that the owner can answer "will AI do ...?" and show how the economy adapts; the second is to help choose a policy | ANSWERED |
+| 2 | Which questions must it answer? | How a change spreads, who is hurt and who gains, in what order, and where the economy settles; and what a policy changes compared with doing nothing. The full list is in the data model, section 8. *(PDF)* The distribution of income, assets, opportunity and purchasing power | The goal is ANSWERED; the list is **not confirmed** |
+| 3 | What is it **not**? | See "What it is not" above. *(PDF)* Not a forecast, and not a list of professions at risk | ANSWERED: approved with section 0 |
+| 4 | Which economy: an invented small one, Israel, or any country? | In stages: first an abstract one, with no real names or data; then real data, for example from Israel, on the same abstraction | ANSWERED |
+| 5 | What time span and step? | A step of one month. *(PDF)* 10 to 20 years. The tests of "ends well" need at least 10 years after the change begins (REQ-86) | The step is ANSWERED; the length is **not confirmed** |
+| 6 | What does a person see at the end of a run? | *(PDF)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, purchasing power, poverty, inequality, profit share, government revenue. REQ-79 to 86 and chapter 1.13 propose an answer | **OPEN** |
+| 7 | How will we know that it works? | It is good enough to estimate the influence of changes, not an accurate copy of the world. Money balances, it is stable without a change, and a conclusion survives other settings (1.8, 1.10) | ANSWERED; the limits in numbers are proposals |
 
 ### Stages
 
@@ -162,13 +163,15 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 ### 1.1 Using the simulator
 
+A requirement's number is only its name. Numbers never change, so they do not run in order.
+
 | ID | Requirement |
 |---|---|
 | REQ-1 | The user describes an economy in a text file: professions, products, firms, population, rules and settings. No change to the program is needed |
 | REQ-2 | The user describes changes in a separate file, so the same economy can meet different changes |
-| REQ-3 | A run takes an economy, zero or more changes, a number of months and a seed, and produces results |
-| REQ-4 | A run with a change is always compared with the same run without it, using the same seed |
-| REQ-5 | Options can be switched off one by one: caution, passing of time for people, outside world, the central bank's rule, compulsory service, trade in homes, trade in shares. People who stop looking for work (REQ-32) are an option too. With passing of time off nobody ages, enters work or retires, and there are no retired people and no pensions |
+| REQ-3 | A run takes an economy, zero or more changes, a number of months and the seeds (REQ-88), and produces results |
+| REQ-4 | A run with a change is always compared with the same run without it, using the same seeds |
+| REQ-5 | Options can be switched on and off one by one: caution, passing of time for people, education, homes and rent, loans of households, trade in homes, trade in shares, outside world, the central bank's rule, compulsory service, people who stop looking for work (REQ-32), and firms that use more people when pay falls (REQ-49). Which are off in the core is in 1.10a. With passing of time off nobody ages, enters work or retires, and there are no retired people and no pensions |
 | REQ-6 | A wrong description is refused before the run starts, with a message saying what and where: shares that do not add up, an unknown profession, a need that no product serves |
 | REQ-7 | Every setting has a name, unit, value, allowed range and source, or is marked `ASSUMPTION` |
 | REQ-8 | **Units are fixed in one table** (data model, section 2a): work, money, goods, rates, and how each is rounded |
@@ -196,7 +199,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-21 | Wanted spending | `surplus = income - needs - loans due`. `extras = use of savings * savings + tendency * surplus` when the surplus is not negative, and `use of savings * savings + surplus` when it is; never below 0. `savings` here leaves out what was already counted as income. Wanted spending = needs + extras. With `<RICHER SAVE MORE>`, `tendency` is divided by `1 + <RICHER SAVE MORE> * surplus / needs`. Loans are subtracted **once**, here |
 | REQ-22 | Caution, optional | The part above needs is multiplied by `max(0, 1 - caution * worry)`. Worry counts only what savings cannot cover |
 | REQ-23 | Short of money | Step 7 of the month, before anything is bought: the list of the data model is followed line by line, one round over all households per line, and the money arrives at once. Needs are cut only by who is still short at the end of the list. In the core the list is short: extras, savings, needs |
-| REQ-24 | Choosing products | For each product: the need, `necessity * normal amount` in units, is bought first. What is left buys extras in the proportions `(1 - necessity) * normal amount * (price / first price)^(-<reaction to price>)`, in units. Extras may go above the normal amount |
+| REQ-24 | Choosing products | For each product: the need, `necessity * normal amount` in units, is bought first. What is left buys extras in the proportions `(1 - necessity) * normal amount * (price / first price)^(-<reaction to price>)`, in units. Extras may go above the normal amount. A new product takes its share of the extras first, by REQ-114, and the others divide the rest in this way |
 | REQ-26 | Necessity scale | Every product has a necessity from 0 (luxury) to 1 (necessity). When even the needs cannot be paid, the least necessary is given up first |
 | REQ-28 | Loans in the budget | For households; firms follow REQ-50. `payment = interest of the month + loan left / months left`, paid after needs and before extras. A new loan has `<LOAN TERM>` months. Interest on a loan is paid **only** here, and what is not paid is added to the loan. Each loan is a record of its own with a purpose. After `<MISSED LIMIT>` missed payments the loan is treated as unpaid. In the core households have no loans, so `loans due` is 0 |
 | REQ-29 | Education | Schooling is a product, by default with necessity 1 for children. Each month at school adds up to 1/12 of a year, in proportion to what is bought; formulas in the data model |
@@ -226,9 +229,9 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-41 | Production | Plan = expected demand + `<STOCK CORRECTION>` of (wanted stock − stock), where wanted stock = `<WANTED STOCK>` × expected demand. Actual = the smallest of: plan, what the workers can make, what the machines can make, what the materials allow, added over the recipes in use |
 | REQ-42 | Price | A result, never set except for its first value: first the margin itself: `margin = (cost + kept saving) * (1 + margin) / cost - 1`, and then `price = cost * (1 + margin + shortage part)` (REQ-47). The shortage part never enters the margin itself. Cost is for one unit at **normal production**: work in the recipe × going wage + materials + wear of the machines, the spare ones included. `Kept saving` is the part of this month's change **of the recipe** that does not reach buyers: `(1 - <COMPETITION>) * (cost of work by the old recipe - by the new one)`, at the same wages. It is negative when a unit needs **more** work, and then the firm carries that part. Every change of the work in a recipe counts, also one the user makes at once. A change in wages or in the price of materials reaches the price in full, because it hits everyone in the industry |
 | REQ-47 | Margin | Two parts. **The margin itself** is a result with no normal value to return to: it changes by REQ-42, and above `<BARRIER>` it falls by `<PRESS>` of the excess, because others want to enter. **The shortage part** is added to it and is temporary. **Every month it first loses 1/`<FADE>` of itself**, also while goods are missing. Then, with `gap = stock / wanted stock - 1`: below −5% it rises by `<SHORTAGE STEP> * min(1, -gap)`, and above +5% it falls by `<SURPLUS STEP> * min(1, gap)`. So it can never be more than `<SHORTAGE STEP> * <FADE>`, which is 6 points with the first values. The shortage part is limited so that the two together are never below `<LOWEST MARGIN>`. Without the fading, owners gained for ten years from an earthquake, only because of the rule. *(Corrected after the approval of the core: before, it faded only when stock was near normal, and had no limit)* |
-| REQ-43 | Investment | `needed` = machines that expected demand needs. `wanted = needed * (1 + <SPARE>)`. Each month the firm buys `wear + the larger of: <BUILD SPEED> * (wanted - machines), and, when machines < needed, min(<REPAIR SPEED> * (needed - machines), <GROWTH LIMIT> * machines)`, and never less than 0. So an industry can also shrink quietly |
+| REQ-43 | Investment | `needed` = machines that expected demand needs. `wanted = needed * (1 + <SPARE>)`. Each month the firm buys `wear + the larger of: <BUILD SPEED> * (wanted - machines), and, when machines < needed, min(<REPAIR SPEED> * (needed - machines), <GROWTH LIMIT> * machines)`, and never less than 0. So an industry can also shrink quietly. A firm with a new product follows other rules in its first 5 years ([rules](extensions.md)) |
 | REQ-44 | Profit | Defined in the data model, section 5. After tax `<PAYOUT>` of the profit is paid to the owners, never below 0, and a tenth of the cash above `<CASH BUFFER>` months of costs (wages and materials). The cash is counted **after** the payments of the month and before this payout. While more than 2% of the needed machines are missing, **no share of the profit is paid**, and only a tenth of the cash above the buffer **and above the price of all missing machines**. *(Corrected after the approval of the core.)* For a young firm, needed = what its people can use (REQ-114). A loss is kept and lowers the tax of later months |
-| REQ-45 | New capacity and new products | Capacity grows by REQ-43, whenever demand needs it; **no high margin is required**. A high margin attracts others, and that is `<PRESS>` in REQ-47. Paid from cash, then by a loan. What is still missing is **in the core simply not bought**. Later it comes from the owners: the firm first stops paying out, and then issues new shares to its present owners in proportion, at the price of the machines, **before** the machines are bought; what owners cannot pay is not bought. A product nobody makes yet can start when its normal amount becomes more than 0; its first margin is the average of all industries, and its first owners are those who pay for it ([rules](extensions.md)) |
+| REQ-45 | New capacity and new products | Capacity grows by REQ-43, whenever demand needs it; **no high margin is required**. A high margin attracts others, and that is `<PRESS>` in REQ-47. Paid from cash, then by a loan. What is still missing is **in the core simply not bought**. Later it comes from the owners: the firm first stops paying out, and then issues new shares to its present owners in proportion, at the price of the machines, **before** the machines are bought; what owners cannot pay is not bought. A product nobody makes yet starts through a change (REQ-114); its first margin is the average of all industries, and its first owners are those who pay for it ([rules](extensions.md)) |
 | REQ-46 | Shrinking | In step 4 the firm counts the cash it has and can borrow. It dismisses at once the people whose wage it could not pay, before they work, so wages are never left unpaid. What it cannot carry is closed, and the rest stays responsible for the debt (data model, section 7). In the core nothing else is closed: machines that are not replaced wear out |
 | REQ-48 | New technology | A new recipe, used automatically along a curve, or only if the firm finds it cheaper; the user chooses. The old recipe goes on until the new one has people. A new recipe only changes the work (and machines and materials) needed for one unit. **It never raises pay directly**: pay moves only by REQ-35 |
 | REQ-49 | Cheaper people, optional | **Off in the core:** each unit needs a fixed amount of work, whatever people cost. As a later option, a firm may use more people and fewer machines when pay falls compared with the price of machines. Its rule is not written yet. A result about lasting unemployment says that this option was off, and is compared with it once it exists |
@@ -237,7 +240,7 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 
 | ID | Requirement | Rule |
 |---|---|---|
-| REQ-50 | Loans | Firms carry a normal loan that they keep renewing: `<LOAN SHARE>` of the value of their machines, reached 1/24 of the way each month. So the bank has work and capital in calm times too. In step 4 a firm borrows `wages + materials + machines - cash`, when that is more than 0; the same 1/24 a month brings it back later. Households ask in step 7. For a firm, payments are interest and repayment of the month, and income is last month's sales. Given if the payments stay below `<DEBT SERVICE LIMIT>` of income, **counting for a household only income that lasts at least a year**, and the bank's capital stays above `<BANK MINIMUM>` of its loans. Government debt is bought by the bank without a limit in stage 1. **In the core the bank does not lend to households** (owner's decision): loans for daily needs hide hardship for years. Loans of households return together with homes, and then a loan for daily needs is an option |
+| REQ-50 | Loans | Firms carry a normal loan that they keep renewing: `<LOAN SHARE>` of the value of their machines, reached 1/24 of the way each month. So the bank has work and capital in calm times too. In step 4 a firm borrows `wages + materials + machines - cash`, when that is more than 0; the same 1/24 a month brings it back later. Households ask in step 7. For a firm, payments are interest and repayment of the month, and income is last month's sales. Given if the payments stay below `<DEBT SERVICE LIMIT>` of income, **counting for a household only income that lasts at least a year**, and only if the bank's capital stays above `<BANK MINIMUM>` of its loans. For a firm with a new product only the second condition counts in its first 5 years, because it has no sales yet. *(The test programs used only the second condition for all firms. In the changes of the core the first was never reached.)* Government debt is bought by the bank without a limit in stage 1. **In the core the bank does not lend to households** (owner's decision): loans for daily needs hide hardship for years. Loans of households return together with homes, and then a loan for daily needs is an option |
 | REQ-51 | Unpaid loans | The bank takes the loss from its own capital |
 | REQ-110 | The bank pays out | All its profit after tax and losses, plus a tenth of its capital above `<BANK MINIMUM> + <BANK TARGET>` of its loans, never below 0 |
 | REQ-52 | Taxes | Four rates. **Wages:** on the whole wage; welfare and pensions are not taxed. **Profits:** of firms and the bank. **Purchases:** on goods households buy, home repairs included; not on rent, and not on what the government or firms buy. **Income from assets:** dividends, rent and interest of households. `Needs` always include the tax on purchases |
@@ -257,24 +260,24 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-60 | A change has: what, for whom, how much, start, speed, and whether it lasts. "For whom" can be all, an industry or a profession. The list of causes is in the data model, and includes how much households spend. **A change of taste** moves money between products inside the extras, one for one at starting prices; needs stay as they were. Changing what people need is another change, and is said separately |
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
-| REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
-| REQ-114 | **New products that need updated skills** (owner's requirement). A change can contain a new product, as an **assumption of the user**: when it appears, which share of the extras goes to it and how much of that is new spending (`<NEW MONEY>`), its necessity, the work, materials and machines for one unit, and the professions it needs. Such a profession is either new, or an existing one with **updated skills**: the same skills at other levels, or with a skill that nobody has yet. Who already has most of them needs little training (REQ-34). Until enough people have learned, the product is made only as far as people allow. The screen always shows the same change **without** the new product beside it, because whether new products come is a guess and not a result, **and also the same extra spending without a new product**, because the spending may be what decides. The rules, and a first test, are in [New products, and policies](extensions.md) *(proposed by Claude, not approved)* |
+| REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change: a new recipe of an old product, or a new product (REQ-114) |
+| REQ-114 | **New products that need updated skills** (owner's requirement). A change can contain a new product, as an **assumption of the user**: when it appears, which share of the extras goes to it and how much of that is new spending (`<NEW MONEY>`), the work, materials and machines for one unit, and the professions it needs. Such a profession is either new, or an existing one with **updated skills**: the same skills at other levels, or with a skill that nobody has yet. Who already has most of them needs little training (REQ-34). Until enough people have learned, the product is made only as far as people allow. In the first version nobody *needs* a new product: its necessity is 0. The screen always shows the same change **without** the new product beside it, because whether new products come is a guess and not a result, **and also the same extra spending without a new product**, because the spending may be what decides. The rules, and a first test, are in [New products, and policies](extensions.md) *(proposed by Claude, not approved)* |
 | REQ-115 | **Comparing policies** (owner's requirement): a policy is an action of the government or of others that the user adds to a change. The same change is run, with the same luck, (a) without any action, (b) with the policy, (c) with other policies. Shown for each: the three tests of REQ-86, who gains and who loses against doing nothing, **what it costs** and who pays through taxes, and after how long it helps. A policy is never free: its money goes to somebody and comes from somebody |
 | REQ-116 | First policy: **investing in reskilling.** The user sets how much shorter training becomes, how many more succeed, after how many months without work it is offered, what one month of training costs, and who pays. How effective training is **is a guess of the user**, so the result is shown for several values; in the first test there was a threshold. Until there is a training firm, the money buys product Y. Next policies: a higher or longer benefit, support for the poorest, a tax cut, public jobs |
 | REQ-117 | A policy is always compared also with **giving people the same money** directly. The same amount, in the same month, in equal parts to people out of work and not in training, without tax. Otherwise every policy looks good against doing nothing *(proposed)* |
 
-### 1.7b Months, shortage, homes and shares
+### 1.7a Months, shortage, homes and shares
 
 | ID | Requirement |
 |---|---|
 | REQ-64 | Every month follows the twelve steps of the data model, section 6, and each rule runs only in its step |
-| REQ-65 | When goods are short, needs are served first, then all others in the same proportion, including machines for firms. If even the needs cannot be served, all get the same proportion of theirs. Needs not covered because there were no goods are hardship too |
+| REQ-65 | When goods are short, needs are served first, then all others in the same proportion, including machines for firms. If even the needs cannot be served, all get the same proportion of theirs. Needs not covered because there were no goods are hardship too. Money that could not be spent stays in the wallet; only what was meant for a **new** product goes to the other products instead, except the new money |
 | REQ-66 | Homes: each month the price moves by at most `<HOME STEP>`, up when more households want to buy than to sell. A household buys at most one home a month; it rents, and can pay `<FIRST PART>` of the price from savings, and the bank lends the rest. Who sells: who is short (step 7), and heirs who already have a home. When more is offered than wanted, sellers are chosen at random. Rent follows the price, 1/24 of the way a month. Homes wear and are repaired. **Switched off at the start** |
 | REQ-67 | Shares: the price is `<YEARS OF PROFIT>` × the average yearly profit of the last 3 years per share, never below 0, and 1% lower each month in which not all were bought. Who buys: households with half of their savings above `<SPARE MONEY>` months of needs, and the pension fund with what it holds above `<FUND CASH>`. When more is offered than wanted, everyone sells the same proportion. **Switched off at the start** |
 | REQ-68 | Trade in homes and in shares can be switched off: then existing ones are not bought or sold, and who is short goes on to the next line of the list. New shares for new machines are still issued |
 
 
-### 1.7a What influences what
+### 1.7b What influences what
 
 Three kinds of numbers:
 
@@ -294,12 +297,15 @@ flowchart TD
     Sales --> Production[Production plan]
     Production --> Jobs
     Sales --> Price[Product price]
-    Jobs -->|cost, by competition| Price
+    Jobs -->|cost| Price
+    Recipe[Change in the recipe] -->|cost, by competition| Price
+    Recipe --> Jobs
+    Jobs -->|scarce skills| Production
     Price --> Spending
     Sales --> Profit
     Price --> Profit
     Profit -->|dividends| Income
-    Profit -->|new capacity| Production
+    Sales -->|new capacity, slowly| Production
 ```
 
 | Loop | How it goes round | Effect |
@@ -307,7 +313,8 @@ flowchart TD
 | Spending | Fewer jobs, less income, less spending, fewer sales, fewer jobs | Makes a change bigger |
 | Price | Fewer sales, goods left over, lower price, people can buy more | Calms it down |
 | Cost | Cheaper to make, lower price if it is passed on, people buy more, more production | Calms it down; depends on competition and the barrier |
-| Profit | Higher profit, then either richer owners or new capacity that hires | Either way |
+| Profit | Higher profit goes to the owners, who spend only part of it. A high margin attracts others, who press it down | Makes a change bigger, until the margin falls |
+| New product, when the user adds one | It creates jobs and a new profession. If people buy it instead of other things, jobs are lost there; if they spend more, jobs are added | Either way; `<NEW MONEY>` decides |
 | Taxes | Jobs lost, debt above its goal, higher taxes, less spending. And the other way in good times | Holds prices in the long run, but can make a slump deeper |
 | Education, slow | A poor household spends less on its children, they can enter fewer professions, and earn less | Makes a change last into the next generation |
 | Moving | Jobs lost in one profession, people retrain, shortage elsewhere is filled | Calms it down, slowly |
@@ -330,7 +337,7 @@ Whether the economy settles depends on which loops are stronger. This is why the
 | REQ-77 | **The rules do not choose the direction.** A change that needs less work and its opposite are both run on the same settings. If at month 120 unemployment moved to the same side for both in more than 20% of the settings, the rules are wrong |
 | REQ-78 | **Shapes we expect to see without asking for them.** Before any study, the settled economy is checked for facts known from real economies: unemployment is low when open jobs are many; wages rise more slowly when unemployment is high; when production falls, unemployment rises; long unemployment becomes more common in a slump; wealth is less equal than income. Each fact gets a source before it is used (`UNVERIFIED` now). One that does not appear is reported with every conclusion |
 | REQ-111 | **Can a comparison be trusted?** Checks for "good enough" (section 0), on paired runs. **Dose:** a change twice as large is not milder, in at least 95% of the settings. **Ranking:** if we say that one group, or one change, is hit harder, it is so in at least 80% of the settings; otherwise the answer is "undetermined". **Noise:** the difference is larger than what luck alone makes. **Mirror:** in an economy in which A and B are alike in everything, swapping their names swaps the result. **Averages and single people** point to the same direction. The percentages are proposals |
-| REQ-112 | While REQ-49 and future professions are off, **the level of unemployment after a technology change is not a conclusion**, because its direction is built in. What may be reported: who is hit, in what order, by which road, and how it compares with other changes |
+| REQ-112 | **In the core, the level of unemployment after a technology change is not a conclusion**, because its direction is built in. With new products (REQ-114) the direction is open, but it depends on a guess, `<NEW MONEY>`: the answer is shown for its whole range, and is "undetermined" unless REQ-111 says otherwise. As long as REQ-49 is off, every such result says so. What may always be reported: who is hit, in what order, by which road, and how it compares with other changes |
 
 **How balance and stability are reached.** They are two different problems (discussed with the owner).
 
@@ -362,12 +369,12 @@ The model has many settings, so almost any result can be produced by choosing th
 | REQ-90 | Every result is a range over many seeds |
 | REQ-91 | A sensitivity run changes the settings within their ranges (1.14) and shows which ones move the result most. The ranges are fixed by the owner before the first study, and a change of them is logged |
 | REQ-92 | A conclusion is a sentence written **before** the runs, for example "homes with A + A suffer more than homes with A + B". It is reported with how often it holds, in what share of the tested settings, and with how many settings were rejected because the economy did not settle |
-| REQ-93 | These settings are always examined, because they can decide the ending by themselves: how far people get used to unemployment (`<HOLD>`, `<HABIT>`), who keeps a saving (`<COMPETITION>`, `<BARRIER>`), ownership, the government's rule (`<DEBT STRENGTH>`), when people stop looking (`<GIVE UP>`), how fast prices answer a shortage (`<SHORTAGE STEP>`), and the income support line |
+| REQ-93 | These settings are always examined, because they can decide the ending by themselves: how far people get used to unemployment (`<HOLD>`, `<HABIT>`), who keeps a saving (`<COMPETITION>`, `<BARRIER>`), who owns the firms, the government's rule (`<DEBT STRENGTH>`), when people stop looking (`<GIVE UP>`), how fast prices answer a shortage and calm down (`<SHORTAGE STEP>`, `<FADE>`), and the income support line. With a new product also `<NEW MONEY>`, and with a policy of reskilling also how well it works |
 | REQ-89 | "Settle" is asked of the economy **before** the change, and after a small push (REQ-75). If more than 20% of the tested settings fail there, no conclusion is given, and it is shown where in the range they fail. After a real change the economy does not have to become quiet: "still moving after N months" is itself a result, and is reported |
 | REQ-94 | The user writes what they expect before a run, so that a surprise can be recognised |
 | REQ-87 | **A conclusion must survive another rule, not only other numbers.** It is repeated with a second wage rule (wages follow prices and the unemployment rate) and a second price rule (a fixed margin). If it changes, it is reported as depending on the rule |
 | REQ-88 | The size of a study is planned first. The first one: 50 settings × 10 seeds × with and without the change = 1,000 runs. There are two seeds: the **population seed** creates the people, and the **run seed** the events. The settled start is saved for each setting and population seed |
-| REQ-99 | Each loop of 1.7a can be switched off, to see which one causes a result |
+| REQ-99 | Each loop of 1.7b can be switched off, to see which one causes a result |
 
 ### 1.10a The core (decided)
 
@@ -378,7 +385,7 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 | In the core | Not in the core, and what stands in its place |
 |---|---|
 | Households with working-age adults and children, needs, savings, spending profile | Loans of households: none. Caution: off. Retired people and pensions: none |
-| Professions, experience, learning ability, the movement table, retraining | Retraining costs **only time**, no money. Education: the same for every adult. Future professions: none. People who stop looking: off |
+| Professions, experience, learning ability, the movement table, retraining | Retraining costs **only time**, no money. Education: the same for every adult. New and future professions: none. People who stop looking: off |
 | One firm per product, with machines, stock, a normal loan, and owners who receive dividends | Trade in shares and new shares: none |
 | The bank, with capital and interest at a fixed base rate | Central bank and reserves: nothing to do |
 | Government: taxes, three welfare rules, purchases, jobs | Compulsory service: none |
@@ -388,9 +395,9 @@ Everything above stays in the model. To be able to find a fault, it starts with 
 
 Then the rest is switched on, one at a time, in this order (**decided**, 2027-01-02, after the owner set the main goal):
 
-1. Policies, compared with doing nothing (REQ-115 to 117); they can already run on the core
-2. New products and professions with updated skills (REQ-63, REQ-114)
-3. Firms that use more people when pay falls (REQ-49)
+1. Policies, compared with doing nothing (REQ-115 to 117); they can already run on the core. *Rules written and tried; they wait for the owner*
+2. New products and professions with updated skills (REQ-63, REQ-114). *Rules written and tried; they wait for the owner*
+3. Firms that use more people when pay falls (REQ-49). *The rule is not written yet*
 4. Passing of time: people age, enter work, retire, and receive pensions from the fund
 5. Education
 6. Caution
@@ -471,7 +478,8 @@ front end can replace the screen and use the same engine. The content of the scr
 | 3. Change | What happens to it? | Build a change from its parts: what, for whom, how much, when, how fast, whether it lasts |
 | 4. Result | What did the change do? | With and without the change on the same chart: unemployment, prices, production, inequality |
 | 5. People | Who won and who lost? | By profession, age, wealth and type of household. Choose one family and follow it month by month |
-| 6. Trust | Can I believe this? | Many runs with different seeds and settings: the range, how often the conclusion holds, and which settings move it most |
+| 6. Compare | What helps? | The same change with doing nothing, with a policy, and with the same money given to people (REQ-115 to 117): who gains, who loses, what it costs and who pays. Also with and without a new product |
+| 7. Trust | Can I believe this? | Many runs with different seeds and settings: the range, how often the conclusion holds, and which settings move it most |
 
 #### Feeding the data
 
@@ -480,7 +488,7 @@ it matters.
 
 | Level | What the user does | Example |
 |---|---|---|
-| 1. Pick | Chooses a ready economy that is already stable | "Small economy: 3 professions, 2 products" |
+| 1. Pick | Chooses a ready economy that is already stable | "Small economy: 2 professions, 2 products", which is the [core example](core.md) |
 | 2. Dials | Moves a few dials, each of which sets many numbers | How concentrated ownership is; how often partners share a profession; how easily people change profession |
 | 3. Tables | Edits lists like in a spreadsheet | One row per profession, one per product |
 | 4. Files | Edits the text file | Everything |
@@ -523,7 +531,9 @@ The crowd is the heart of the screen, because it shows both levels of the model 
 
 #### What it looks like, and how it feels to understand a result
 
-**Proposed.** These are drawings, not output of a simulator, which does not exist yet. Pictures 1, 2, 3, 5 and 7 tell one invented story; 4 and 6 show another change, the one in the walkthrough. All numbers are invented, except in pictures 4 and 6, where
+**Proposed, and older than the core.** The pictures show the form of the screens. They also show things that are not in the core (families in debt, selling homes), and they do not show yet: comparing policies, new products, and the months playing one after another. They will be drawn again after the owner decides what belongs on the screen (open question Q6).
+
+These are drawings, not output of a simulator, which does not exist yet. Pictures 1, 2, 3, 5 and 7 tell one invented story; 4 and 6 show another change, the one in the walkthrough. All numbers are invented, except in pictures 4 and 6, where
 they come from the [walkthrough](walkthrough.md). They show the form of an answer, not an answer.
 
 The feeling we want is of an investigation: each picture answers one question and raises the next one.
@@ -562,14 +572,14 @@ spread, few are in hardship; in the opposite corner many are. Beside it, how oft
 ![A grid of hardship by ownership and ease of growing capacity, and how often conclusions hold](images/ux-7-conditions.png)
 
 **What the user should be able to say at the end:** not "AI causes unemployment", but *"in this economy, a change like this hurts mostly homes where both work in the same
-profession; whether it ends well depends on how easily capacity grows and on who owns the firms; and this held in most of the settings I tried."*
+profession; whether it ends well depends on who keeps the saving and on whether people spend more; and this held in most of the settings I tried."* (An example of the form, not a result.)
 
 #### Rules for the screen
 
 - **Every number is beside the same number without the change.** A number alone says little.
 - **The verdict comes first:** each test of REQ-86 with a tick or a cross, and the number of months after the change at which it was read.
 - **A mark in the crowd shows the worst state** that is true for the household: hardship, then debt, then living on savings.
-- **Six dials first.** The settings of REQ-93 are on the screen; the others are behind "advanced".
+- **The dials that decide come first.** The settings of REQ-93 are on the screen; the others are behind "advanced".
 - **The normal view is a range, not a line:** the band over many runs is always shown, and the number of rejected settings beside it.
 - **The run without the change is a dashed gray line,** and blue is kept for the change. (Most of the sketches follow this.)
 - **Assumptions are visible.** Settings marked `ASSUMPTION` look different, and a result says which ones it rests on.
@@ -597,11 +607,11 @@ profession; whether it ends well depends on how easily capacity grows and on who
 | REQ-107 | Each ready economy has passed the balance and stability checks |
 | REQ-108 | A change is shown as a sentence and as a curve before it is run |
 | REQ-109 | The crowd view shows every household in any month, and a click opens its story |
-| REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership |
+| REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership, or doing nothing and a policy |
 
 ### 1.14 Settings
 
-Every value and range is an `ASSUMPTION`, chosen by Claude as a first guess and not taken from data. The owner has not reviewed them. Values that describe one economy (recipes, normal amounts, tax rates, movement
+Every value and range is an `ASSUMPTION`, chosen by Claude as a first guess and not taken from data. The owner has not reviewed them, except where the note says so. Values that describe one economy (recipes, normal amounts, tax rates, movement
 table) are in its own file and are not listed here.
 
 | Setting | Unit | First value | Range | Note |
@@ -679,28 +689,65 @@ table) are in its own file and are not listed here.
 | `<RETURN LIMIT>` | months | 120 | 60-240 |  |
 | `<SERVICE MONTHS>` | months | 0 (off) | 0-36 |  |
 
+**Numbers written inside the rules.** They are `ASSUMPTION` too, and are listed here so that none is hidden. In the code each gets a name, like the settings above.
+
+| Number | Where | What it does |
+|---|---|---|
+| 5% | REQ-25 | How much of the needs may be missing before it counts as hardship. Claude's proposal, **not confirmed** |
+| 12 months | REQ-53 | How long the unemployment benefit is paid |
+| 1/5 a month | REQ-31 | How fast a firm learns what share of its advertised jobs is filled |
+| 1/10 a month | REQ-44, 110 | How much of the spare cash or capital is paid out |
+| 2% | REQ-44 | Missing machines that stop the payout of profit |
+| 5% | REQ-47 | How far stock may be from normal before the price reacts |
+| 1/24 a month | REQ-50, 66 | How fast the normal loan of a firm, and rent, move to their level |
+| 1.5 | REQ-37 | Limit on how much more people leave their jobs in very good times |
+| 36 months, 60 months, 1/12 a month, 1.1 and 1.5 times, one half | [New product](extensions.md) | How a new product and its firm grow, and how much investors pay |
+
 ## 2. Open questions
 
-| # | Question | Status |
+**Waiting for the owner**
+
+| # | Question | Where |
 |---|---|---|
-| Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | ANSWERED: our own, in Python |
-| Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
-| Q3 | Time step: a month or a year? | ANSWERED: a month |
-| Q4 | Which parts of the economy are in the first version? | ANSWERED: all are defined; the core and the order of the rest are in 1.10a |
-| Q5 | Who will use it: the owner alone, students, or others? | ANSWERED: anyone. The main goal is that the owner can answer questions of the form "will AI do ...?", and show by simulation how the economy adapts |
+| Q6 | What does a person see at the end of a run, in stage 1? | Interview 6, 1.9, 1.13 |
+| Q7 | How long is a run: 10 years, 20, or the user's choice? | Interview 5 |
+| Q8 | Are the questions in the data model, section 8, the right ones? | Interview 2 |
+| Q9 | Do we approve the two corrections to the core? | REQ-44, 47; [core example](core.md), section 6 |
+| Q10 | Do we approve the rules for new products and for policies? | REQ-114 to 117; [New products, and policies](extensions.md) |
+| Q11 | Is a family in hardship when it misses more than 5% of its needs? | REQ-25 |
+| Q12 | Are the first values and the ranges of the settings reasonable? | 1.14 |
+| Q13 | Technology: is the proposed choice right? | 1.12 |
+
+**Work that is not done yet**
+
+| # | What | Where |
+|---|---|---|
+| Q14 | The rule for firms that use more people when pay falls | REQ-49 |
+| Q15 | Why poor families have a second bad time about 8 years after half of the machines is destroyed | [Core example](core.md), section 6 |
+| Q16 | A training firm that receives the money of reskilling. Until then it buys product Y | REQ-116, M18 |
+| Q17 | Investors in a new firm pay in step 4 of the month; in the test they paid after shopping | [New products](extensions.md), section 1 |
+| Q18 | Sources for the facts of REQ-78 | REQ-78 |
+| Q19 | The start with single people and **without luck** was never tried | REQ-13 |
+
+Smaller points marked *proposed* or *provisional* are in the data model, section 10.
+
+**Answered**
+
+| # | Question | Answer |
+|---|---|---|
+| Q1 | Build our own Python model, or extend BeforeIT (Julia, Bank of Italy)? | Our own, in Python |
+| Q2 | Is the basic unit a person or a household? | Both |
+| Q3 | Time step: a month or a year? | A month |
+| Q4 | Which parts of the economy are in the first version? | All are defined; the core and the order of the rest are in 1.10a |
+| Q5 | Who will use it? | Anyone; see section 0 |
 
 ## 3. Decisions log
 
+Newest day first. A decision that was changed later says so.
+
 | Date | Decision | Why |
 |---|---|---|
-| 2027-01-01 | In the core a product needs a fixed amount of work, also when pay falls. Later an option, to compare (REQ-49, M38) | Owner agreed with Claude's suggestion |
-| 2027-01-01 | Pay falls as easily as it rises: one limit for both directions | Owner's decision, against Claude's suggestion of slower falls |
-| 2027-01-01 | Fourth revision of the rules: slower wages, a floor for normal movement, `<HOLD>` 0, a normal loan for firms, a better rule for retraining, the core defined | Reviews of round four; tested with two industries, two professions and a bank (data model, section 5) |
-| 2027-01-01 | The government does not react to a change: fixed welfare rules, purchases and jobs. Help is a separate experiment. `<PRICE PULL>` is off | Owner: we want to check the response of the economy itself |
-| 2027-01-01 | So the price level stops moving after a permanent change, but may stay at a new level. This replaces the earlier "anchored" in M31 | Follows from the decision above |
-| 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
-| 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
-| 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | The whole spec was made consistent with itself: outdated answers, questions and pictures marked, and hidden numbers listed (1.14) | Owner's request, before his own review |
 | 2027-01-02 | Two rules of the approved core corrected: the price of a shortage always fades and is limited (REQ-47), and when a firm that misses machines pays its owners (REQ-44). The earthquakes became milder | Claude, after the review of the additions. **Not confirmed yet by the owner** |
 | 2027-01-02 | New order after the core: policies, new products, firms that use more people when pay falls, and then passing of time and the rest | Owner agreed with Claude's suggestion |
 | 2027-01-02 | The user can assume new products that need updated skills (REQ-114) | Owner |
@@ -710,6 +757,14 @@ table) are in its own file and are not listed here.
 | 2027-01-02 | In the core the bank does not lend to households | Owner agreed with Claude's suggestion |
 | 2027-01-02 | One household in ten starts close to the edge | Owner agreed with Claude's suggestion |
 | 2027-01-02 | In hardship = misses more than 5% of its needs | Claude's proposal, not confirmed |
+| 2027-01-01 | In the core a product needs a fixed amount of work, also when pay falls. Later an option, to compare (REQ-49, M38) | Owner agreed with Claude's suggestion |
+| 2027-01-01 | Pay falls as easily as it rises: one limit for both directions | Owner's decision, against Claude's suggestion of slower falls |
+| 2027-01-01 | Fourth revision of the rules: slower wages, a floor for normal movement, `<HOLD>` 0, a normal loan for firms, a better rule for retraining, the core defined | Reviews of round four; tested with two industries, two professions and a bank (data model, section 5) |
+| 2027-01-01 | The government does not react to a change: fixed welfare rules, purchases and jobs. Help is a separate experiment. `<PRICE PULL>` is off | Owner: we want to check the response of the economy itself |
+| 2027-01-01 | So the price level stops moving after a permanent change, but may stay at a new level. This replaces the earlier "anchored" in M31 | Follows from the decision above |
+| 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
+| 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows **Changed later in parts, by the fourth revision and the core.** | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
+| 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) **Changed later: this is off, because the government does not react.** | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
 | 2027-01-01 | A simpler core: retraining costs only time; no homes, rent, retired people or pensions | Owner agreed, after the review of the core |
 | 2027-01-01 | Other corrections after that review: nobody stops looking in the core, training is not a reward, the price of a shortage fades, income support at 0.7, a change of taste does not touch needs, a conclusion about technology says nothing about the level of unemployment | Reviews and a test with 1,000 single people ([core example](core.md)) |
 | 2027-01-01 | The model does not need to describe the world accurately; it needs to be good enough to estimate the influence of changes and shocks | Owner's decision |
@@ -718,7 +773,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | The core and the order of adding the other parts (1.10a) | Owner agreed with Claude's suggestion |
 | 2027-01-01 | The economy normally starts with 5% unemployment; the user can set another value, and tests cover 3% to 8% | Owner agreed with Claude's suggestion |
 | 2027-01-01 | Technology stays in the background: it lowers the work needed for each unit, and does not raise pay directly. There is no setting for a direct share of the gain (M33). How many jobs remain in total is a result | Owner's decision, against Claude's suggestion to make it a setting |
-| 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |
+| 2027-01-01 | After a permanent change, unemployment and the split between wages and profit may settle at a new level. The general price level stays anchored (M31) **Changed later: the price level may settle at a new level too.** | Owner agreed with Claude's recommendation: otherwise the rules decide the ending in advance |
 | 2027-01-01 | Second revision of the rules: wages, margin, tax rule, household budget, retraining, debts of an industry, order of the month, settings table | Written exactly as tested in a tiny model where a test was possible |
 | 2027-01-01 | Experience is spread evenly in every profession, and juniors are not a separate problem in the model. Dismissal is at random; a change cannot aim at a range of experience | Owner's decision |
 | 2027-01-01 | Experience is a linear scale: a senior costs twice as much as a beginner and is worth twice as much (M27). Replaces the proposal of separate junior and senior work | Owner's decision |
@@ -727,12 +782,12 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | A new technology is a new recipe, adopted automatically or by the firm's own choice | Claude's proposal to support both; the owner answered "good" |
 | 2027-01-01 | The rules were revised after ten reviews: normal movement, resting point, price anchor, financing before wages, separate luck for each person | [Reviews](reviews.md); owner asked to add what Claude agrees with |
 | 2027-01-01 | Products stand on a scale from necessity to luxury. This changes the approved data model: necessity replaces "extra", "can be cut" and "reaction to income" | Owner: bread is not like wine or a vacation |
-| 2027-01-01 | Prices are a result. A setting says how much of a change in cost reaches the price, and it rises with competition | Gap found by the owner's question; the addition was agreed by the owner |
+| 2027-01-01 | Prices are a result. A setting says how much of a change in cost reaches the price, and it rises with competition **Changed later: only for savings from a new recipe; wages and materials reach the price in full.** | Gap found by the owner's question; the addition was agreed by the owner |
 | 2027-01-01 | A thin screen in Streamlit on top of a pure Python engine with a terminal command. No Electron and no desktop GUI; JavaScript only if it becomes a public tool | Recommended by Claude, agreed by the owner |
 | 2027-01-01 | The full spec stays a draft. Each chapter is discussed before approval, and the backlog waits | Owner: "we have a long way to go before the backlog" |
 | 2027-01-01 | Our own model in Python, not an extension of BeforeIT | Recommended by Claude, agreed by the owner: according to our research BeforeIT has no professions and no individual household wealth, which are the heart of this model |
 | 2027-01-01 | **Section 0 (intent) and the data model are approved.** Items marked provisional or proposed are approved as a starting point, and are still to be checked while building | Owner: "I approve it" |
-| 2027-01-01 | Agreed: time passes for people (with a switch); ownership of firms at the start is one dial; new firms open after months of high profit or unmet demand; the cost of retraining is divided by a setting | Proposed by Claude, agreed by the owner (M1, M12, M16, M17) |
+| 2027-01-01 | Agreed: time passes for people (with a switch); ownership of firms at the start is one dial; new firms open after months of high profit or unmet demand; the cost of retraining is divided by a setting **Changed later: an industry grows when demand needs it (REQ-43, 45).** | Proposed by Claude, agreed by the owner (M1, M12, M16, M17) |
 | 2027-01-01 | What a household does when money runs out is provisional and adjustable; it must always balance | Owner: looks right but not sure; we will figure it out as we build |
 | 2027-01-01 | One step is one month | Proposed by Claude, confirmed by the owner: savings can run out within months, and a yearly step would hide it |
 | 2027-01-01 | A household can own four kinds of assets: its home, a rental home, shares, and a pension | Proposed by Claude, confirmed by the owner |

@@ -8,7 +8,9 @@
 |---|---|
 | Deep research report in `docs/` | DONE |
 | Development method adapted and in the repo | DONE |
-| Interview | WIP |
+| Interview | WIP: questions 5 (length of a run) and 6 (what a person sees) are open, and the list of question 2 is not confirmed |
+| The spec made consistent with itself, before the owner's own review | DONE |
+| The owner's review of the whole spec, and then a big round of reviewers | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
 | Data model: owner decides M1, M12, M16, M17 | DONE |

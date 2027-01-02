@@ -10,10 +10,11 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 
 | | Requirements |
 |---|---|
-| In the core | REQ-1 to 8, 10 to 14, 20, 21, 23 to 27, 30 to 48, 50 to 54, 58, 60 to 62, 64, 65, 69 to 76, 79 to 86, 95 to 98, 110, 112, 113 |
+| In the core | REQ-1 to 8, 10 to 14, 20, 21, 23 to 27, 30, 31, 33, 35 to 44, 46 to 48, 50 to 54, 58, 60 to 62, 64, 65, 69 to 76, 79 to 86, 95 to 98, 110, 112, 113 |
 | In the core, in a simple form | REQ-32: nobody stops looking. REQ-56: a fixed base rate. REQ-34: no cost in money. REQ-45: what a firm cannot pay is not bought |
 | Before any conclusion, not for the first run | REQ-77, 78, 87 to 94, 99, 111 |
 | Off | REQ-15 to 19, 22, 28, 29, 49, 55, 57, 59, 63, 66 to 68, and the central bank's rule in REQ-56 |
+| Added after the core | REQ-114 to 117: [new products, and policies](extensions.md) |
 | Later, not part of the engine | REQ-100 to 109, the screen |
 
 ## 2. What the user gives

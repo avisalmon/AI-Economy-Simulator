@@ -130,3 +130,4 @@ Chosen because they apply here. The number is the mistake number in the original
 - **A price rule needs a limit.** (2027-01-02: a shortage raised a price every month, for 20 years. It was hidden in the core, where shortages are short.)
 - **Add a row that has only the suspected cause.** (2027-01-02: a new product got the credit for bringing jobs back; the extra spending alone did the same.)
 - **After changing an approved rule, run everything again, not one run.** (2027-01-02: one run of each size said that the earthquakes stayed nearly the same. The full runs, with one more correction, did not.)
+- **An answer closes its question in the same commit.** (2027-01-02: the owner answered who the simulator is for, and the decision was logged, but the interview table still said "not answered yet".) After each decision, search all documents for the question it answers.

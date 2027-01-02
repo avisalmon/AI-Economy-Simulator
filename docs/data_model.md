@@ -2,7 +2,7 @@
 
 > Status: **APPROVED by the owner on 2027-01-01.** Parts marked *proposed* or *provisional* are approved as a starting point and are checked while building.
 > Tested by hand in the [walkthrough](walkthrough.md). A later change to this document needs the owner's agreement.
-> Revised on 2027-01-01 with the owner's later decisions; they are listed in the decisions log of the spec.
+> Revised on 2027-01-01 and 2027-01-02 with the owner's later decisions; they are listed in the decisions log of the spec.
 
 ## 1. Picture
 
@@ -343,6 +343,8 @@ appears in the model, without being a setting.
 The model does not need to know what they are. We assume some number of new professions, with abstract names and abstract moving costs, exactly like
 the existing ones (**decided**). No new mechanism is needed.
 
+Such a profession can also be an old one with **updated skills**, and it can come with a new product: see [New products, and policies](extensions.md).
+
 How it works (**proposed**): a future profession is in the list from the beginning, with its skills and its row and column in the movement table, but no
 product needs it, so nobody works in it. A change makes it needed: from some moment, a product requires work of this profession. Then jobs open, and
 people start moving towards it.
@@ -380,7 +382,7 @@ Output is the sum of both recipes, so the old one goes on until there are enough
 
 | Field | Unit | Meaning |
 |---|---|---|
-| normal amount | units per month | Listed in the needs profiles; per product, so no separate categories are needed |
+| normal amount | units per month | Listed in the needs profiles; per product, so no separate categories are needed. A new product has none: it takes a share of the extras (spec, REQ-114) |
 | **necessity** | 0 to 1 | Where it stands between a luxury (0) and a necessity (1); see below |
 | reaction to price | number | How much demand falls when the price rises. Economists call it price elasticity |
 
@@ -426,7 +428,7 @@ What is lost: winners and losers **inside** an industry. What is kept in other w
 | In the real world | In the model |
 |---|---|
 | Firms compete | A number per product, *competition*, from 0 to 1: how much of a new recipe's saving reaches the price (spec, REQ-42) |
-| A new firm opens | The industry adds capacity and jobs (REQ-43), or a product that nobody made starts to be made (M16) |
+| A new firm opens | The industry adds capacity and jobs (REQ-43), or a new product starts, with a firm of its own (REQ-114) |
 | One firm closes | The industry shrinks: part of its machines, jobs and debts go (section 7) |
 
 
@@ -540,14 +542,14 @@ What the user introduces into a stable economy. The word is *change*, not shock;
 
 | Field | Meaning | Example: technology | Example: disaster |
 |---|---|---|---|
-| what | The number in the model that changes | Work of profession A per unit of product X | Machines of the firms |
-| for whom | All, or a chosen part: an industry or a profession | All firms that make X | A third of the machines |
-| how much | To a new value, or by a share | Down by 40% | Down by 50% |
+| what | The number in the model that changes | Work of profession A per unit of product X | Machines |
+| for whom | All, an industry or a profession | Industry X | Industry X |
+| how much | To a new value, or by a share | Down by 40% | Down by 25% |
 | start | When it begins | Period 24 | Period 24 |
 | speed | From sudden to slow; how many periods until it is complete | 60 periods | Sudden |
 | lasting | Permanent, or returns after some periods | Permanent | Permanent; firms must rebuild |
 
-- **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), how much households spend (a factor on extras, or on all spending), purchases and jobs of the government, orders from outside, machines or people that disappear, tax rates, welfare rules, moving costs, outside prices, competition, and a one-time gift of money by the government.
+- **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), how much households spend (a factor on extras, or on all spending), purchases and jobs of the government, orders from outside, machines or people that disappear, tax rates, welfare rules, moving costs, outside prices, competition, a new product (spec, REQ-114), the conditions of retraining, and money given by the government, once or every month (policies: REQ-115 to 117).
   Results such as unemployment, total income or inequality can never be changed directly.
 - **Several changes can run together**, for example a technology that removes work from profession A and creates the need for a new profession.
 - **The reason is only a label.** The model does not read it.
@@ -682,7 +684,7 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | New loans and repayments | + − | + − | + − |  |  |  |  | 0 |
 | Government debt sold or repaid |  |  | + − |  | + − | + − |  | 0 |
 | Central bank loans to the bank |  |  | + − |  |  | + − |  | 0 |
-| New shares for new machines | − | + |  | − |  |  | − | 0 |
+| New shares, for new machines or for a new firm | − | + |  | − |  |  | − | 0 |
 | Trade in existing shares | + − |  | + − | + − | + − |  | + − | 0 |
 | Trade in existing homes | + − |  | + − |  | + − |  |  | 0 |
 | Rescue of the bank |  |  | + |  | − |  |  | 0 |
@@ -774,7 +776,7 @@ there after a small push.
 | The general level of prices | Yes, once; then it stops | The fixed debt goal holds the amount of money. Without it prices would move without end |
 
 These rules were tested in a throwaway model (two industries, two professions, retraining, machines, loans and a bank, one average household, a government that does not react, invented numbers; not in the repo). **Not in the test:** single people and families, luck,
-pensions, homes, ageing, new products, new professions.
+pensions, homes, ageing, new products, new professions. **The test is older than the later corrections:** the price of a shortage that fades (REQ-47) and the payout of a firm that misses machines (REQ-44). It was not repeated, so its line about the earthquake should not be used. Newer tests, with single people: [the core example](core.md) and [new products](extensions.md).
 
 300 random settings. In 21 the chosen quit rate and starting unemployment did not fit, and the start was refused, as it should be. In the other 279, with `<HOLD>` 0:
 
@@ -798,7 +800,7 @@ pensions, homes, ageing, new products, new professions.
 **What this says, and what it does not**
 
 - The direction comes from the change: less work needed raises unemployment, more work needed lowers it.
-- **After work is saved, unemployment ended higher in every one of the 279 settings.** So in this small model it is not an open question, and we must say so. What could bring jobs back is missing from the test: new products, new professions, and firms that use more people when they are cheap. The last is missing from the whole model (section 9).
+- **After work is saved, unemployment ended higher in every one of the 279 settings.** So in this small model it is not an open question, and we must say so. What could bring jobs back was missing from the test: new products, new professions, and firms that use more people when they are cheap. New products were tried later, and then the direction depends on whether people spend more ([new products](extensions.md)). The last has no rule yet (REQ-49).
 - `<HOLD>` decides whether it lasts. 0 is a choice, made because the owner allows a new level; it is not a finding.
 - When work disappears slowly, almost nobody is dismissed: firms do not replace those who leave. So the loss falls on people who are looking, and later on new adults.
 - After an earthquake, a firm ran out of cash in 28 settings, because the bank could not lend more. There REQ-45 and REQ-46 decide, and they were not in the test.
@@ -835,14 +837,14 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 | # | What happens | Rules (spec) | Changes |
 |---|---|---|---|
-| 1 | The change moves to its value for this month | REQ-60 to 63 | The cause it touches |
+| 1 | The change moves to its value for this month | REQ-60 to 63, 114 to 117 | The cause it touches |
 | 2 | Firms look at last month: cost, price, margin, recipe, expected demand, plan, machines they want. People update expected risk | REQ-40 to 43, 45, 47, 48, 22 | Plans, prices |
 | 3 | Wages move. Some leave jobs; firms dismiss or advertise; people apply, are hired, start retraining, or stop looking | REQ-30 to 39 | Wages, jobs, activity |
-| 4 | Firms make sure they can pay wages, materials and machines: cash, a loan, no payout, new shares to present owners. Who cannot be paid is dismissed before working, and what cannot be paid is not ordered | REQ-45, 46, 50 | Loans, shares, jobs |
+| 4 | Firms make sure they can pay wages, materials and machines: cash, a loan, no payout, new shares to present owners; for a new firm, shares to households with money to spare. Who cannot be paid is dismissed before working, and what cannot be paid is not ordered | REQ-45, 46, 50, 114 | Loans, shares, jobs |
 | 5 | Production with workers, machines and materials in hand | REQ-36, 41 | Goods in stock |
 | 6 | Money comes in: wages (less tax and pension part), welfare, pensions, and all interest | REQ-20, 52, 53, 55, 56, 59 | Wallets |
 | 7 | **Each household closes its gap:** it knows its income and what it must pay, and follows the list of section 5, one round per line. Buyers of shares and homes give their offers first, so a sale has a buyer and is paid at once; what is not sold stays | REQ-23, 50, 66 to 68 | Assets, loans |
-| 8 | Payments and shopping: needs with rent, loans due, extras. Firms buy materials for next month, and machines; government and outside world buy | REQ-21, 22, 24 to 29, 43, 57, 58, 65 | Goods, wallets |
+| 8 | Payments and shopping: needs with rent, loans due, extras. Firms buy materials for next month, and machines; government and outside world buy | REQ-21, 22, 24 to 29, 43, 57, 58, 65, 114, 116 | Goods, wallets |
 | 9 | Other trade in homes and shares, and their prices move | REQ-66, 67 | Assets |
 | 10 | Firms and the bank settle: profit, tax, loan payments, dividends; who cannot pay shrinks or is rescued | REQ-44, 46, 51 | Cash, loans, machines |
 | 11 | Government: debt against its goal, tax rates for next month; base rate | REQ-54, 56 | Debt, rates |
@@ -850,7 +852,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 **Materials:** in step 8 a firm buys what this month's plan needs, and keeps `<SPARE>` more in hand, so that a small rise in sales does not stop it.
 
-**When goods are short** (REQ-65): everyone's needs first; then government, materials and machines for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet.
+**When goods are short** (REQ-65): everyone's needs first; then government, materials and machines for firms, extras and exports, all in the same proportion. Money that could not be spent stays in the wallet. Only what was meant for a new product goes to the other products instead, except the new money (REQ-114).
 
 - **No circles inside a month.** Prices depend on demand, and demand depends on prices. To avoid that loop, firms decide by what they saw **last month**, like a
   register in a digital circuit that breaks a combinational loop. The delay is also realistic: nobody knows today's total sales in advance.
@@ -879,7 +881,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 ## 8. Questions the model must be able to answer
 
-**Proposed**, from section 0 of the spec and the conversation.
+**Proposed**, from section 0 of the spec and the conversation. The owner has not confirmed the list yet (spec, question Q8).
 
 1. Who is hurt by a change, and who gains: by profession, age, education, wealth, and mix of professions at home?
 2. How far does a change spread to people it did not touch, and by which road: spending, prices, jobs, worry, or children?
@@ -887,19 +889,22 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 4. Under which conditions does it end well? What is the smallest thing that turns a bad ending into a good one?
 5. Who can move to another profession, who gets stuck, and why: money, skills, age, or no open jobs?
 6. How much of a saving in cost reaches buyers, workers and owners?
+7. What does a policy change, compared with doing nothing and with giving people the same money? Who pays for it?
+8. What changes if new products appear that need updated skills, and do people then spend more, or only differently?
 
 ## 9. Left out on purpose
 
 | Left out | What it may distort |
 |---|---|
 | Different firms in the same industry | No winners and losers inside an industry; competition is a number, not a struggle |
-| Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs, unless the firm may go back to the old recipe |
+| Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs. An option is planned, its rule is not written yet (REQ-49) |
 | New kinds of work appearing by themselves | In the model new jobs come from people buying more, or from products and professions the user adds. A result with few new jobs is partly this choice |
 | Beginners and experienced people being hit differently | The model cannot show a technology that hurts young workers first. Our research reports such a result for the United States |
 | Places and commuting | Moving is easier in the model than in life |
 | Separation and remarriage | Households are more stable than in life |
 | Illness, unpaid work, part time by choice | Hardship and effort that money does not show |
 | People entering or leaving the country | A shortage of workers can be solved only by training |
+| Several banks | No competition between banks, and no chain of failures |
 
 ## 10. Open questions
 
@@ -917,13 +922,13 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M10 | Where does expected risk come from? | PROVISIONAL: from open jobs, dismissals and orders in the same profession in recent months, and less when savings are large. Partners in the same profession are treated as hit together |
 | M11 | Who owns firms? | DRAFTED: households, the pension fund and the outside world |
 | M12 | Which households own shares at the start? | AGREED by the owner: One setting for concentration, from equal to very concentrated. Every important run is repeated at several values |
-| M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | PARKED: the owner wants to define the elements first |
+| M13 | How simple is the first version (firms per product, number of banks, fixed interest rate)? | ANSWERED by the owner: one firm per product, one bank, a fixed base rate; the rest is in the core, spec 1.10a |
 | M14 | Who lends to the government? | PROVISIONAL: the bank, without a limit in stage 1. The central bank only when the bank itself has failed |
 | M15 | Does the government react to a change? | ANSWERED by the owner: no. Its welfare rules, purchases and jobs stay as they were. Help is a separate experiment |
-| M16 | When does new capacity or a new product appear, and who pays for it? | AGREED by the owner for "new firms". Restated: capacity grows when demand needs it, and a high margin is pressed down by others who want to enter. Paid by cash, a loan, and new shares |
-| M17 | Who pays for retraining, and what does the household live on meanwhile? | AGREED by the owner: A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare |
-| M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people |
-| M19 | Do new professions appear only when the user says so? | PROVISIONAL: yes, only when the user says so. Otherwise we could not tell a result from an assumption |
+| M16 | When does new capacity or a new product appear, and who pays for it? | AGREED by the owner for "new firms". Restated: capacity grows when demand needs it, and a high margin is pressed down by others who want to enter. Paid by cash, a loan, and new shares. A new product comes only from the user (REQ-114), and its first owners are those who pay for it *(proposed)* |
+| M17 | Who pays for retraining, and what does the household live on meanwhile? | AGREED by the owner: A setting divides the cost between household, government and firm. Meanwhile the household lives on the other wage, savings and welfare. In the core it costs only time; with a policy of reskilling the government pays (REQ-116) |
+| M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people. Not in the core. In the first test of reskilling the money buys product Y instead |
+| M19 | Do new professions and new products appear only when the user says so? | ANSWERED by the owner: yes, the user assumes them. Otherwise we could not tell a result from an assumption |
 | M20 | Do people in retraining count as unemployed? | PROVISIONAL: no, but they are always shown beside unemployment, so they cannot hide |
 | M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |

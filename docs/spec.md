@@ -691,6 +691,8 @@ The source stays with every number. The files stay on the user's computer.
 | 6. Use | The description is built from the records, and a run remembers exactly which records it used |
 
 - **All records are kept,** also when two sources disagree and when a newer one arrives. One is in use, and the others are visible. A number set by hand is in use until the user lets it go; a program never overwrites it.
+- **Numbers enter by themselves** (owner). What passes the checks is used at once, and nobody has to approve it. Work by hand is an option: to enter or change a number, or to switch on "ask me first" for all numbers or for some.
+- **Nothing waits, but nothing is hidden.** A number whose sources disagree, that jumped since the last time, or that changes the answer is used and marked, and the result says so *(proposed)*.
 - **JSON files are the form of exchange.** A database can store the records when there are many. The engine knows neither: it receives a finished description.
 - **The screen gets another job.** With hundreds of professions one does not type but supervises: what is missing, what is weak, where sources disagree, and above all which of these numbers moves the answer, so that research goes there first.
 
@@ -776,6 +778,8 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-160 | Each number that a program delivers is a record with value, low and high, unit, year, place, source, finder and date *(proposed)* |
 | REQ-161 | A program never overwrites a number that was set by hand. All records are kept, and each run names the ones it used *(proposed)* |
 | REQ-162 | The tool can list what is missing or weak, in a form a program can read, ordered by how much it moves the answer *(proposed)* |
+| REQ-163 | A delivered number that passes the checks is used without approval. Approval by a person is an option that is off at the start (owner) |
+| REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so *(proposed)* |
 | REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
@@ -983,7 +987,6 @@ table) are in its own file and are not listed here.
 | # | Question | Where |
 |---|---|---|
 | Q31 | May an example use real names ("Programmers", "Teachers") before there is real data? A designer warns that it then reads as a forecast | 1.13, REQ-155 |
-| Q33 | Do numbers from automatic research enter at once when they pass the checks, or wait for a person? | 1.13, entering data by a program |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -1031,6 +1034,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | **Researched numbers enter by themselves; by hand is an option** | Owner |
 | 2027-01-02 | **Two ways in, by hand and by a program,** because later automatic research fills the numbers of a real economy (REQ-159). The form of it is a proposal | Owner; the form: Claude |
 | 2027-01-02 | **The sheet rolls upward** | Owner |
 | 2027-01-02 | **The style of the tool is number 15, two sheets** | Owner |

@@ -13,7 +13,9 @@
 | Input model: what the user enters ([input model](input_model.md)) | DONE as a draft, waiting for review |
 | Input model: adoption, AI as an import, exports and an exchange rate tried in a small program | DONE, once; not reviewed |
 | Input model: try groups, public services, the library and several drivers | TODO |
-| The owner's review of the whole spec, and then a big round of reviewers | TODO |
+| The big round: ten reviewers, also of the open questions ([reviews](reviews.md)) | DONE |
+| The owner decides about their main findings; then the corrections | WIP |
+| The owner's own review of the whole spec | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
 | Data model: owner decides M1, M12, M16, M17 | DONE |

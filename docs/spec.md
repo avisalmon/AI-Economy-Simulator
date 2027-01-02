@@ -728,6 +728,8 @@ table) are in its own file and are not listed here.
 
 ## 2. Open questions
 
+> Ten reviewers answered these questions on 2027-01-02: see [reviews](reviews.md), last chapter. **Their main finding is not yet in the rules:** the lasting loss of jobs comes from how this model closes the circle of money, and not only from missing parts, as REQ-112 says.
+
 **Waiting for the owner**
 
 | # | Question | Where |

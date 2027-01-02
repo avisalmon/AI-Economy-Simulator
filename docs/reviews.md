@@ -149,3 +149,71 @@ They read the rules of REQ-114 to 117, the first test, and the corrected sentenc
 | REQ-45 and REQ-114 contradicted the new rules | Corrected |
 
 After the corrections the two programs agree on the direction in most rows. They still differ in size, and on how often a product with far skills starts without reskilling. The corrections were not reviewed again.
+
+## Big review of the whole spec, with the input model: ten reviewers
+
+2027-01-02. Each worked alone, without the conversation behind the spec and without the others' answers. Two had the same general questions. AI models, not human experts. **Nothing was changed in the rules yet; the owner decides first.**
+
+| Role | Model | Core | New products, policies | Input model, drivers, trade |
+|---|---|---|---|---|
+| General | Fable 5.2 | After fixes | After fixes | Not yet |
+| General | Opus 5.6 | After fixes | After fixes | Not yet |
+| Economist | Fable 5.2 | Approve, one fix | After fixes | Drivers after fixes; trade not yet |
+| Accounting, own program | Opus 5.6 | Approve | After fixes | After fixes |
+| Stability, own program | Opus 5.6 | Approve | Approve | After fixes |
+| Independent rebuild | Opus 5.6 | Approve | After fixes | After fixes |
+| Input in practice | Sonnet 5.6 | Approve (input side) | After fixes | Not yet |
+| Contradictions and tests | Sonnet 5.6 | After fixes | After fixes | Not yet |
+| Software design | Sonnet 5.6 | After fixes | After fixes | Not yet |
+| Sceptic, first-time reader | Haiku 5.5 | After fixes | Not yet | Not yet |
+
+### The main finding: why jobs do not come back
+
+Three reviewers found, in different words, that lasting job loss comes from how **we** close the circle of money, and not from technology. REQ-112 and the page about new products gave another reason: missing products and REQ-49. Claude repeated the test in the throwaway program with 1,000 single people, 6 runs each. Not reviewed.
+
+| Unemployment after 20 years, points above no change | All work −20% | X needs 40% less A |
+|---|---|---|
+| Rules as written | +8.9 | +4.2 |
+| People aim at savings of a fixed number of months of income | +5.2 | +0.7 |
+| The government buys for fixed money, not fixed units | +5.0 | +2.0 |
+| The whole saving reaches the price (`<COMPETITION>` 1) | +2.9 | +1.2 |
+| **All three** | **−0.6** | **−2.1** |
+| Prices held (`<PRICE PULL>` on), and the whole saving reaches the price | −0.1 | −0.3 |
+
+With all three, 15% more work for everything also ends where it began (−0.1). **Who is hurt did not change:** in year 3 families of A+A did worst, A+B in between, B+B best, in every row. So order can be reported; the level of jobs depends on a choice that was not visible.
+
+### Errors in the draft of the input model
+
+| Error | Found by |
+|---|---|
+| The adoption formula gives those who join only the average gain, so an industry can adopt AI that makes it poorer | Opus general, accounting, rebuild |
+| The margin keeps a saving after AI is no longer used; what people can buy ends with the wrong sign | Accounting, stability |
+| What a firm pays for imported AI is missing from cost and profit | Accounting |
+| No exports at the start means none ever | Accounting |
+| The exchange rate can run away when goods are short, or when the reaction is near 1 | Rebuild, stability |
+| `<RATE SPEED>` decides the sign in year 10 | Seven of ten |
+| Paying for AI abroad creates jobs by arithmetic; it is not a finding | Economist, rebuild |
+| The price of our products abroad stays when AI makes them cheaper here | Economist |
+| Learning while working jumps from 22% to 91% | Nine of ten |
+| `want_moves` has no target and no formula; "all spend less" cannot be written | Software, input, contradictions |
+| Teachers start with any unemployment; the number of children cannot change | Input, accounting |
+| Low = half and high = one and a half for every number that is not marked | Software, input, contradictions, Fable general, sceptic |
+| A trend in the normal run moves unemployment from 5% to 12% in 20 years (1% less work a year) | Stability |
+| Pay can fall by at most about 24%, and rise without such a limit | Stability |
+
+### What they answered to the open questions
+
+| Question | Answer |
+|---|---|
+| People grow older (Q21) | All ten: earlier than now. Most: before the first study of AI. Fable: in a simple form already in the core, where who retires is replaced by a young adult |
+| Length of a run (Q7) | The user's choice. Six: 20 years by default. Three: 10. One: 20 when there is trade |
+| Two corrections of the core (Q9) | Eight yes, one after small fixes, one no opinion |
+| New products and policies (Q10) | Yes after fixes, except the sceptic |
+| 5% for hardship (Q11) | Yes; show how much is missing, and 2% and 10% beside it |
+| Settings (Q12) | Good enough to start, not as evidence |
+| Technology (Q13) | Yes |
+| People replacing machines (Q14) | A slow rule, before anything is said about lasting unemployment |
+| Investors (Q17) | Step 4, as written |
+| Exchange rate (Q22) | Seven: keep it simple, always show several speeds. Three: postpone trade |
+| Who does not adapt (I3) | Nine: the user enters the share |
+| Order (Q23) | Different in detail. Nearly all: groups, public services and the library late |

@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from economy.behaviour import SPARE_PAID, extras_when_savings_follow_surplus
+from economy.ledger import THINGS
 from economy.settings import Settings
 from economy.setup.description import Economy
 
@@ -16,6 +17,7 @@ AVERAGE_LEVEL = 1.5  # experience is spread evenly, from a beginner (1) to the e
 HIGHEST_TAX = 0.7  # REQ-54
 SMALLEST_PRICE = 1e-9  # as a part of the highest price; below it a price is 0 and the rest is rounding
 ROUNDING = 1e-9
+LARGEST_ROUNDING = 1e-4  # of the income of all households: what rounding one purchase may cost
 CLOSE_ENOUGH = 1e-12  # largest relative change in the last round
 MOST_ROUNDS = 1000
 HIGHEST_ON_THE_WAY = 0.95  # a tax rate while the start is searched for; what ends above HIGHEST_TAX is refused
@@ -227,10 +229,20 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
     for g, has, costs, new in zip(products, firm_cash, firm_costs, wear * made * price[maker], strict=True):
         if has < (costs + new) * (1 - ROUNDING):
             raise StartRefused(
-                f"the firm that makes {g} has {has:,.0f} in cash and needs {costs + new:,.0f} for a month of wages, "
-                "materials and machines, so it would borrow every month. A lower payout, a higher cash_buffer or a "
-                "lower machine_wear in the settings would help"
+                f"With payout {settings['payout']:g}, cash_buffer {settings['cash_buffer']:g} and first_margin "
+                f"{100 * economy.products[g].first_margin:g}%, the firm that makes {g} keeps {has:,.0f} in cash "
+                "and needs "
+                f"{costs + new:,.0f} for a month of wages, materials and machines. It would borrow every month. "
+                "Raise cash_buffer first, in the settings. A lower payout or a higher first_margin may also be enough"
             )
+    # Things are counted in 1/1,000. If that is worth much, rounding is seen in the results.
+    dearest = int(np.argmax(price))
+    if price[dearest] / THINGS / 2 > LARGEST_ROUNDING * income:
+        raise StartRefused(
+            f"product {products[dearest]}: one unit costs {price[dearest]:,.0f}, and all households together have an "
+            f"income of {income:,.0f} a month. The program counts in 1/{THINGS:,} of a unit, and that is too coarse "
+            "here. Describe the product in smaller units"
+        )
 
     firm_jobs = made[:, None] * work * recipe_scale / AVERAGE_LEVEL
     openings = [_openings(p, people[i], employed[i], settings) for i, p in enumerate(professions)]
@@ -331,14 +343,20 @@ def _check_that_pay_and_margins_rest(economy: Economy, settings: Settings, going
         if product.first_margin < settings["lowest_margin"]:
             raise StartRefused(
                 f"product {g}: first_margin {product.first_margin:g} is below lowest_margin, "
-                f"{settings['lowest_margin']:g}, so its price would rise at once"
+                f"{settings['lowest_margin']:g}, so its price would rise at once. "
+                "Raise first_margin, or lower lowest_margin in the settings"
             )
-    floor = settings["wage_floor"] * float(going_wage @ employed) / float(employed.sum())
-    for p, pay in zip(economy.professions, going_wage, strict=True):
+    part, together = settings["wage_floor"], float(employed.sum())
+    floor = part * float(going_wage @ employed) / together
+    for p, pay, people in zip(economy.professions, going_wage, employed, strict=True):
         if pay < floor:
+            others = float(going_wage @ employed) - pay * people
+            enough = math.ceil(100 * part * others / (together - part * people) - ROUNDING) / 100
             raise StartRefused(
                 f"profession {p}: the pay of a beginner, {pay:.2f}, is below wage_floor, which is "
-                f"{settings['wage_floor']:g} of the average and comes to {floor:.2f}, so it would rise at once"
+                f"{settings['wage_floor']:g} of the average and comes to {floor:.2f}, so it would rise at once. "
+                f"Raise it to at least {enough:.2f}, "
+                "because the average rises with it, or lower wage_floor in the settings"
             )
 
 

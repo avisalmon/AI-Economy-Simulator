@@ -51,6 +51,27 @@ def test_shows_one_month(tmp_path):
     assert run("show-month", bad, folder=tmp_path).returncode == 2
 
 
+def test_the_month_uses_the_settings_file(tmp_path):
+    settings = tmp_path / "s.yaml"
+    settings.write_text("format: 1\nsettings: {unemployment_benefit: 0.4}\n", encoding="utf-8")
+    text = run("show-month", EXAMPLE, "--settings", settings, folder=tmp_path).stdout.decode("ascii")
+    assert "300.0" in next(line for line in text.splitlines() if "unemployment benefit" in line)
+    settings.write_text("format: 1\nsettings: {payout: 0.9}\n", encoding="utf-8")
+    result = run("show-month", EXAMPLE, "--settings", settings, folder=tmp_path)
+    assert result.returncode == 2
+    assert b"s.yaml" in result.stderr and b"Raise cash_buffer first" in result.stderr
+
+
+def test_files_in_the_wrong_place(tmp_path):
+    example = ROOT / "examples" / "core" / "settings.yaml"
+    result = run("show-start", example, folder=tmp_path)
+    assert result.returncode == 2
+    assert b"looks like a settings file. Give it after --settings" in result.stderr
+    assert result.stderr.count(b"\n") <= 3
+    result = run("show-start", EXAMPLE, "--settings", EXAMPLE, folder=tmp_path)
+    assert b"looks like an economy file" in result.stderr and result.stderr.count(b"\n") <= 3
+
+
 def test_a_stop_is_not_a_bad_file(monkeypatch, capsys):
     from economy import __main__ as command
 

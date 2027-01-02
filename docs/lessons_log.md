@@ -7,6 +7,9 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 - **Test with an example in which nothing is equal.** Cause: in the core example A and B have the same pay and number of people, and X and Y the same margin and machines. A swapped index would have given every printed number.
 - **Break the output too, not only the calculation.** Cause: all tests of the numbers passed while 16 of 16 breaks in the printed report went unnoticed, such as cost and price under each other's title.
 - **A balanced start can be impossible.** Cause: a firm that loses money every month was accepted, because a negative tax and a negative dividend closed the sum. Check the signs, not only the sums.
+- **A month at rest proves little.** Cause: ten broken programs gave the same quiet month as the right one, and 55 of 115 breaks of the engine were not noticed. Each rule is also tested from a pushed state, by firm, with every setting moved.
+- **A limit that the program calculates for itself can excuse everything.** Cause: with very large units the report allowed 2,022 of "rounding" and said that nothing moved. A limit needs a limit: too coarse is refused.
+- **Try the advice that a message gives.** Cause: the message named a wage that was refused when typed, and settings that did not help.
 - **Small steps are not a small error.** Cause: "stop when nothing moves by more than one part in a billion" left an error of 3 in a million in the result.
 
 ## 2027-01-02

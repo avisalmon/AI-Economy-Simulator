@@ -5,7 +5,6 @@ from one fixed list. Members are numbers, so that a run with many people stays f
 """
 
 import math
-from collections import defaultdict
 from dataclasses import dataclass
 
 MONEY = 10_000
@@ -13,7 +12,7 @@ THINGS = 1_000
 
 Item = tuple[str, str]  # ("stock", "X"), ("materials", "X") or ("machines", "X")
 
-_H, _F, _B, _G = "households", "firms", "bank", "government"
+SECTORS = _H, _F, _B, _G = "households", "firms", "bank", "government"
 
 
 @dataclass(frozen=True)
@@ -21,7 +20,11 @@ class Reason:
     row: str  # how the row of the data model, section 5, begins
     payers: frozenset[str]
     receivers: frozenset[str]
-    is_payment: bool = True  # if not, it is lending: it also changes what is owed
+    owed: str | None = None  # lending also changes what is owed: in the account "loans" or "debt"
+
+    @property
+    def is_payment(self) -> bool:
+        return self.owed is None
 
 
 def _reason(row: str, payers: tuple, receivers: tuple, **more) -> Reason:
@@ -45,10 +48,10 @@ REASONS: dict[str, Reason] = {
     # These two also from a firm to itself: who makes machines needs machines.
     "materials": _reason("Materials bought by firms", (_F,), (_F,)),
     "machines": _reason("Machines", (_F,), (_F,)),
-    "new loan": _reason("New loans and repayments", (_B,), (_F,), is_payment=False),
-    "loan repaid": _reason("New loans and repayments", (_F,), (_B,), is_payment=False),
-    "government debt sold": _reason("Government debt sold or repaid", (_B,), (_G,), is_payment=False),
-    "government debt repaid": _reason("Government debt sold or repaid", (_G,), (_B,), is_payment=False),
+    "new loan": _reason("New loans and repayments", (_B,), (_F,), owed="loans"),
+    "loan repaid": _reason("New loans and repayments", (_F,), (_B,), owed="loans"),
+    "government debt sold": _reason("Government debt sold or repaid", (_B,), (_G,), owed="debt"),
+    "government debt repaid": _reason("Government debt sold or repaid", (_G,), (_B,), owed="debt"),
 }
 _IN, _OUT = ("made", "bought"), ("sold", "used", "worn")
 
@@ -57,9 +60,17 @@ class LedgerError(RuntimeError):
     """Something that cannot happen was tried, or something moved without the ledger."""
 
 
+class NotEnough(LedgerError):
+    """A wallet has too little. The rules should have seen to it before."""
+
+
+def nearest(units: float) -> int:
+    """The only rounding in the model: to the nearest whole unit, and a half goes away from 0 (REQ-97)."""
+    return math.floor(units + 0.5) if units >= 0 else -math.floor(0.5 - units)
+
+
 def in_units(amount: float, scale: int = MONEY) -> int:
-    """Rounded once, to the nearest whole unit."""
-    return math.floor(amount * scale + 0.5) if amount >= 0 else -math.floor(-amount * scale + 0.5)
+    return nearest(amount * scale)
 
 
 def average_cost(value: int, amount: int, of: int) -> int:
@@ -91,7 +102,7 @@ class Ledger:
         self.sectors = [sector for sector, _ in members]
         self.names = [name or sector for sector, name in members]
         self.wallets, self.loans, self.debt = list(wallets), list(loans), list(debt)
-        self.things: dict[tuple[int, Item], list[int]] = defaultdict(lambda: [0, 0])  # amount, value in money
+        self.things: dict[tuple[int, Item], list[int]] = {}  # amount, value in money
         self.bank, self.government = self.sectors.index(_B), self.sectors.index(_G)
         self.begin_month()
 
@@ -101,6 +112,10 @@ class Ledger:
         self.step = 0
         self.opening = (list(self.wallets), list(self.loans), list(self.debt))
         self.opening_things = {key: tuple(pair) for key, pair in self.things.items()}
+        # What the entries explain, as far as they were checked.
+        self._explained = {"wallets": list(self.wallets), "loans": list(self.loans), "debt": list(self.debt)}
+        self._explained_things = {key: list(pair) for key, pair in self.things.items()}
+        self._checked = self._checked_things = 0
 
     # Money
 
@@ -141,8 +156,8 @@ class Ledger:
             raise LedgerError(f"{reason!r}: {self.name(payer)} cannot pay this")
         if self.sectors[receiver] not in rule.receivers:
             raise LedgerError(f"{reason!r}: {self.name(receiver)} cannot receive this")
-        if self.wallets[payer] < amount and self.sectors[payer] not in (_B, _G):
-            raise LedgerError(
+        if self.wallets[payer] < amount and payer != receiver and self.sectors[payer] not in (_B, _G):
+            raise NotEnough(
                 f"{reason!r}: {self.name(payer)} has only {_money(self.wallets[payer])} and has to pay {_money(amount)}"
             )
         self.wallets[payer] -= amount
@@ -156,7 +171,7 @@ class Ledger:
             raise LedgerError(f"unknown reason {reason!r} for things that arrive")
         _whole(amount, reason)
         _whole(value, reason)
-        pair = self.things[owner, item]
+        pair = self.things.setdefault((owner, item), [0, 0])
         pair[0] += amount
         pair[1] += value
         self.thing_entries.append((reason, owner, item, amount, value))
@@ -166,7 +181,7 @@ class Ledger:
         if reason not in _OUT:
             raise LedgerError(f"unknown reason {reason!r} for things that leave")
         _whole(amount, reason)
-        pair = self.things[owner, item]
+        pair = self.things.get((owner, item), [0, 0])
         if amount > pair[0]:
             raise LedgerError(
                 f"{item[0]} of {item[1]}: {self.name(owner)} has only {pair[0] / THINGS:.3f}, and "
@@ -174,6 +189,12 @@ class Ledger:
             )
         if value is None:
             value = average_cost(pair[1], amount, pair[0])
+        _whole(value, reason)
+        if value > pair[1] or (amount == pair[0] and value != pair[1]):
+            raise LedgerError(
+                f"{item[0]} of {item[1]}: {self.name(owner)} has a value of {_money(pair[1])}, and {_money(value)} "
+                f"is to be {reason}"
+            )
         pair[0] -= amount
         pair[1] -= value
         self.thing_entries.append((reason, owner, item, amount, value))
@@ -186,32 +207,30 @@ class Ledger:
         for name, now in (("wallets", self.wallets), ("loans", self.loans), ("debt", self.debt)):
             if sum(now):
                 raise LedgerError(f"the {name} of all together should come to 0, and come to {_money(sum(now))}")
-        wallets, loans, debt = (list(account) for account in self.opening)
-        for _, reason, payer, receiver, amount in self.entries:
+        explained = self._explained
+        wallets = explained["wallets"]
+        for _, reason, payer, receiver, amount in self.entries[self._checked :]:
             wallets[payer] -= amount
             wallets[receiver] += amount
-            if not REASONS[reason].is_payment:
-                owed = loans if "loan" in reason else debt
-                owed[payer] += amount
-                owed[receiver] -= amount
-        for name, expected, now in (
-            ("wallets", wallets, self.wallets),
-            ("loans", loans, self.loans),
-            ("debt", debt, self.debt),
-        ):
-            for i, (a, b) in enumerate(zip(expected, now, strict=True)):
-                if a != b:
-                    raise LedgerError(f"{name}: {self.name(i)} has {_money(b - a)} that no payment explains")
-        things = {key: list(pair) for key, pair in self.opening_things.items()}
-        for reason, owner, item, amount, value in self.thing_entries:
+            if account := REASONS[reason].owed:
+                explained[account][payer] += amount
+                explained[account][receiver] -= amount
+        self._checked = len(self.entries)
+        for name, now in (("wallets", self.wallets), ("loans", self.loans), ("debt", self.debt)):
+            if explained[name] != now:
+                i = next(i for i, n in enumerate(now) if n != explained[name][i])
+                extra = _money(now[i] - explained[name][i])
+                raise LedgerError(f"{name}: {self.name(i)} has {extra} that no payment explains")
+        things = self._explained_things
+        for reason, owner, item, amount, value in self.thing_entries[self._checked_things :]:
             pair = things.setdefault((owner, item), [0, 0])
             sign = 1 if reason in _IN else -1
             pair[0] += sign * amount
             pair[1] += sign * value
-        for key, pair in self.things.items():
-            if list(things.get(key, (0, 0))) != pair:
-                owner, item = key
-                raise LedgerError(f"{item[0]} of {item[1]}: {self.name(owner)} has an amount that nothing explains")
+        self._checked_things = len(self.thing_entries)
+        if things != self.things:
+            owner, item = next(key for key in self.things if things.get(key) != self.things[key])
+            raise LedgerError(f"{item[0]} of {item[1]}: {self.name(owner)} has an amount that nothing explains")
 
     def name(self, member: int) -> str:
         return f"firm {self.names[member]}" if self.sectors[member] == _F else self.names[member]

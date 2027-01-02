@@ -154,7 +154,7 @@ def test_each_cell_of_the_month_stands_under_its_title():
     between = {key: n for key, n in month.payments.items() if key[0] in ("materials", "machines")}
     wanted = [[*key, f"{n / MONEY:,.1f}"] for key, n in between.items()]
     assert [cells(line) for line in firms[2:]] == wanted
-    assert "room 0.1: acts only from month to month" in text
+    assert "room 0.1: not used yet; its rule comes in a later version" in text
     amount, where = month.largest_move
     assert f"{amount / MONEY:.4f} ({where}). Up to {month.limit / MONEY:.4f} is rounding" in text
 
@@ -165,5 +165,25 @@ def test_a_month_that_moves_says_so():
     assert "Nothing moved." in month_report(settings, month)
     moved = replace(month, moves=month.moves | {"loan of firm Y": -50_000}, things_moved={"stock of X, firm X": -7000})
     text = month_report(settings, moved)
-    assert "SOMETHING MOVED" in text and "5.0000 (loan of firm Y)" in text
+    assert "SOMETHING MOVED" in text and "SOMETHING MOVED" in month_report(
+        settings, replace(month, things_moved={"a": -7000, "b": 1})
+    )
+    assert "5.0000 (loan of firm Y)" in text
     assert "7.000 units (stock of X, firm X)" in text
+
+
+def test_a_later_month_in_which_groups_gain_and_lose():
+    economy, settings = economy_from_dict(THREE), Settings()
+    state = open_state(economy, settings, calculate_start(economy, settings))
+    state.price["Z"] *= 0.7
+    run_month(state)
+    month = run_month(state)
+    text = month_report(settings, month)
+    assert "month 2, no change" in text and "wages, before tax" in text
+    assert f"Compared: {len(month.moves)} amounts of money and debt, and {len(month.things_moved)} amounts" in text
+    totals = [sum(row[s] for row in month.flows.values()) for s in SECTORS]
+    line = next(line for line in text.splitlines() if "change in money" in line)
+    assert line.split()[3:] == [*(f"{n / MONEY:,.1f}" for n in totals), "0.0"]
+    assert any(abs(n) > MONEY for n in totals)
+    small = {"wages": {"households": 20_000, "firms": -20_000, "bank": 0, "government": 0}}
+    assert " 2.0 " in month_report(settings, replace(month, flows=month.flows | small))

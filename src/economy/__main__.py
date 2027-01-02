@@ -36,7 +36,8 @@ def main(arguments: list[str] | None = None) -> int:
         print(f"The file was not accepted.\n{error}", file=sys.stderr)
         return 2
     except StartRefused as error:
-        print(f"{chosen.economy}: this economy has no start in which nothing moves.\n{error}", file=sys.stderr)
+        files = chosen.economy + (f" with {chosen.settings}" if chosen.settings else "")
+        print(f"{files}: this economy has no start in which nothing moves.\n{error}", file=sys.stderr)
         return 2
     except MonthStopped as error:
         print(error, file=sys.stderr)

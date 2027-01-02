@@ -16,6 +16,8 @@ class BadFile(ValueError):
 
 def read_economy(path: str | Path) -> Economy:
     data, lines, problems = _load(Path(path))
+    if "settings" in data and "professions" not in data:
+        raise BadFile(f"{path}: this looks like a settings file. Give it after --settings, and an economy file first")
     try:
         economy = economy_from_dict(data)
     except Refused as refused:
@@ -28,6 +30,8 @@ def read_economy(path: str | Path) -> Economy:
 def read_settings(path: str | Path) -> Settings:
     """A file with `format: 1` and `settings: {quit_rate: 1.5%}`."""
     data, lines, problems = _load(Path(path))
+    if "professions" in data and "settings" not in data:
+        raise BadFile(f"{path}: this looks like an economy file. A settings file has the field settings:")
     chosen: dict[str, float] = {}
     if "format" not in data:
         problems.append((("format",), "is missing"))
@@ -79,7 +83,7 @@ def _load(path: Path) -> tuple[dict, Lines, list[Problem]]:
     except yaml.MarkedYAMLError as error:
         mark = error.problem_mark or error.context_mark
         where = f", line {mark.line + 1}" if mark else ""
-        raise BadFile(f"{path}{where}: this is not valid YAML: {error.problem}") from None
+        raise BadFile(f"{path}{where}: this is not valid YAML: {error.problem}{_yaml_hint(error)}") from None
     except (yaml.YAMLError, ValueError) as error:
         raise BadFile(f"{path}: this is not valid YAML: {error}") from None
     if data is None:
@@ -87,6 +91,12 @@ def _load(path: Path) -> tuple[dict, Lines, list[Problem]]:
     if not isinstance(data, dict):
         raise BadFile(f"{path}, line 1: fields such as 'format: 1' are expected")
     return data, lines, problems
+
+
+def _yaml_hint(error: yaml.MarkedYAMLError) -> str:
+    if "'\\t'" in str(error.problem):
+        return "; use spaces, not tabs"
+    return ". If this line is right, look also at the line before"
 
 
 def _value(node: yaml.Node, path: tuple, lines: Lines, problems: list[Problem]) -> Any:

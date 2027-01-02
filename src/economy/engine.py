@@ -9,12 +9,22 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from economy.behaviour import bank_payout, firm_payout, loan_step
-from economy.ledger import MONEY, THINGS, Item, Ledger, LedgerError, average_cost, in_units
+from economy.ledger import (
+    MONEY,
+    REASONS,
+    SECTORS,
+    THINGS,
+    Item,
+    Ledger,
+    LedgerError,
+    NotEnough,
+    average_cost,
+    in_units,
+    nearest,
+)
 from economy.settings import Settings
 from economy.setup.description import Economy
 from economy.setup.start import Start
-
-SECTORS = ("households", "firms", "bank", "government")
 
 
 class MonthStopped(RuntimeError):
@@ -47,6 +57,10 @@ class State:
     household_buys: dict[str, int]
     government_buys: dict[str, int]
 
+    @property
+    def machine(self) -> Item:
+        return "machines", self.economy.machines_are_made_of
+
 
 @dataclass
 class Work:
@@ -73,11 +87,20 @@ class Month:
     flows: dict[str, dict[str, int]]  # by reason and sector
     moves: dict[str, int]  # money: how much each account moved
     things_moved: dict[str, int]
-    limit: float  # what rounding can explain, in units of money
+    limit: float  # what rounding can explain in one month, in units of money
+    things_limit: float  # and in units of things
 
     @property
     def largest_move(self) -> tuple[int, str]:
         return max((abs(n), what) for what, n in self.moves.items())
+
+    @property
+    def largest_thing_moved(self) -> tuple[int, str]:
+        return max((abs(n), what) for what, n in self.things_moved.items())
+
+    @property
+    def nothing_moved(self) -> bool:
+        return self.largest_move[0] <= self.limit and self.largest_thing_moved[0] <= self.things_limit
 
 
 def open_state(economy: Economy, settings: Settings, start: Start) -> State:
@@ -156,14 +179,13 @@ def _produce(state: State, work: Work) -> None:
     book = state.ledger
     for employer, jobs in state.jobs.items():
         work.wages[employer] = in_units(sum(n * state.average_wage[p] for p, n in jobs.items()))
-    machine = ("machines", state.economy.machines_are_made_of)
     for g, firm in state.firms.items():
         made = state.plan[g]
         value = work.wages[firm]
         for h, each in state.economy.products[g].materials.items():
             value += book.take("used", firm, ("materials", h), _material(made, each))
-        amount, worth = book.things[firm, machine]
-        work.wear[firm] = round(amount * state.settings["machine_wear"])
+        amount, worth = book.things[firm, state.machine]
+        work.wear[firm] = nearest(amount * state.settings["machine_wear"])
         work.wear_value[firm] = average_cost(worth, work.wear[firm], amount)
         value += work.wear_value[firm]
         book.put("made", firm, ("stock", g), made, value)
@@ -190,7 +212,6 @@ def _money_comes_in(state: State, work: Work) -> None:
 
 def _shop(state: State, work: Work) -> None:
     """Step 8: households, the government, and firms for next month."""
-    maker = state.economy.machines_are_made_of
     spent = 0
     for g, amount in state.household_buys.items():
         spent += _sell(state, work, "purchases by households", state.households, g, amount)
@@ -202,13 +223,13 @@ def _shop(state: State, work: Work) -> None:
     for g, firm in state.firms.items():
         for h, each in state.economy.products[g].materials.items():
             work.materials_bought[firm] += _sell(state, work, "materials", firm, h, _material(state.plan[g], each))
-        _sell(state, work, "machines", firm, maker, work.wear[firm])
+        _sell(state, work, "machines", firm, state.machine[1], work.wear[firm])
 
 
 def _settle(state: State, work: Work) -> None:
     """Step 10: interest on loans, profit, tax, the loan, and what the owners receive."""
     book, chosen = state.ledger, state.settings
-    machine = ("machines", state.economy.machines_are_made_of)
+    machine = state.machine
     _, loans, _ = book.opening
     on_loans = (chosen["base_rate"] + chosen["loan_spread"]) / 12
     for g, firm in state.firms.items():
@@ -217,12 +238,12 @@ def _settle(state: State, work: Work) -> None:
         profit = work.sales[firm] - work.cost_of_sales[firm] + work.interest[firm] - interest
         after_tax = profit - _tax_on_profit(state, firm, profit)
         # The normal loan follows the machines as they were before this month's purchase.
-        step = round(loan_step(-book.loans[firm], book.opening_things[firm, machine][1],
-                               loan_share=chosen["loan_share"]))  # fmt: skip
+        step = nearest(loan_step(-book.loans[firm], book.opening_things[firm, machine][1],
+                                 loan_share=chosen["loan_share"]))  # fmt: skip
         if step >= 0:
             book.lend(firm, step)
         else:
-            book.repay(firm, -step)
+            book.repay(firm, min(-step, book.wallets[firm]))  # the rest waits for next month
         needed = state.expected_demand[g] * state.economy.products[g].machines * THINGS
         missing = max(0.0, needed - (book.things[firm, machine][0] - work.wear[firm]))  # those of next month
         payout = firm_payout(
@@ -233,13 +254,13 @@ def _settle(state: State, work: Work) -> None:
             missing_share=missing / needed if needed else 0.0,
             missing_cost=missing / THINGS * state.price[machine[1]] * MONEY,
         )
-        _pay_owners(state, work, firm, round(payout))
+        _pay_owners(state, work, firm, nearest(payout))
 
-    received = sum(a for _, why, _, to, a in book.entries if to == state.bank and why.startswith("interest"))
-    paid = sum(a for _, why, by, _, a in book.entries if by == state.bank and why in ("interest on deposits", "wages"))
-    profit = received - paid
+    # Every payment of the bank until now is income or a cost: it has not paid its tax and owners yet.
+    payments = [e for e in book.entries if REASONS[e[1]].is_payment and state.bank in (e[2], e[3])]
+    profit = sum(amount if to == state.bank else -amount for _, _, _, to, amount in payments)
     after_tax = profit - _tax_on_profit(state, state.bank, profit)
-    payout = round(
+    payout = nearest(
         bank_payout(
             after_tax,
             state.bank_capital,
@@ -265,8 +286,7 @@ def _time_passes(state: State, work: Work) -> None:
     """Step 12: machines wear, and the capital of the bank is compared with what it owns and owes."""
     book = state.ledger
     for firm in state.firms.values():
-        machine = (firm, ("machines", state.economy.machines_are_made_of))
-        book.take("worn", *machine, work.wear[firm], work.wear_value[firm])
+        book.take("worn", firm, state.machine, work.wear[firm], work.wear_value[firm])
     own = book.wallets[state.bank] + book.loans[state.bank] + book.debt[state.bank]
     if own != state.bank_capital:
         raise LedgerError(f"the bank's capital is off by {(own - state.bank_capital) / MONEY:,.4f}")
@@ -306,10 +326,13 @@ def run_month(state: State) -> Month:
             step.run(state, work)
             book.check()
         except LedgerError as error:
-            raise MonthStopped(
-                f"STOPPED in month {state.month}, step {step.number} ({step.title}): {error}. "
-                "This is a mistake in the program, not in your file."
-            ) from error
+            whose = (
+                "The program has no rule for this yet; your file is not wrong."
+                if isinstance(error, NotEnough)
+                else "This is a mistake in the program, not in your file."
+            )
+            where = f"month {state.month}, step {step.number} ({step.title})"
+            raise MonthStopped(f"STOPPED in {where}: {error}. {whose}") from error
     return _record(state)
 
 
@@ -318,7 +341,7 @@ def _record(state: State) -> Month:
     payments: dict[tuple[str, str, str], int] = defaultdict(int)
     flows: dict[str, dict[str, int]] = {}
     for _, reason, payer, receiver, amount in book.entries:
-        if reason.startswith(("new loan", "loan repaid", "government debt")):
+        if not REASONS[reason].is_payment:
             continue
         payments[reason, book.names[payer], book.names[receiver]] += amount
         row = flows.setdefault(reason, dict.fromkeys(SECTORS, 0))
@@ -326,7 +349,7 @@ def _record(state: State) -> Month:
         row[book.sectors[receiver]] += amount
     wallets, loans, debt = book.opening
     owners = [state.households, *state.firms.values()]
-    moves = {f"wallet of {book.name(i)}": book.wallets[i] - wallets[i] for i in owners}
+    moves = {f"money of {book.name(i)}": book.wallets[i] - wallets[i] for i in owners}
     moves |= {f"loan of {book.name(i)}": loans[i] - book.loans[i] for i in state.firms.values()}
     moves["government debt"] = debt[state.government] - book.debt[state.government]
     things = {
@@ -336,13 +359,16 @@ def _record(state: State) -> Month:
     # Each purchase is off by up to half a unit of the thing, and each payment by half a unit of money.
     purchases = sum(why == "sold" for why, *_ in book.thing_entries)
     limit = purchases * 0.5 / THINGS * max(state.price.values()) * MONEY + 0.5 * len(book.entries)
-    return Month(state.month, book.entries, book.thing_entries, dict(payments), flows, moves, things, limit)
+    things_limit = 0.5 * (1 + len(book.thing_entries))
+    return Month(
+        state.month, book.entries, book.thing_entries, dict(payments), flows, moves, things, limit, things_limit
+    )
 
 
 def _sell(state: State, work: Work, reason: str, buyer: int, product: str, amount: int) -> int:
     """Goods go from the firm to the buyer, and the money the other way. Returns the money."""
     book, seller = state.ledger, state.firms[product]
-    money = round(amount * state.price[product] * MONEY / THINGS)
+    money = nearest(amount * state.price[product] * MONEY / THINGS)
     book.pay(reason, buyer, seller, money)
     work.sales[seller] += money
     work.cost_of_sales[seller] += book.take("sold", seller, ("stock", product), amount)
@@ -366,8 +392,8 @@ def _pay_owners(state: State, work: Work, member: int, amount: int) -> None:
 
 
 def _share(amount: int, rate: float) -> int:
-    return round(amount * rate)
+    return nearest(amount * rate)
 
 
 def _material(made: int, each: float) -> int:
-    return round(made * each)
+    return nearest(made * each)

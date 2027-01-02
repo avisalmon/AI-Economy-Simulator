@@ -3,8 +3,8 @@
 from dataclasses import asdict
 from typing import Any
 
-from economy.engine import SECTORS, Month
-from economy.ledger import MONEY, THINGS
+from economy.engine import Month
+from economy.ledger import MONEY, SECTORS, THINGS
 from economy.settings import SETTINGS, Settings
 from economy.setup.description import Economy
 from economy.setup.start import Start
@@ -158,7 +158,7 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
         "Not used yet\nThis start is calculated with one average household. These fields were read and checked, and "
         "change nothing here:\n  " + ", ".join(_FIELDS_NOT_USED)
     )
-    parts.append("Settings\n" + _settings(settings))
+    parts.append("Settings\n" + _settings(settings, "acts only from month to month"))
     return "\n\n".join(parts) + "\n"
 
 
@@ -181,8 +181,11 @@ def month_report(settings: Settings, month: Month) -> str:
     parts.append(
         "What each group received (+) and paid (-), money\n"
         "Each row comes to 0: what one pays, another receives. Small differences are only rounding.\n"
-        "The last row is 0 only because this is a month at rest. After a change it will not be.\n\n"
+        "In the last row each group is at 0 only because nothing changes. After a change groups gain or lose money,\n"
+        "and the sum still stays 0.\n\n"
         + table(["", *SECTORS, "sum"], rows)
+        + "\n\n  At rest a firm pays its owners all its profit after tax: the share of the setting payout, and a\n"
+        "  tenth of the cash above its buffer. A lower payout means more cash in the firm, and not lower dividends."
     )
     pairs = [(why, by, to, n) for (why, by, to), n in month.payments.items() if why in BETWEEN_FIRMS]
     parts.append(
@@ -194,35 +197,35 @@ def month_report(settings: Settings, month: Month) -> str:
         )
     )
     most, where = month.largest_move
-    thing, name = max((abs(n), what) for what, n in month.things_moved.items())
-    verdict = "Nothing moved" if most <= month.limit else "SOMETHING MOVED"
+    thing, name = month.largest_thing_moved
+    verdict = "Nothing moved" if month.nothing_moved else "SOMETHING MOVED"
     parts.append(
-        "What moved since the start\n"
+        "What moved during this month\n"
         f"  {verdict}. Compared: {len(month.moves)} amounts of money and debt, and {len(month.things_moved)} amounts "
         "of goods, materials and machines.\n"
         f"  Largest difference in money: {most / MONEY:.4f} ({where}). Up to {month.limit / MONEY:.4f} is rounding.\n"
-        f"  Largest difference in things: {thing / THINGS:.3f} units ({name})."
+        f"  Largest difference in things: {thing / THINGS:.3f} units ({name}). "
+        f"Up to {month.things_limit / THINGS:.3f} is rounding."
     )
     parts.append(
         "Held still for now\n  Jobs, pay, prices, plans and what is bought are those of the start. "
         "The rules that move them come next."
     )
-    parts.append("Settings\n" + _settings(settings))
+    parts.append("Settings\n" + _settings(settings, "not used yet; its rule comes in a later version"))
     return "\n\n".join(parts) + "\n"
 
 
-def _settings(settings: Settings) -> str:
-    return "\n".join(map(_setting, settings.chosen.items())) or "  all at the first values"
+def _settings(settings: Settings, unused: str) -> str:
+    return "\n".join(_setting(*one, unused) for one in settings.chosen.items()) or "  all at the first values"
 
 
 def _money(value: float) -> str:
     return f"{0.0 if abs(value) < 0.05 else value:,.1f}"
 
 
-def _setting(chosen: tuple[str, float]) -> str:
-    name, value = chosen
+def _setting(name: str, value: float, unused: str) -> str:
     if name in _SETTINGS_USED:
         role = "used"
     else:
-        role = "only checked at the start" if name in _SETTINGS_ONLY_CHECKED else "acts only from month to month"
+        role = "only checked at the start" if name in _SETTINGS_ONLY_CHECKED else unused
     return f"  {name} {value:g}: {role}"

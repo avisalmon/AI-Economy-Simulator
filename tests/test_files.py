@@ -125,6 +125,23 @@ def test_not_from_a_file():
         economy_from_dict(changed(CORE, ("groups", {})))
 
 
+def test_hints_offer_only_what_is_allowed(tmp_path):
+    def hint(old, new):
+        text = refuse(tmp_path, TEXT.replace(old, new, 1))
+        return text.partition("it must be ")[2].strip()
+
+    old = "start_unemployment: 5%"
+    assert hint(old, "start_unemployment: 5").startswith("from 0.03 to 0.08 (3% to 8%). Did you mean 5%?")
+    assert hint(old, "start_unemployment: 50") == "from 0.03 to 0.08 (3% to 8%)"
+    assert hint("necessity: 0.8", "necessity: 8") == "from 0 to 1. Did you mean 8% or 0.8?"
+
+
+@pytest.mark.parametrize("name", ["bank", "households", "firms", "government", '""', '" "'])
+def test_names_of_the_model_are_not_for_products(tmp_path, name):
+    message = refuse(tmp_path, TEXT.replace("  X:\n", f"  {name}:\n", 1).replace("{X: 200", f"{{{name}: 200", 1))
+    assert "choose another name" in message
+
+
 def test_broken_yaml_and_no_file(tmp_path):
     assert "line" in refuse(tmp_path, TEXT + "\n  : : {")
     assert "empty" in refuse(tmp_path, "")
@@ -174,6 +191,11 @@ def test_settings_file(tmp_path):
         ("format: 1\nquit_rate: 1%\n", ["quit_rate", "under settings"]),
         ("format: 1\nsettings: [1]\n", ["settings", "expected"]),
         ("format: 1\nsettings: {patience: 20}\n", ["patience", "3 to 12"]),
+        ("format: 1\nsettings: {QUIT_RATE: 1%}\n", ["did you mean quit_rate"]),
+        ("format: 1\nsettings: {<QUIT RATE>: 1%}\n", ["did you mean quit_rate"]),
+        ("format: 1\nsettings: {payout: 1.5}\n", ["from 0.3 to 1 (30% to 100%)"]),
+        ("format: 1\nsettings:\n\tpayout: 1\n", ["line 3", "spaces, not tabs"]),
+        ("format: 1\nsettings: {payout: 1\nhabit: 50\n", ["look also at the line before"]),
         ("format: 1\nsettings: {habit: 030}\n", ["habit", "write 30"]),
     ],
 )

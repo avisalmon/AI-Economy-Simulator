@@ -21,7 +21,7 @@ Existing economic models were compared first; the decision is an own model in Py
 - [Research intent (Hebrew, PDF)](docs/AI_Economy_Model_Intent_HE.pdf)
 - [Deep research prompt (Hebrew)](docs/AI_Economy_Deep_Research_Prompt_HE.txt)
 - [Deep research report (Hebrew)](docs/AI_Economy_Deep_Research_Report_HE.md)
-- [Spec](docs/spec.md), [data model](docs/data_model.md), [input model](docs/input_model.md), [the core example](docs/core.md), [new products and policies](docs/extensions.md) [glossary](docs/glossary.md) and [backlog](docs/backlog.md)
+- [Spec](docs/spec.md), [data model](docs/data_model.md), [input model](docs/input_model.md), [the core example](docs/core.md), [new products and policies](docs/extensions.md), [glossary](docs/glossary.md) and [backlog](docs/backlog.md)
 - [Reviews of the spec](docs/reviews.md)
 - [How we develop](docs/methodology.md)
 
@@ -45,7 +45,7 @@ What exists so far calculates the start of a small, invented economy and prints 
 .\env\Scripts\python.exe -m economy show-month examples/core/economy.yaml
 ```
 
-On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line.
+On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line. Some economies are refused because they cannot stand still; the message says why, and what may help.
 
 Speeds and strengths of the rules are [settings](docs/spec.md#114-settings). To change some, add `--settings examples/core/settings.yaml`.
 

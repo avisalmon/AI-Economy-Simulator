@@ -7,6 +7,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationError, model_validator
 
+from economy.ledger import SECTORS
 from economy.settings import SETTINGS
 
 Path = tuple[str | int, ...]
@@ -45,6 +46,8 @@ def number(
     low: float, high: float | None = None, *, share: bool = False, whole: bool = False, above: bool = False
 ) -> BeforeValidator:
     limits = f"from {low:g} to {high:g}" if high is not None else f"{low:g} or more"
+    if share and (low, high) != (0, 1):
+        limits += f" ({low * 100:g}% to {high * 100:g}%)"
 
     def read(value: Any) -> float | int:
         if isinstance(value, dict):
@@ -61,8 +64,9 @@ def number(
         if above and value == low:
             raise ValueError(f"{value:g} is not allowed; it must be above {low:g}")
         if not low <= value <= (float("inf") if high is None else high) or value == float("inf"):
-            hint = f". Did you mean {value:g}%" if share and 1 < value <= 100 else ""
-            hint += (f" or {value / 10:g}?" if value < 10 else "?") if hint else ""
+            near = [(f"{value:g}%", value / 100), (f"{value / 10:g}", value / 10)] if share and value > 1 else []
+            allowed = [text for text, meant in near if low <= meant <= high]
+            hint = f". Did you mean {' or '.join(allowed)}?" if allowed else ""
             raise ValueError(f"{value:g} is not allowed; it must be {limits}{hint}")
         if whole and value != int(value):
             raise ValueError(f"{value:g} must be a whole number")
@@ -247,6 +251,10 @@ def _wrong_names(data: dict) -> Iterator[Problem]:
         missing = [p for p in professions if p not in part("groups", name, "people")]
         if missing and part("groups", name, "people"):
             yield ("groups", name, "people"), f"the number of people is missing for: {', '.join(missing)}"
+    for kind, names in (("professions", professions), ("products", products)):
+        for name in names:
+            if not name.strip() or name.strip().lower() in SECTORS:
+                yield (kind, name), f"{name!r} is empty, or a word that the model uses itself; choose another name"
     for name in products:
         yield from check(("products", name, "work"), professions, "profession")
         yield from check(("products", name, "materials"), products, "product")

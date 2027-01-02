@@ -93,7 +93,7 @@ NOT_YET: dict[str, str] = {
 def explain_unknown(name: str) -> str:
     if name in NOT_YET:
         return f"this setting {NOT_YET[name]}"
-    near = difflib.get_close_matches(name, SETTINGS, n=1)
+    near = difflib.get_close_matches(name.strip("<> ").lower().replace(" ", "_"), SETTINGS, n=1)
     return f"unknown setting {name!r}" + (f"; did you mean {near[0]}?" if near else "")
 
 

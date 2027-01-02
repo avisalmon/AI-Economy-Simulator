@@ -304,6 +304,10 @@ class TestTwoRulesForSavings:
         # A price that is only rounding: in a reviewer's economy 0 came out as 1e-15, and was accepted.
         (changed(CORE, ("products.X.work", {"A": 1e-13}), ("products.X.machines", 0), ("products.X.materials", {})),
          {}, "no positive price"),
+        # X in packs of 1,000: 1/1,000 of a pack is worth 5.8, and rounding would be seen in the results.
+        (changed(CORE, ("products.X.work", {"A": 300, "B": 100}), ("products.X.materials", {"Y": 100}),
+                 ("products.X.machines", 20000), ("products.X.normal", {"adult": 0.001, "child": 0.0005}),
+                 ("government.buys", {"X": 0.2, "Y": 200})), {}, "product X: one unit costs .* smaller units"),
         # The firm without cash is the reason. The search also meets impossible taxes, and the tax was blamed.
         (changed(CORE, ("products.X.first_margin", 0.08), ("products.Y.first_margin", 0.61),
                  ("government.taxes", {"wages": 0.05, "profits": 0.07, "purchases": 0, "income_from_assets": 0.22}),
@@ -311,16 +315,17 @@ class TestTwoRulesForSavings:
                  ("groups.everybody.children_in_total", 800), ("government.buys", {"X": 300, "Y": 200})),
          {"payout": 1, "cash_buffer": 0.5}, "firm that makes Y would have no cash"),
         # Starts in which the first month moves something.
-        (CORE, {"payout": 0.76}, "firm that makes Y has .* in cash and needs .* it would borrow every month"),
-        (CORE, {"cash_buffer": 0.94}, "payout, a higher cash_buffer"),
+        (CORE, {"payout": 0.76},
+         "With payout 0.76, cash_buffer 1 and first_margin 12%, .* Y keeps .* in cash and needs .* borrow every month"),
+        (CORE, {"cash_buffer": 0.94}, "Raise cash_buffer first"),
         (changed(CORE, ("products.Y.first_margin", 0.045)), {"lowest_margin": 0.05, "cash_buffer": 1.5},
-         "product Y: first_margin 0.045 is below lowest_margin, 0.05"),
+         "Y: first_margin 0.045 is below lowest_margin, 0.05.*Raise first_margin, or lower lowest_margin"),
         (changed(CORE, ("professions.A.beginner_wage", 3), ("professions.B.beginner_wage", 20)), {"cash_buffer": 1.5},
-         "profession A: the pay of a beginner, 3.00, is below wage_floor"),
+         "A: the pay of a beginner, 3.00, is below wage_floor.*Raise it to at least 5.00"),
     ],
     ids=["children", "government buys", "machines", "jobs outside firms", "not needed", "tax rate", "debt", "adverts",
          "tax just above", "no taxes", "a firm loses", "the bank loses", "low taxes", "no cash", "income support",
-         "nothing wanted", "product not bought", "price is rounding", "cash before tax",
+         "nothing wanted", "product not bought", "price is rounding", "large packs", "cash before tax",
          "payout", "buffer", "lowest margin", "wage floor"],
 )  # fmt: skip
 def test_a_start_that_cannot_exist_is_refused(world, settings, reason):
@@ -339,8 +344,11 @@ def test_a_start_that_cannot_exist_is_refused(world, settings, reason):
         # More people earn little, so the average is 10.7 and not 12.25.
         (changed(CORE, ("professions.A.beginner_wage", 4.5), ("professions.B.beginner_wage", 20),
                  ("groups.everybody.people", {"A": 600, "B": 400})), {"cash_buffer": 1.5}),
+        # People of the government count too. Among the workers of firms alone the average is higher.
+        (changed(CORE, ("professions.A.beginner_wage", 9), ("professions.B.beginner_wage", 20),
+                 ("government.jobs", {"A": 250, "B": 49})), {"cash_buffer": 1.5, "wage_floor": 0.6}),
     ],
-    ids=["payout", "buffer", "lowest margin", "wage floor", "wage floor by people"],
+    ids=["payout", "buffer", "lowest margin", "wage floor", "wage floor by people", "wage floor of all"],
 )  # fmt: skip
 def test_a_start_just_inside_the_limit_is_accepted(world, settings):
     assert start_of(world, **settings).price["X"] > 0

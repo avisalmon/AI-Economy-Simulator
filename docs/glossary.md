@@ -8,11 +8,14 @@ Words that the spec uses, in plain language. **All numbers in this project are i
 | Adaptability | How easily a person learns other work: from learning ability, education and age |
 | Adoption | How much of an industry already uses a driver such as AI |
 | Baseline, no change | The same economy, with the same luck, in which nothing was changed |
+| Bank's own capital | What the bank owns less what it owes. It takes the losses |
 | Beginner month | The work that a beginner does in a full month. A senior does two in the same time |
 | Benefit | Money from the government to a person who lost a job, for 12 months |
 | Cause / result | A cause can be set by the user, such as the work in a recipe. A result only comes out, such as unemployment |
 | Close to the edge | A family that starts with almost no savings and an income that hardly covers its needs |
 | Driver | Something from outside that affects the economy: AI, fashion, an earthquake |
+| Deposit | Money that the bank keeps for somebody, and owes them. In the model all money of households and firms is a deposit |
+| Dividends | The part of a profit that is paid to the owners |
 | Dose, ranking, noise, mirror | The four checks of REQ-111: more gives more; the order holds; it is more than luck; swapping names swaps the result |
 | Exchange rate | The price of foreign money. 1 at the start |
 | Extras | What a family spends beyond its needs |
@@ -34,4 +37,4 @@ Words that the spec uses, in plain language. **All numbers in this project are i
 | Turns | The value of a guess at which the conclusion changes sides |
 | Undetermined | The answer depends on a choice or a guess that we cannot decide. It is a result, and it says on which |
 | Usual | What people have got used to. It follows the real value over years |
-| Came in − went out = 0 | In every month all payments together add up to nothing, because each has a payer and a receiver. This is how we know that no money was lost or invented by mistake |
+| Came in − went out | For one group: how much money it gained in the month. It is 0 for each group only when nothing changes. For all groups together it is **always** 0, because each payment has a payer and a receiver. This is how we know that no money was lost or invented by mistake |

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from economy.ledger import REASONS, Ledger, LedgerError, average_cost, in_units, split
+from economy.ledger import REASONS, Ledger, LedgerError, average_cost, in_units, nearest, split
 
 MODEL = (Path(__file__).parents[1] / "docs" / "data_model.md").read_text(encoding="utf-8")
 HOUSE, X, Y, BANK, STATE = range(5)
@@ -38,7 +38,7 @@ def test_a_payment_moves_money_from_one_to_the_other(ledger):
         ("wages", X, HOUSE, -1, "below 0"),
         ("wages", X, HOUSE, 501, "only 0.0500"),
         ("purchases by households", HOUSE, X, 1001, "only 0.1000"),
-        ("materials", X, X, 501, "only 0.0500"),
+        ("materials", X, Y, 501, "only 0.0500"),
     ],
 )
 def test_the_ledger_refuses(ledger, reason, payer, receiver, amount, text):
@@ -51,7 +51,9 @@ def test_the_ledger_refuses(ledger, reason, payer, receiver, amount, text):
 def test_a_firm_may_sell_to_itself(ledger):
     ledger.pay("machines", Y, Y, 300)
     assert ledger.wallets[Y] == 300
-    assert ledger.entries[-1][1:] == ("machines", Y, Y, 300)
+    ledger.pay("machines", Y, Y, 301)  # more than it has: nothing leaves the wallet, so nothing is missing
+    assert ledger.wallets[Y] == 300
+    assert ledger.entries[-1][1:] == ("machines", Y, Y, 301)
 
 
 def test_bank_and_government_may_be_below_zero(ledger):
@@ -74,8 +76,12 @@ def test_loans(ledger):
     ledger.check()
     with pytest.raises(LedgerError, match="owes only"):
         ledger.repay(X, 71)
-    with pytest.raises(LedgerError, match="only"):
-        ledger.lend(X, 9000), ledger.repay(X, 9070), ledger.repay(Y, 1)
+    with pytest.raises(LedgerError, match="owes only 0.0000"):
+        ledger.repay(Y, 1)
+    ledger.lend(X, 500)
+    ledger.pay("wages", X, HOUSE, 1000)
+    with pytest.raises(LedgerError, match="has only 0.0030"):
+        ledger.repay(X, 400)
 
 
 def test_things_leave_at_average_cost(ledger):
@@ -102,6 +108,7 @@ def test_things_leave_at_average_cost(ledger):
 def test_the_value_of_a_part_is_rounded_to_the_nearest_unit():
     assert average_cost(5, 1, 3) == 2  # 1.67
     assert average_cost(4, 1, 3) == 1  # 1.33
+    assert average_cost(1, 1, 2) == 1  # a half goes up, as everywhere
     assert average_cost(5, 0, 0) == 0
 
 
@@ -124,7 +131,51 @@ def test_things_changed_behind_the_back_of_the_ledger_are_seen(ledger, part):
         ledger.check()
 
 
+def test_a_given_value_cannot_be_more_than_there_is(ledger):
+    with pytest.raises(LedgerError, match="value"):
+        ledger.take("worn", X, STOCK, 10, 251)
+    with pytest.raises(LedgerError, match="value"):
+        ledger.take("worn", X, STOCK, 100, 249)  # nothing would be left, and it would be worth something
+    assert ledger.take("worn", X, STOCK, 10, 30) == 30
+    assert ledger.things[X, STOCK] == [90, 220]
+    with pytest.raises(LedgerError, match="only 0.000"):
+        ledger.take("sold", Y, STOCK, 1)
+    assert (Y, STOCK) not in ledger.things
+
+
+@pytest.mark.parametrize("account", ["wallets", "loans", "debt"])
+def test_the_check_looks_at_everybody(ledger, account):
+    numbers = getattr(ledger, account)
+    for one, other in ((HOUSE, X), (X, Y), (Y, BANK), (BANK, STATE)):
+        numbers[one] += 1
+        numbers[other] -= 1
+        with pytest.raises(LedgerError, match="no payment explains"):
+            ledger.check()
+        numbers[one] -= 1
+        numbers[other] += 1
+    ledger.check()
+
+
+def test_the_check_after_a_check_still_sees_everything(ledger):
+    ledger.pay("wages", X, HOUSE, 10)
+    ledger.check()
+    ledger.pay("wages", X, HOUSE, 10)
+    ledger.put("made", Y, STOCK, 5, 5)
+    ledger.check()
+    ledger.things[X, STOCK][0] += 1
+    with pytest.raises(LedgerError, match="firm X"):
+        ledger.check()
+
+
+def test_the_lists_given_at_the_opening_stay_as_they_are():
+    wallets = [5, -5, 0]
+    members = [("households", ""), ("bank", ""), ("government", "")]
+    Ledger(members, wallets=wallets, loans=[0] * 3, debt=[0] * 3).pay("interest on deposits", 1, 0, 1)
+    assert wallets == [5, -5, 0]
+
+
 def test_rounding():
+    assert [nearest(n) for n in (0.5, 1.5, 2.5, -0.5, -2.5, 2.4999)] == [1, 2, 3, -1, -3, 2]
     assert in_units(1.00004) == 10000
     assert in_units(1.00006) == 10001
     assert in_units(0.0005, 1000) == 1

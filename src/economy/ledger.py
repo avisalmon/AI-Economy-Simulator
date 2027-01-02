@@ -36,6 +36,7 @@ REASONS: dict[str, Reason] = {
     "tax on wages": _reason("Tax on wages", (_H,), (_G,)),
     "unemployment benefit": _reason("Transfers to households", (_G,), (_H,)),
     "child allowance": _reason("Transfers to households", (_G,), (_H,)),
+    "income support": _reason("Transfers to households", (_G,), (_H,)),
     "interest on deposits": _reason("Interest on deposits", (_B,), (_H, _F)),
     "interest on government debt": _reason("Interest on government debt", (_G,), (_B,)),
     "interest on loans": _reason("Interest on loans", (_F,), (_B,)),

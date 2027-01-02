@@ -8,7 +8,7 @@ import pytest
 from economy import engine
 from economy.behaviour import bank_payout, firm_payout, loan_step
 from economy.engine import MonthStopped, open_state, run_month
-from economy.ledger import MONEY, THINGS, in_units
+from economy.ledger import MONEY, THINGS, in_units, nearest
 from economy.settings import Settings
 from economy.setup.description import economy_from_dict
 from economy.setup.start import calculate_start
@@ -31,6 +31,15 @@ def opened(world, chosen):
     economy, settings = economy_from_dict(world), Settings(chosen)
     start = calculate_start(economy, settings)
     return open_state(economy, settings, start), start
+
+
+# Only the steps that pay. What is planned, bought and who works stays as it is, so each payment can be tested alone.
+HELD = [step for step in engine.STEPS if step.number in (5, 6, 8, 10, 12)]
+HELD.insert(4, engine.Step(11, "the government", engine._government_borrows))
+
+
+def held(state):
+    return run_month(state, HELD)
 
 
 # docs/core.md, section 4: households, firms, bank, government
@@ -135,9 +144,10 @@ def test_nothing_moves(world, chosen):
     assert month.things_moved and all(abs(n) <= 0.005 * THINGS for n in month.things_moved.values())
     assert month.nothing_moved
     purchases = sum(why == "sold" for why, *_ in month.things)
-    purchases += sum(each for p in world["products"].values() for each in p["materials"].values())
-    dearest = max(state.price.values()) * MONEY
-    assert month.limit == pytest.approx(0.0005 * purchases * dearest + 0.5 * len(month.entries))
+    materials = sum(each * state.price[h] for p in world["products"].values() for h, each in p["materials"].items())
+    materials *= 2 + state.settings["spare"]  # each at its own price: the dearest one would hide a real move
+    in_money = 0.0005 * (purchases * max(state.price.values()) + materials) * MONEY
+    assert month.limit == pytest.approx(in_money + 0.5 * len(month.entries))
 
 
 @pytest.mark.parametrize(("world", "chosen"), [*WORLDS, *OTHER_SETTINGS], ids=ALL_NAMES)
@@ -173,7 +183,7 @@ def test_things_balance_over_all_firms():
         sold = sum(n for why, _, _, n, _ in lines if why == "sold")
         bought = sum(n for why, _, _, n, _ in lines if why == "bought")
         used = sum(n for why, _, _, n, _ in lines if why == "used")
-        to_people = state.household_buys[g] + state.government_buys[g]
+        to_people = state.household_needs[g] + state.household_extras[g] + state.government_buys[g]
         assert sold == to_people + bought
         recipe = sum(
             p["materials"].get(g, 0) * sum(n for why, o, i, n, _ in month.things if why == "made" and i == ("stock", h))
@@ -230,7 +240,7 @@ def test_too_little_money_names_the_step():
     state.ledger.wallets[firm] -= take
     state.ledger.wallets[state.bank] += take
     with pytest.raises(MonthStopped, match="month 1, step 6.*firm X.*no rule for this yet; your file is not wrong"):
-        run_month(state)
+        held(state)
 
 
 def test_months_follow_each_other():
@@ -275,12 +285,12 @@ class TestPayouts:
 def test_rules_of_step_10_away_from_rest():
     """The engine uses them: more cash, a loan above normal, and a loss of an earlier month."""
     state, _ = opened(THREE, {})
-    quiet = run_month(opened(THREE, {})[0]).payments
+    quiet = held(opened(THREE, {})[0]).payments
     firm, book = state.firms["Z"], state.ledger
     book.lend(firm, 100 * MONEY)
     state.losses[firm] = 50 * MONEY
     loan = -book.loans[firm]
-    month = run_month(state)
+    month = held(state)
     tax = state.tax_rates["profits"]
     interest = 100 * MONEY * (0.01 - 0.04) / 12  # on the new cash, less on the new loan
     saved = quiet["tax on profits", "Z", "government"] - month.payments["tax on profits", "Z", "government"]
@@ -305,8 +315,9 @@ def pushed(world=THREE):
     machine = ("machines", world["machines_are_made_of"])
     firm = state.firms["X"]
     book.take("worn", firm, machine, book.things[firm, machine][0] // 4)
+    state.machines_wanted[firm] = nearest(book.things[firm, machine][0] * 0.005)
     state.price["Z"] *= 0.7
-    state.household_buys["Z"] -= 5 * THINGS
+    state.household_extras["Z"] -= 5 * THINGS
     state.price[machine[1]] *= 1.1
     book.lend(state.firms["Y"], 300 * MONEY)
     return state
@@ -317,7 +328,7 @@ def test_a_firm_gains_its_profit_less_tax_and_payout(make):
     """Calculated in a second way, from everything the firm has: the wear and the cost of sales are in it."""
     state = make()
     before = {g: wealth(state, firm) for g, firm in state.firms.items()}
-    month = run_month(state)
+    month = held(state)
     for g, firm in state.firms.items():
         tax = month.payments["tax on profits", g, "government"]
         payout = month.payments["dividends", g, "households"]
@@ -328,13 +339,13 @@ def test_a_firm_gains_its_profit_less_tax_and_payout(make):
 
 def test_a_pushed_month():
     state = pushed()
-    quiet = run_month(opened(THREE, {})[0])
+    quiet = held(opened(THREE, {})[0])
     firm, book = state.firms, state.ledger
     debt = book.debt[state.bank]
     stock = book.things[firm["Z"], ("stock", "Z")][0]
     machines = book.things[firm["X"], ("machines", "Y")][0]
     capital = state.bank_capital
-    month = run_month(state)
+    month = held(state)
     assert state.losses[firm["Z"]] > 0
     assert month.payments["tax on profits", "Z", "government"] == 0
     assert month.moves["government debt"] == book.debt[state.bank] - debt > 0
@@ -356,7 +367,7 @@ def test_a_pushed_month():
 
 def test_income_from_assets_waits_for_next_month():
     state = pushed()
-    month = run_month(state)
+    month = held(state)
     people = [n for (why, by, to), n in month.payments.items() if why in ("dividends", "interest on deposits")
               and to == "households"]  # fmt: skip
     assert state.asset_income_last_month == sum(people) - sum(
@@ -370,7 +381,7 @@ def test_missing_machines_cost_their_price():
     firm, book = state.firms["X"], state.ledger
     book.lend(firm, 90_000 * MONEY)
     machines = book.things[firm, ("machines", "Y")][0]
-    month = run_month(state)
+    month = held(state)
     paid = month.payments["dividends", "X", "households"]
     missing = state.expected_demand["X"] * THREE["products"]["X"]["machines"] - machines / THINGS
     costs = month.payments["wages", "X", "households"]
@@ -405,15 +416,15 @@ def test_losses_of_the_bank():
     state, _ = opened(THREE, {})
     bank, capital = state.bank, state.bank_capital
     state.jobs[bank]["C"] += 20
-    run_month(state)
+    held(state)
     first = state.losses[bank]
     assert first > 0 and state.bank_capital == capital - first
-    run_month(state)
+    held(state)
     assert state.losses[bank] > 1.9 * first
     assert state.bank_capital == capital - state.losses[bank]
     state.jobs[bank]["C"] -= 20
     kept = state.losses[bank]
-    month = run_month(state)
+    month = held(state)
     assert month.payments["tax on profits", "bank", "government"] == 0
     assert 0 < state.losses[bank] < kept
 
@@ -424,7 +435,7 @@ def test_every_firm_in_a_pushed_month_follows_what_it_had():
     state.price["X"] *= 1.2
     had = {g: (-book.loans[f], *book.things[f, machine], book.wallets[f]) for g, f in state.firms.items()}
     people = book.wallets[state.households]
-    month = run_month(state)
+    month = held(state)
     assert month.payments["child allowance", "government", "households"] == child
     assert month.moves["money of households"] == book.wallets[state.households] - people
     for g, f in state.firms.items():
@@ -450,7 +461,7 @@ def test_the_goal_of_the_bank_follows_the_loans_after_this_month():
     book.pay("interest on loans", firm, state.bank, 1000 * MONEY)
     state.bank_capital += 1000 * MONEY
     capital = state.bank_capital
-    month = run_month(state)
+    month = held(state)
     profit = sum(n for (_, _, to), n in month.payments.items() if to == "bank")
     profit -= sum(n for (why, by, _), n in month.payments.items() if by == "bank" and why != "dividends")
     spare = capital - 0.12 * book.loans[state.bank]
@@ -461,7 +472,7 @@ def test_a_government_that_spends_less_repays_debt():
     state, _ = opened(THREE, {})
     debt = state.ledger.debt[state.bank]
     state.government_buys = dict.fromkeys(state.government_buys, 0)
-    month = run_month(state)
+    month = held(state)
     assert state.ledger.debt[state.bank] < debt
     assert state.ledger.wallets[state.government] == 0
     assert [step for step, why, *_ in month.entries if why.startswith("government debt")] == [11]
@@ -473,7 +484,7 @@ def test_a_firm_repays_no_more_than_it_has():
     book.loans[firm] -= 300_000 * MONEY
     book.loans[state.bank] += 300_000 * MONEY
     state.bank_capital += 300_000 * MONEY
-    month = run_month(state)
+    month = held(state)
     assert book.wallets[firm] == 0
     repaid = [n for _, why, by, _, n in month.entries if (why, by) == ("loan repaid", firm)]
     assert 0 < repaid[0] < 300_000 * MONEY / 24
@@ -520,9 +531,9 @@ def test_a_change_of_old_entries_stops_the_run(monkeypatch):
 
 def test_things_that_move_are_not_nothing():
     state, _ = opened(CORE, {})
-    state.household_buys["X"] -= 50  # 0.05 units: 0.29 money
-    assert not run_month(state).nothing_moved
-    quiet = run_month(opened(CORE, {})[0])
+    state.household_extras["X"] -= 50  # 0.05 units: 0.29 money
+    assert not held(state).nothing_moved
+    quiet = held(opened(CORE, {})[0])
     assert quiet.things_limit <= 0.02 * THINGS
     assert quiet.nothing_moved
     assert not replace(quiet, things_moved=quiet.things_moved | {"stock of X, firm X": -50}).nothing_moved

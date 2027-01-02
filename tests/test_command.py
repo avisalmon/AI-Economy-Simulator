@@ -44,7 +44,7 @@ def test_shows_one_month(tmp_path):
     result = run("show-month", EXAMPLE, folder=tmp_path)
     assert result.returncode == 0, result.stderr
     text = result.stdout.decode("ascii")
-    for part in ("-12,750.0", "2,822.9", "-1,296.2", "962.8", "not a forecast", "Nothing moved"):
+    for part in ("-12,750.0", "2,822.9", "-1,296.2", "962.8", "not a forecast", "Nothing moved", "7.125"):
         assert part in text
     bad = tmp_path / "bad.yaml"
     bad.write_text("format: 1\n", encoding="utf-8")

@@ -45,7 +45,7 @@ What exists so far calculates the start of a small, invented economy and prints 
 .\env\Scripts\python.exe -m economy show-month examples/core/economy.yaml
 ```
 
-On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line. Some economies are refused because they cannot stand still; the message says why, and what may help.
+On Linux or macOS use `env/bin/python`. `show-month` runs one month, in which nothing moves: that is the test that the economy can stand still. Copy the example file, change a number and run it again. A wrong file is refused, with the line. Some economies are refused because they cannot stand still; the message says why, and what may help.
 
 Speeds and strengths of the rules are [settings](docs/spec.md#114-settings). To change some, add `--settings examples/core/settings.yaml`.
 

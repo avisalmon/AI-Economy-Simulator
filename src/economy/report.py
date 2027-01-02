@@ -3,7 +3,7 @@
 from dataclasses import asdict
 from typing import Any
 
-from economy.engine import Month
+from economy.engine import HARDSHIP, Month
 from economy.ledger import MONEY, SECTORS, THINGS
 from economy.settings import SETTINGS, Settings
 from economy.setup.description import Economy
@@ -21,6 +21,11 @@ _SETTINGS_USED = {
 
 
 _SETTINGS_ONLY_CHECKED = {"advert_cap", "income_support_line", "lowest_margin", "wage_floor"}
+_SETTINGS_OF_THE_MONTH = _SETTINGS_USED | _SETTINGS_ONLY_CHECKED | {
+    "habit", "hold", "wage_speed", "smoothing", "wage_limit", "quit_floor", "max_share", "room", "shortage_step",
+    "surplus_step", "fade", "press", "demand_speed", "stock_correction", "growth_limit", "build_speed", "repair_speed",
+    "debt_service_limit", "debt_strength", "tax_speed",
+}  # fmt: skip
 
 
 def not_used_yet() -> set[str]:
@@ -207,24 +212,53 @@ def month_report(settings: Settings, month: Month) -> str:
         f"  Largest difference in things: {thing / THINGS:.3f} units ({name}). "
         f"Up to {month.things_limit / THINGS:.3f} is rounding."
     )
+    facts = month.facts
+    columns = ("planned", "made", "wanted", "sold", "in stock")
     parts.append(
-        "Held still for now\n  Jobs, pay, prices, plans and what is bought are those of the start. "
-        "The rules that move them come next."
+        "What firms decided and what happened, units\n"
+        "Wanted is what everybody would buy and could pay for. What is not delivered is missing from sold.\n\n"
+        + table(
+            ["", *columns, "price", "borrowed, money"],
+            [
+                [g, *(f"{facts[what][g]:,.2f}" for what in columns), f"{price:.4f}", f"{facts['borrowed'][g]:,.1f}"]
+                for g, price in facts["price"].items()
+            ],
+        )
     )
-    parts.append("Settings\n" + _settings(settings, "not used yet; its rule comes in a later version"))
+    columns = ("leave", "dismissed", "hired", "out of work")
+    parts.append(
+        "Work, people\nPay is that of a beginner for one month.\n\n"
+        + table(
+            ["", *columns, "pay"],
+            [
+                [p, *(f"{facts[what][p]:,.3f}" for what in columns), f"{pay:.4f}"]
+                for p, pay in facts["pay"].items()
+            ],
+        )
+    )
+    missing, hardship = facts["needs"]["missing"], facts["needs"]["hardship"]
+    if missing < 5e-6:
+        needs = "All needs were paid for and delivered."
+    elif hardship:
+        needs = f"{missing:.1%} of the needs were missing. That counts as hardship (more than {HARDSHIP:.0%})."
+    else:
+        needs = f"{missing:.1%} of the needs were missing. Up to {HARDSHIP:.0%} does not count as hardship."
+    parts.append("The needs of households\n  " + needs)
+    later = "not used yet; its rule comes in a later version"
+    parts.append("Settings\n" + _settings(settings, later, _SETTINGS_OF_THE_MONTH))
     return "\n\n".join(parts) + "\n"
 
 
-def _settings(settings: Settings, unused: str) -> str:
-    return "\n".join(_setting(*one, unused) for one in settings.chosen.items()) or "  all at the first values"
+def _settings(settings: Settings, unused: str, used: set[str] = _SETTINGS_USED) -> str:
+    return "\n".join(_setting(*one, unused, used) for one in settings.chosen.items()) or "  all at the first values"
 
 
 def _money(value: float) -> str:
     return f"{0.0 if abs(value) < 0.05 else value:,.1f}"
 
 
-def _setting(name: str, value: float, unused: str) -> str:
-    if name in _SETTINGS_USED:
+def _setting(name: str, value: float, unused: str, used: set[str]) -> str:
+    if name in used:
         role = "used"
     else:
         role = "only checked at the start" if name in _SETTINGS_ONLY_CHECKED else unused

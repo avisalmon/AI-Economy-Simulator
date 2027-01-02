@@ -235,5 +235,6 @@ def test_names_of_the_rows_are_those_of_the_core_example():
     core = (Path(__file__).parents[1] / "docs" / "core.md").read_text(encoding="utf-8")
     section = core[core.index("## 4. A month") : core.index("## 5. ")]
     printed = [line.split("|")[1].strip().lower() for line in section.splitlines() if line.startswith("| ")][1:-1]
-    ours = [key for key, reason in REASONS.items() if reason.is_payment and key not in ("materials", "machines")]
+    hidden = ("materials", "machines", "income support")  # between firms, or not needed in the core
+    ours = [key for key, reason in REASONS.items() if reason.is_payment and key not in hidden]
     assert ours == printed

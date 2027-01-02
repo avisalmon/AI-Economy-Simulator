@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from economy.behaviour import SPARE_PAID, extras_when_savings_follow_surplus
+from economy.behaviour import SPARE_PAID, applicants_found, extras_when_savings_follow_surplus
 from economy.ledger import THINGS
 from economy.settings import Settings
 from economy.setup.description import Economy
@@ -384,13 +384,10 @@ def adverts_needed(leavers: float, looking: float, match_chance: float) -> float
     if leavers >= match_chance * looking:
         raise StartRefused(f"{leavers:g} people leave each month, and at most {match_chance * looking:g} can be hired")
 
-    def hired(adverts: float) -> float:
-        return adverts * -math.expm1(-match_chance * looking / adverts)
-
     low = high = leavers
-    while hired(high) < leavers:
+    while applicants_found(high, looking, match_chance) < leavers:
         high *= 2
     for _ in range(100):
         middle = (low + high) / 2
-        low, high = (middle, high) if hired(middle) < leavers else (low, middle)
+        low, high = (middle, high) if applicants_found(middle, looking, match_chance) < leavers else (low, middle)
     return high

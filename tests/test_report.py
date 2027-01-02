@@ -131,7 +131,7 @@ def test_every_chosen_setting_is_named_with_its_value(report):
 
 
 def test_each_cell_of_the_month_stands_under_its_title():
-    economy, settings = economy_from_dict(THREE), Settings({"room": 0.1})
+    economy, settings = economy_from_dict(THREE), Settings({"room": 0.1, "patience": 7})
     month = run_month(open_state(economy, settings, calculate_start(economy, settings)))
     text = month_report(settings, month)
     tables = [part.splitlines() for part in text.split("\n\n")]
@@ -154,7 +154,7 @@ def test_each_cell_of_the_month_stands_under_its_title():
     between = {key: n for key, n in month.payments.items() if key[0] in ("materials", "machines")}
     wanted = [[*key, f"{n / MONEY:,.1f}"] for key, n in between.items()]
     assert [cells(line) for line in firms[2:]] == wanted
-    assert "room 0.1: not used yet; its rule comes in a later version" in text
+    assert "room 0.1: used" in text and "patience 7: not used yet; its rule comes in a later version" in text
     amount, where = month.largest_move
     assert f"{amount / MONEY:.4f} ({where}). Up to {month.limit / MONEY:.4f} is rounding" in text
 
@@ -175,7 +175,7 @@ def test_a_month_that_moves_says_so():
 def test_a_later_month_in_which_groups_gain_and_lose():
     economy, settings = economy_from_dict(THREE), Settings()
     state = open_state(economy, settings, calculate_start(economy, settings))
-    state.price["Z"] *= 0.7
+    state.going_wage["A"] *= 1.05
     run_month(state)
     month = run_month(state)
     text = month_report(settings, month)
@@ -183,7 +183,39 @@ def test_a_later_month_in_which_groups_gain_and_lose():
     assert f"Compared: {len(month.moves)} amounts of money and debt, and {len(month.things_moved)} amounts" in text
     totals = [sum(row[s] for row in month.flows.values()) for s in SECTORS]
     line = next(line for line in text.splitlines() if "change in money" in line)
-    assert line.split()[3:] == [*(f"{n / MONEY:,.1f}" for n in totals), "0.0"]
+    assert line.split()[3:] == [*(f"{0.0 if abs(n) < 500 else n / MONEY:,.1f}" for n in totals), "0.0"]
     assert any(abs(n) > MONEY for n in totals)
     small = {"wages": {"households": 20_000, "firms": -20_000, "bank": 0, "government": 0}}
     assert " 2.0 " in month_report(settings, replace(month, flows=month.flows | small))
+
+
+def test_the_decisions_stand_under_their_titles():
+    economy, settings = economy_from_dict(THREE), Settings()
+    state = open_state(economy, settings, calculate_start(economy, settings))
+    state.demand["X"] *= 1.1
+    state.going_wage["C"] *= 1.05
+    state.jobs[state.firms["Y"]]["B"] *= 1.2
+    state.ledger.things[state.firms["Z"], ("stock", "Z")][0] = 0
+    month = run_month(state)
+    text = month_report(settings, month)
+
+    def rows(title, names):
+        lines = text[text.index(title) :].split("\n\n")[1].splitlines()
+        return {line.split()[0]: line.split()[1:] for line in lines if line.split()[0] in names}
+
+    facts = month.facts
+    firms = rows("What firms decided", ["X", "Y", "Z"])
+    for g in ("X", "Y", "Z"):
+        shown = [facts[what][g] for what in ("planned", "made", "wanted", "sold", "in stock")]
+        assert firms[g] == [*(f"{n:,.2f}" for n in shown), f"{facts['price'][g]:.4f}", f"{facts['borrowed'][g]:,.1f}"]
+    assert len({*firms["X"]}) >= 5
+    people = rows("Work", ["A", "B", "C"])
+    for p in ("A", "B", "C"):
+        shown = [facts[what][p] for what in ("leave", "dismissed", "hired", "out of work")]
+        assert people[p] == [*(f"{n:,.3f}" for n in shown), f"{facts['pay'][p]:.4f}"]
+    assert facts["dismissed"]["B"] > 0
+    assert "All needs were paid for and delivered." in text
+    short = replace(month, facts=facts | {"needs": {"missing": 0.083, "hardship": 1}})
+    assert "8.3% of the needs were missing. That counts as hardship (more than 5%)." in month_report(settings, short)
+    little = replace(month, facts=facts | {"needs": {"missing": 0.021, "hardship": 0}})
+    assert "2.1% of the needs were missing. Up to 5% does not count as hardship." in month_report(settings, little)

@@ -27,3 +27,4 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_files.py" = ["E501"]   # a table of wrong files, one in each line
+"tests/second_month.py" = ["E", "F", "B", "UP"]   # somebody else's program, kept as it was written

@@ -452,3 +452,31 @@ The corrected screens were not reviewed again.
 - The table of new products was not run again with averages and ranges.
 
 **The corrected rules, numbers and screens were not reviewed again.**
+
+## Are these the right epics? Three reviewers
+
+2027-01-02. Three AI reviewers were asked one question about the first list of ten epics. They are not people. All three said: right, with changes.
+
+| Reviewer | Score |
+|---|---|
+| The goal and the user | 8 |
+| Economics | 7 |
+| Building and delivery | 8 |
+
+| What they found | Who | What was done |
+|---|---|---|
+| Epic 7, AI as a change, is too big | 3 of 3 | Split: AI across many industries (7), and trade with AI from abroad (9) |
+| **No epic repairs the history test, and until then jobs stay undetermined** for every change that saves 1% or more of all work a year | Economics | The repair is a part of epic 4. Settings chosen because they pass are judged by other facts |
+| Firms that answer to pay could turn the jobs answer around and came too late | Economics | Tried in epic 4 |
+| Checks with other rules, and with loops switched off, had no place | Economics | Epic 4, and epic 7 |
+| Testing the guesses should come before help | The goal. *Economics and building would keep the order* | Moved before help, because a repair would change the results about help |
+| New products should come before trade | The goal. *Economics and building would keep trade first* | Moved before trade |
+| Real data should not come before loans, caution and pensions | Economics, and the goal for births and pensions | A new epic 10 |
+| Nothing shows who gets stuck, or who receives the saving | The goal | REQ-231, 232 |
+| Running many simulations, and installing the tool, belong to nobody | Building | REQ-233, 247 |
+| The three words for a difference stood in epic 3 and were needed in epic 2; inequality was in no epic | Building | REQ-217 moved; REQ-234 |
+| Epic 1 is really two | Building | Kept as one epic, built in two halves |
+
+**Least sure, two of three:** the real economy. It may turn out to be two epics, one for filling in the numbers and one for comparing with past years.
+
+The new list, and the requirements of epics 4 and 5, were not reviewed again.

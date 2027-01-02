@@ -40,7 +40,10 @@
 | One list of what the first version contains (spec, 1.10a) | DONE |
 | Entering data by a program: how products are made to fit, and a trial with real sources | TODO; not in the first version |
 | New products: run the table again with averages and ranges | TODO, before any conclusion |
-| Limits and sources for the facts of REQ-78; formulas for REQ-87 and 99 | TODO, not in the first version |
+| Limits and sources for the facts of REQ-78, and the formula for REQ-87 | TODO, before epic 4 (spec, 0a) |
+| What stands in the place of a loop that is switched off (REQ-99) | TODO, before epic 7 |
+| The list of epics (spec, 0a), with three reviewers | DONE, adopted by the owner |
+| Requirements of epics 1 to 5 (spec, 0a) | DONE as a draft, waiting for the owner's review |
 | Screens: the handle visible at once on a laptop, a list of values in the policy form, who owns the profits, a typical and a worst family, an answer to "will AI do ...?" | TODO |
 | A table for a screen reader behind each picture | TODO |
 | Test with five people (1.13) | TODO, when there is something to click |

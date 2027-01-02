@@ -781,7 +781,7 @@ there after a small push.
 1. **Normal movement.** People leave jobs and find new ones every month, also in calm times.
 2. **A level to compare with, and patience.** Wages move slowly when smooth tightness (open jobs / (open jobs + people looking)) differs from what people are used to, and the margin when stock differs from the wanted stock.
 3. **Firms that expect empty places.** They advertise more jobs than they need to fill. Otherwise they are always short of goods, and the margin climbs by itself.
-4. **Slow buying of machines.** A firm closes only about 1% of the gap each month. At 4% and above, a small rise in sales brought a flood of orders for machines, which raised sales again, and the test went into long swings.
+4. **Slow buying of machines.** A firm closes about 2% of the gap each month. Slower, and it cannot follow an economy that grows; at 4% and above, a small rise in sales brought a flood of orders for machines, which raised sales again, and the test went into long swings.
 5. **No trapped money** in firms or in the bank.
 6. **One anchor for prices.** The government's debt goal. It is a fixed amount of money. It stops prices from sliding forever, but does not bring them back to the old level. Bringing them back would be an initiative of the government, and that is off (spec, section 0).
 

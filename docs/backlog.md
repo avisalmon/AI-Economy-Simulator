@@ -14,8 +14,9 @@
 | Input model: adoption, AI as an import, exports and an exchange rate tried in a small program | DONE, once; not reviewed |
 | Input model: try groups, public services, the library and several drivers | TODO |
 | The big round: ten reviewers, also of the open questions ([reviews](reviews.md)) | DONE |
+| The history test, and poor families when people are replaced | DONE, not reviewed |
 | The corrections of the big review, adopted by the owner | DONE, not reviewed |
-| Open work: questions Q14 to Q27 of the spec | TODO |
+| Open work: the questions in section 2 of the spec | TODO |
 | The owner's own review of the whole spec | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
@@ -30,7 +31,7 @@
 | New products that need updated skills (REQ-114): rules written, tried, reviewed and corrected ([extensions](extensions.md)) | DONE, adopted by the owner |
 | Policies compared with doing nothing (REQ-115 to 117): reskilling and giving the same money, tried with and without a new product, reviewed and corrected | DONE, adopted by the owner |
 | Two corrections in the approved core (REQ-44, 47), and its tables run again | DONE, adopted by the owner |
-| Explain the second bad time of the poor, 8 years after half of the machines is destroyed | TODO |
+| Explain the second bad time of the poor after half of the machines is destroyed | DONE: mostly because nobody is replaced in the core |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | Epics and first sprint planned, approved | TODO |
 

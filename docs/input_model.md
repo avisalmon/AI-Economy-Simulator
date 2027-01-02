@@ -433,27 +433,28 @@ A throwaway program, not in the repo. **The corrected rules and these numbers we
 
 | Price of AI, as a share of the work it saves | Jobs, year 3 / 10 / 20, points: *spending lags* | The same: *spending keeps up* | What an average family can buy, year 10 / 20: lags | keeps up |
 |---|---|---|---|---|
-| 0, free | −6 / −4 / −3 | −3 / 0 / +2 | +23 / +25% | +27 / +37% |
-| 0.25 | −7 / −8 / 0 | −3 / −3 / +2 | −5 / +3% | +8 / +19% |
-| 0.5 | −8 / 0 / +1 | −6 / −1 / +1 | −8 / −1% | −3 / +6% |
-| 0.75 | −7 / +2 / +2 | −7 / +1 / 0 | −3 / −1% | 0 / +1% |
-| First 1.4, falls to 0.3 in 10 years | −2 / −8 / +1 | −2 / −8 / +1 | −7 / +3% | −3 / +13% |
-| First 0.3, rises to 1.4 | −9 / −1 / +2 | −7 / 0 / +2 | −6 / 0% | −4 / 0% |
+| 0, free | −5 / −3 / −2 | −3 / +2 / +2 | +24 / +27% | +29 / +40% |
+| 0.25 | −6 / −3 / +1 | −3 / +1 / +3 | +2 / +4% | +12 / +22% |
+| 0.5 | −7 / +2 / +2 | −5 / +2 / +2 | −5 / 0% | 0 / +7% |
+| 0.75 | −7 / +3 / +2 | −7 / +1 / +1 | −2 / −1% | 0 / +2% |
+| First 1.4, falls to 0.3 in 10 years | −2 / −3 / +2 | −2 / −1 / +2 | +1 / +7% | +7 / +16% |
+| First 0.3, rises to 1.4 | −9 / 0 / +2 | −6 / +1 / +2 | −6 / 0% | −5 / +1% |
 
 | Price 0.5, and | Jobs, year 10 / 20: lags | keeps up |
 |---|---|---|
-| a slow exchange rate (0.01) | −8 / 0 | −7 / +1 |
-| a fast one (0.1) | +2 / +2 | +1 / +1 |
-| AI makes X cheaper abroad too, by 15% | +1 / +2 | +1 / +1 |
-| buyers abroad react twice as strongly (4) | −2 / 0 | −2 / +1 |
-| imports of fixed money, not units | −1 / −1 | (always so) |
+| a slow exchange rate (0.01) | −7 / +1 | −6 / +1 |
+| a fast one (0.1) | +3 / +2 | +3 / +2 |
+| AI makes X cheaper abroad too, by 15% | +3 / +3 | +2 / +2 |
+| buyers abroad react twice as strongly (4) | +1 / +1 | +2 / +2 |
+| imports of fixed money, not units | 0 / 0 | (always so) |
 
 What it says, for this invented economy:
 
-- **Fewer people have a job in year 3 in every row,** and families of A+A did worst in nearly all of them. That is the part that holds.
+- **Fewer people have a job in year 3 in every row,** and families of A+A did worst. That is the part that holds.
 - **Year 10 is undetermined** when AI has to be paid for: the speed of the exchange rate decides its sign.
 - Jobs are back after 20 years in nearly all rows with paid AI. **This is arithmetic, not a finding:** who pays for imports must work for exports. Whether families live better is the question to ask, and it depends on the price of AI and on the set of choices.
-- Free AI leaves fewer jobs when spending lags, and none fewer when it keeps up.
+- Free AI leaves fewer jobs when spending lags, and not when it keeps up.
+- **Expensive AI hurts the poor:** when its price rises from 0.3 to 1.4, hardship among poor families was 16 and 12 points higher over ten years, because foreign money and with it imports became dearer.
 
 **What the big review corrected here:** those who gain most join first, but were counted with the average gain; a saving stayed in the margin after AI was no longer used; AI was missing from a firm's costs; the price abroad stayed when AI makes things cheaper everywhere; the exchange rate could run away. The conclusion of the first test, "AI that has to be paid for brings jobs back", is withdrawn.
 

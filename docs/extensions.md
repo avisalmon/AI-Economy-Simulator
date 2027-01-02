@@ -53,34 +53,36 @@ Nobody has all the skills of C at the start, in both cases. Near only means that
 
 ## 3. What we found
 
-X needs 40% less work of A over 5 years. The new product takes a fifth of the extras. All numbers: compared with **no change at all**, in both sets of choices (spec, REQ-130). In these runs **nobody is replaced**.
+X needs 40% less work of A over 5 years. The new product takes a fifth of the extras. All numbers: compared with **no change at all**, in both sets of choices (spec, REQ-130). **People are replaced** by young adults when they reach the end of working life (REQ-129).
 
-| | Jobs, year 10 / 20, points: *spending lags* | *spending keeps up* | Poor families in hardship, 10 years, points: lags ; keeps up |
+| | Jobs, year 10 / 20, points: *spending lags* | *spending keeps up* | The new product in year 10, made / wanted: lags ; keeps up |
 |---|---|---|---|
-| **No new product** | −4.4 / −3.1 | +0.4 / +2.3 | −2 ; −2 |
-| with reskilling | −4.2 / −2.9 | +0.7 / +1.7 | −3 ; −4 |
-| **No new product, but people spend that much more** | −0.1 / +1.9 | +1.8 / +4.0 | −3 ; −1 |
-| **New product, near skills,** `<NEW MONEY>` 0 | −6.7 / −3.5 | −2.0 / +1.0 | −2 ; −1 |
-| `<NEW MONEY>` 0.5 | −3.4 / −0.8 | +2.8 / +2.5 | −2 ; −1 |
-| `<NEW MONEY>` 1 | +0.2 / +1.3 | +3.5 / +4.0 | −3 ; −2 |
-| 1, with reskilling | +0.3 / +1.0 | +3.1 / +3.2 | −5 ; −4 |
-| **New product, far skills,** `<NEW MONEY>` 1 | −4.0 / −2.4, never made | +0.5 / +2.4, never made | −2 ; −2 |
-| with reskilling | −0.5 / +1.0 | +0.7 / +2.2, **never made** | −4 ; −4 |
-| with reskilling half as good | −4.4 / −2.2, never made | +0.1 / +2.0, never made | −2 ; −3 |
-| with the same money | −4.2 / −2.1, never made | +0.7 / +2.4, never made | −5 ; −3 |
+| **No new product** | −3.1 / −2.8 | +2.3 / +2.1 | |
+| with reskilling | −3.0 / −2.7 | +1.5 / +1.8 | |
+| **No new product, but people spend that much more** | +2.4 / +1.5 | +2.7 / +3.6 | |
+| **New product, near skills,** `<NEW MONEY>` 0 | −7.3 / −2.0 | −2.6 / +0.9 | 223/226 ; 243/241 |
+| `<NEW MONEY>` 0.5 | −3.4 / +0.2 | +3.0 / +2.1 | 222/223 ; 243/250 |
+| `<NEW MONEY>` 1 | +1.4 / +1.8 | +3.6 / +3.8 | 222/223 ; 228/250 |
+| 1, with reskilling | +0.6 / +1.0 | +2.8 / +3.3 | 222/225 ; 222/235 |
+| **New product, far skills,** `<NEW MONEY>` 1 | +0.5 / +1.4 | +3.6 / +3.6 | 204/208 ; 205/236 |
+| with reskilling | +0.9 / +0.8 | +2.5 / +3.2 | 213/218 ; 209/234 |
+| with the same money | +0.7 / +1.2 | +3.7 / +3.6 | 202/207 ; 203/237 |
+
+**The same, when nobody is replaced** (only people without a job can learn): the product with far skills was **never made** without reskilling, in both sets. With reskilling it was made in few runs when spending lags (31 of 184 wanted, on average), and never when it keeps up.
 
 ### What it says
 
-- **Holds in both sets:** a new product that only replaces other spending gives fewer jobs in year 10 than no new product. More spending gives more jobs, also without a new product.
-- **When spending keeps up by itself, no new product is needed for the jobs to return.** So "new products will save the jobs" is not what this model says. What a new product changes is who works, and in what.
-- **Far skills are a real barrier.** In most runs the new product was wanted for years and never made. With *spending lags*, good reskilling opened the way. With *spending keeps up* it did not, for a reason we had not seen: **in the core only people without a job learn a new profession,** and there nearly everybody has one. Young adults who choose it would do it, so this test has to be repeated with people replaced (REQ-129) before anything is said about reskilling for new work.
-- Reskilling helped the poor families in every row, and the same money in most. Which of the two helps more is undetermined.
+- **Holds in both sets:** a new product that only replaces other spending gives fewer jobs in year 10 than no new product.
+- **Extra spending gives more jobs, also without a new product.** When spending keeps up by itself, no new product is needed for the jobs to return.
+- **Who learns the new work? Mostly the young.** With young adults, who choose a profession, the product with far skills is made, without any policy. An earlier version of this page said that reskilling decides whether far skills are used at all. **That is withdrawn:** it came from a model in which nobody is ever young.
+- So here reskilling adds little to the number of jobs after 10 years. It helps in the first years ([core example](core.md)).
 
 ## 4. What is weak
 
 - `<NEW MONEY>` is a pure guess. It is always shown from 0 to 1.
-- How well reskilling works is a guess, and there is a threshold in it. It is always shown for several values.
-- People who have a job never learn a new profession, and nobody is replaced in these runs.
+- A young adult can enter any profession at once; the years of study before it are not counted. So new work starts faster than in life.
+- People who have a job never learn a new profession.
+- How well reskilling works is a guess. It is always shown for several values.
 - Training is bought from Y. Once there is a training firm with teachers, it creates other jobs.
 - In the test the investors paid after their shopping, and not in step 4.
 

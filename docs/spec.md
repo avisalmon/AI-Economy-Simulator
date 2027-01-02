@@ -293,7 +293,7 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 | REQ-126 | **Population groups** (owner): the population is made of groups with attributes: professions, adults who do not look for work, education, families, who lives with whom, tendency to spend, ownership. The model never reads a group's name. Learning ability has the same spread in every group. *Late in the order of 1.10a.* |
 | REQ-127 | **A library of imaginary new professions and products** (owner), also when the rest of the economy is real. A product can be of fully human value: AI does not affect it. *Late in the order of 1.10a; until then new professions are written in the scenario.* |
 | REQ-128 | The population is steady (REQ-17), or the user gives **births for each adult as a number over time** (owner: the number of teachers follows the number of children). The start uses its first value. Then what the government buys and employs, and the goal of its debt, are for each person. A start that is already growing is not supported yet (Q24) |
-| REQ-129 | **People are replaced** (owner asked; all ten reviewers agreed). The simple form of ageing, switched on before any conclusion is drawn: people age; who reaches the end of working life is replaced in the same household by a new adult of `<ADULT AGE>`, with no experience and a learning ability of its own, who chooses a profession by REQ-15 and looks for work. It has no unemployment benefit before its first job. No pensions, births or deaths. The full passing of time (REQ-15 to 19) replaces it later |
+| REQ-129 | **People are replaced** (owner asked; all ten reviewers agreed). The simple form of ageing, switched on before any conclusion is drawn: people age; who reaches the end of working life is replaced in the same household by a new adult of `<ADULT AGE>`, with no experience and a learning ability of its own, who chooses a profession by REQ-15 and looks for work. It has no unemployment benefit before its first job. **Families close to the edge** are here drawn at random and have five dependants, not three, because the young couples of REQ-12 slowly stop being poor. No pensions, births or deaths. The full passing of time (REQ-15 to 19) replaces it later |
 | REQ-134 | **Files.** Each file says the version of its form. Unknown fields and a field written twice are refused. Older files are brought to the new form by small programs that are tested. Files are first turned into two things: causes, with a value for each month, and the first state. The engine reads only these |
 
 ### 1.7a Months, shortage, homes and shares
@@ -369,7 +369,7 @@ Whether the economy settles depends on which loops are stronger. This is why the
 | REQ-111 | **Can a comparison be trusted?** Checks for "good enough" (section 0), on paired runs. **Dose:** a change twice as large is not milder, in at least 95% of the settings. **Ranking:** if we say that one group, or one change, is hit harder, it is so in at least 80% of the settings; otherwise the answer is "undetermined". **Noise:** the difference is larger than what luck alone makes. **Mirror:** in an economy in which A and B are alike in everything, swapping their names swaps the result. **Averages and single people** point to the same direction. The percentages are proposals. *Dose* is tested on the measure named in the conclusion, by default hardship of all households averaged over 10 years. (Half of the machines destroyed hurts families of B+B less in year 3 than a quarter does, and that is not an error.) |
 | REQ-112 | **How many jobs remain is only reported with its conditions.** Saved work leads to lasting job loss with one set of quiet choices, and to little or none with another (REQ-130). The reason is not the technology but whether total spending keeps up. So: both sets are shown; if they disagree, the answer is "undetermined: it depends on whether spending keeps up". **The same for trade:** paying for imports creates work for exports by arithmetic, so those jobs are shown on a line of their own, "work done to pay abroad", beside what families can buy. What may always be reported: who is hit, in what order, by which road, and how it compares with other changes |
 | REQ-130 | **Two sets of choices, always both.** *Spending lags:* savings follow the surplus (REQ-21, first rule), the government buys fixed units, `<COMPETITION>` 0.5. *Spending keeps up:* people aim at a fixed number of months of income (second rule), the government buys for fixed money, `<COMPETITION>` 1. Neither is more right; both start in the same place, and in neither does the government react. Each of the three can also be switched alone. Results in the [core example](core.md), section 6 |
-| REQ-131 | **The history test.** With no other change, every product needs 1% less work each year for 20 years, and then 2%. If unemployment rises by more than 2 points, this set of choices says nothing about the number of jobs at that speed. First result: *spending lags* fails at both; *spending keeps up* passes at 1% and **fails at 2%** (+5 points). The cause is not known yet (Q26). The numbers 1%, 2% and 2 points are `ASSUMPTION` |
+| REQ-131 | **The history test.** With no other change, every product needs 1% less work each year for 20 years, and then 2%. If unemployment rises by more than 2 points, this set of choices says nothing about the number of jobs at that speed. Result: *spending lags* fails at both (+6 and +9 points); *spending keeps up* passes at both, and leans a little the other way (−3 and −2). The numbers 1%, 2% and 2 points are `ASSUMPTION` |
 
 **How balance and stability are reached.** They are two different problems (discussed with the owner).
 
@@ -403,7 +403,7 @@ The model has many settings, so almost any result can be produced by choosing th
 | REQ-90 | Every result is a range over many seeds |
 | REQ-91 | A sensitivity run changes the settings within their ranges (1.14) and shows which ones move the result most. The ranges are fixed by the owner before the first study, and a change of them is logged |
 | REQ-92 | A conclusion is a sentence written **before** the runs, for example "homes with A + A suffer more than homes with A + B". It is reported with how often it holds, in what share of the tested settings, and with how many settings were rejected because the economy did not settle |
-| REQ-93 | These settings are always examined, because they can decide the ending by themselves: how far people get used to unemployment (`<HOLD>`, `<HABIT>`), who keeps a saving (`<COMPETITION>`, `<ROOM>`), who owns the firms, the government's rule (`<DEBT STRENGTH>`), when people stop looking (`<GIVE UP>`), how fast prices answer a shortage and calm down (`<SHORTAGE STEP>`, `<FADE>`), and the income support line. With a new product also `<NEW MONEY>`, and with a policy of reskilling also how well it works. Also `<WAGE SPEED>` together with `<HABIT>`; the necessity and the reaction to price of each product a driver touches; and with trade `<RATE SPEED>`, the reaction to price abroad and the size of trade. The three guesses that matter most are run at their low and high in all combinations |
+| REQ-93 | These settings are always examined, because they can decide the ending by themselves: how far people get used to unemployment (`<HOLD>`, `<HABIT>`), who keeps a saving (`<COMPETITION>`, `<ROOM>`), who owns the firms, the government's rule (`<DEBT STRENGTH>`), when people stop looking (`<GIVE UP>`), how fast prices answer a shortage and calm down (`<SHORTAGE STEP>`, `<FADE>`), and the income support line. With a new product also `<NEW MONEY>`, and with a policy of reskilling also how well it works. Also `<WAGE SPEED>` together with `<HABIT>`; `<BUILD SPEED>`; the necessity and the reaction to price of each product a driver touches; and with trade `<RATE SPEED>`, the reaction to price abroad and the size of trade. The three guesses that matter most are run at their low and high in all combinations |
 | REQ-89 | "Settle" is asked of the economy **before** the change, and after a small push (REQ-75). If more than 20% of the tested settings fail there, no conclusion is given, and it is shown where in the range they fail. After a real change the economy does not have to become quiet: "still moving after N months" is itself a result, and is reported |
 | REQ-94 | The user writes what they expect before a run, so that a surprise can be recognised |
 | REQ-87 | **A conclusion must survive another rule, not only other numbers.** It is repeated with a second wage rule (wages follow prices and the unemployment rate) and a second price rule (a fixed margin). If it changes, it is reported as depending on the rule |
@@ -439,7 +439,7 @@ Then the rest is switched on, one at a time, in this order (**decided**, 2027-01
 8. The same work with new skills (REQ-124), public services that follow the population, population groups (REQ-126), the library (REQ-127)
 9. Caution; homes, rent, loans of households, trade in homes and in shares; the central bank's rule; compulsory service
 
-**Why people come first.** In the test without retraining, families of A+A could buy 16% less after 10 years in the core, and 6% **more** when people are replaced: young adults simply choose the other profession. And a new profession can be entered by them also when nobody is out of work; in the core only people without a job learn.
+**Why people come first.** In the test without retraining, families of A+A could buy 24% less after 10 years in the core, and 5% **more** when people are replaced: young adults simply choose the other profession. And a new profession with far skills was never made in the core without reskilling, and was made when young people could choose it.
 
 **The first useful version** is the core and steps 1 to 3, with a command in the terminal, tables and simple charts. It answers: *"One profession loses 40% of its work in N years. Who is hurt, in what order, by which road, which help is better, and on which guess does that turn?"*
 
@@ -689,7 +689,7 @@ table) are in its own file and are not listed here.
 | `<MACHINE WEAR>` | share per month | 0.005 | 0.003-0.01 |  |
 | `<HOME WEAR>` | share per month | 0.0015 | 0.0005-0.003 |  |
 | `<SPARE>` | share of machines | 0.1 | 0.05-0.2 | Kept above what demand needs |
-| `<BUILD SPEED>` | share of the gap per month | 0.01 | 0.003-0.02 | **Sensitive:** in the test, at 0.04 and above small pushes became long swings |
+| `<BUILD SPEED>` | share of the gap per month | 0.02 | 0.005-0.03 | **Sensitive.** At 0.01 firms cannot follow an economy that grows by 2% a year; at 0.04 and above small pushes became long swings. Always examined (REQ-93) |
 | `<REPAIR SPEED>` | share of what is missing per month | 0.04 | 0.02-0.06 | **Sensitive** in the same way |
 | `<PAYOUT>` | share of profit | 0.7 | 0.3-1 |  |
 | `<CASH BUFFER>` | months of costs | 1 | 0.5-3 |  |
@@ -762,10 +762,7 @@ table) are in its own file and are not listed here.
 
 | # | What | Where |
 |---|---|---|
-| Q26 | Why *spending keeps up* fails the history test at 2% a year | REQ-131 |
-| Q27 | When people are replaced, families close to the edge slowly stop being so, and hardship nearly disappears (from 13% of them to below 1%). Before anything is said about hardship, something has to keep making such families | REQ-129 |
 | Q14 | Try the rule for firms that answer to pay | REQ-49 |
-| Q15 | Why poor families have a second bad time about 8 years after half of the machines is destroyed | [Core example](core.md), section 6 |
 | Q16 | A training firm that receives the money of reskilling. Until then it buys product Y | REQ-116, M18 |
 | Q17 | Investors in a new firm pay in step 4 (decided); the test paid after shopping and is to be repeated | [New products](extensions.md), section 1 |
 | Q18 | Sources for the facts of REQ-78 and REQ-131 | |
@@ -783,6 +780,9 @@ Smaller points marked *proposed* or *provisional* are in the data model, section
 | Q3 | Time step: a month or a year? | A month |
 | Q4 | Which parts of the economy are in the first version? | All are defined; the core and the order of the rest are in 1.10a |
 | Q5 | Who will use it? | Anyone; see section 0 |
+| Q15 | The second bad time of poor families after half of the machines is destroyed | Mostly because nobody is replaced in the core; nearly gone when people are |
+| Q26 | Why *spending keeps up* failed the history test at 2% a year | Firms bought machines too slowly for a growing economy. `<BUILD SPEED>` is now 0.02 |
+| Q27 | Poor families disappeared when people are replaced | They are now drawn at random and have five dependants (REQ-129) |
 | Q7 | How long is a run? | The user chooses; 20 years after the change by default, read after 3, 10 and 20 |
 | Q8 | Are the questions in the data model, section 8, right? | Yes, with one more: which guess turns the answer |
 | Q9, Q10 | The corrections of the core; new products and policies | Adopted, with the fixes of the big review |
@@ -799,6 +799,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | Firms close 2% of the gap in their machines each month, not 1%; poor families are defined so that they stay | Owner agreed that Claude works on these two problems; the form is Claude's |
 | 2027-01-02 | **The recommendations of the big review are adopted:** every result about jobs under two sets of choices; people are replaced before any conclusion; the headline is the guess that decides; 20 years by default; the corrections of pay, margin, adoption and trade; a smaller first version | Owner: "Adopt the recommendations and fix it". The exact form is Claude's |
 | 2027-01-02 | The library stays in the plan, although one reviewer would remove it | The owner asked for it |
 | 2027-01-02 | What the user enters is a model of its own: economy, library, scenario and run. With drivers and adoption, skills that differ in difficulty, population groups, public services that follow the population, imaginary new work, guesses with a range, and no limit on the number of elements | Owner, in conversation; the exact form is Claude's proposal |

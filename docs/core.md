@@ -152,8 +152,8 @@ Each person has an age, experience, ability and partner of their own, and everyt
 
 | | Unemployment, average (single runs) | Prices against the calculated start | Production | Poor families in hardship, average month |
 |---|---|---|---|---|
-| Lags | 5.5% (5.3 to 5.8) | +3% | −1% | 13% |
-| Keeps up | 5.1% (4.8 to 5.4) | +5% | 0% | 7% |
+| Lags | 5.6% (5.4 to 5.8) | +3% | −1% | 13% |
+| Keeps up | 5.1% (4.9 to 5.3) | +5% | 0% | 7% |
 
 So whole people settle **near** the calculated start, not on it.
 
@@ -161,26 +161,26 @@ So whole people settle **near** the calculated start, not on it.
 
 | Change | Largest change in unemployment (6 months), points | Adults with a job, year 3, points | Year 10 | Largest change in production (3 months) |
 |---|---|---|---|---|
-| All spend 10% less for 3 months | +2.3 ; +2.6 | 0 ; 0 | 0 ; 0 | −4% ; −4% |
-| X needs 20% less work of A, over 5 years | +2.7 ; −0.7 | −2 ; 0 | −3 ; 0 | +4% ; +8% |
-| X needs 40% less work of A, over 5 years | +5.3 ; −1.3 | −4 ; −1 | −5 ; +1 | +10% ; +17% |
-| The same 40%, at once | +6.6 ; +4.9 | −9 ; −4 | −4 ; +2 | +11% ; +18% |
-| Y needs 40% less work of B, over 5 years | +5.7 ; +4.1 | −4 ; −2 | −6 ; −3 | +11% ; +16% |
-| X needs 40% **more** work of A, over 5 years | −3.9 ; +1.4 | +3 ; −2 | +3 ; −1 | −16% ; −17% |
-| A quarter of the machines of X is destroyed | +4.7 ; +6.6 | −4 ; −5 | +1 ; +1 | −7% ; −8% |
-| Half of the machines of X is destroyed | +7.3 ; +7.3 | −2 ; −4 | +1 ; +1 | −20% ; −20% |
-| Half of the extras spent on X move to Y | −0.7 ; −0.8 | −1 ; −1 | 0 ; 0 | −1% ; −2% |
+| All spend 10% less for 3 months | +2.6 ; +3.0 | 0 ; 0 | 0 ; 0 | −4% ; −4% |
+| X needs 20% less work of A, over 5 years | +2.2 ; −1.2 | −2 ; 0 | −2 ; +1 | +5% ; +8% |
+| X needs 40% less work of A, over 5 years | +4.0 ; −3.6 | −4 ; 0 | −3 ; +3 | +11% ; +19% |
+| The same 40%, at once | +5.6 ; +4.9 | −8 ; −3 | −2 ; +3 | +13% ; +20% |
+| Y needs 40% less work of B, over 5 years | +4.1 ; +2.2 | −3 ; −2 | −5 ; 0 | +13% ; +20% |
+| X needs 40% **more** work of A, over 5 years | −4.0 ; +1.3 | +2 ; −2 | +3 ; −1 | −16% ; −17% |
+| A quarter of the machines of X is destroyed | +4.0 ; +6.4 | −3 ; −4 | +1 ; +1 | −7% ; −8% |
+| Half of the machines of X is destroyed | +7.2 ; +7.3 | −1 ; −4 | +1 ; +2 | −20% ; −20% |
+| Half of the extras spent on X move to Y | −1.1 ; −1.2 | −1 ; −1 | +1 ; +1 | −1% ; −2% |
 
 | Change | Can buy, year 3, A+A / A+B / B+B: lags | keeps up | Year 10: lags | keeps up |
 |---|---|---|---|---|
-| X needs 20% less work of A | −1 / +3 / +7% | +1 / +5 / +10% | +5 / +6 / +8% | +10 / +11 / +12% |
-| X needs 40% less work of A | −2 / +6 / +14% | +2 / +11 / +20% | +14 / +14 / +15% | +25 / +25 / +24% |
-| The same 40%, at once | −2 / +12 / +24% | +3 / +17 / +30% | +15 / +16 / +16% | +32 / +26 / +21% |
-| Y needs 40% less work of B | +9 / +2 / −5% | +10 / +2 / −5% | +7 / +7 / +8% | +4 / +7 / +9% |
-| X needs 40% **more** work of A | −3 / −8 / −13% | −4 / −11 / −18% | −6 / −20 / −34% | −18 / −17 / −16% |
-| A quarter of the machines of X is destroyed | −10 / −8 / −6% | −10 / −9 / −8% | +1 / 0 / −1% | 0 / 0 / −1% |
-| Half of the machines of X is destroyed | −12 / −5 / +2% | −13 / −7 / −1% | +3 / −1 / −5% | +1 / −1 / −4% |
-| Half of the extras spent on X move to Y | −6 / +2 / +9% | −6 / +1 / +9% | +1 / 0 / 0% | +1 / 0 / −1% |
+| X needs 20% less work of A | −2 / +3 / +8% | 0 / +6 / +11% | +5 / +7 / +8% | +11 / +12 / +13% |
+| X needs 40% less work of A | −2 / +6 / +15% | +2 / +10 / +19% | +15 / +16 / +17% | +24 / +31 / +37% |
+| The same 40%, at once | −2 / +11 / +25% | +4 / +17 / +30% | +18 / +17 / +17% | +32 / +32 / +32% |
+| Y needs 40% less work of B | +9 / +2 / −5% | +10 / +3 / −5% | +8 / +9 / +10% | +6 / +9 / +13% |
+| X needs 40% **more** work of A | −2 / −8 / −14% | −3 / −11 / −18% | −5 / −19 / −32% | −19 / −17 / −15% |
+| A quarter of the machines of X is destroyed | −9 / −7 / −5% | −9 / −8 / −7% | +2 / +1 / 0% | +2 / +1 / +1% |
+| Half of the machines of X is destroyed | −12 / −5 / +3% | −13 / −6 / +1% | +9 / 0 / −10% | +9 / +1 / −6% |
+| Half of the extras spent on X move to Y | −6 / +2 / +10% | −6 / +2 / +10% | +1 / +1 / +1% | +2 / +1 / +1% |
 
 People in training are about 2% of the adults in the large changes, and count neither as unemployed nor as having a job.
 
@@ -190,16 +190,16 @@ In hardship = misses more than 5% of its needs, for lack of money or of goods. W
 
 | Change | The poor families, year 1 / 3 / 10: lags | keeps up | All households, average of 10 years: lags ; keeps up |
 |---|---|---|---|
-| X needs 40% less work of A, over 5 years | +1 / +2 / −9 | −1 / 0 / −6 | −0.3 ; −0.2 |
-| X needs 40% **more** work of A, over 5 years | +1 / +39 / +72 | +6 / +51 / +93 | +6.1 ; +6.9 |
-| A quarter of the machines of X is destroyed | +9 / +19 / +2 | +9 / +21 / +3 | +1.0 ; +1.2 |
-| Half of the machines of X is destroyed | +46 / +18 / +19 | +51 / +20 / +12 | +7.1 ; +7.2 |
-| Half of the extras spent on X move to Y | 0 / +8 / +1 | +1 / +11 / +1 | +0.2 ; +0.4 |
+| X needs 40% less work of A, over 5 years | 0 / +1 / −10 | −1 / −1 / −6 | −0.3 ; −0.3 |
+| X needs 40% **more** work of A, over 5 years | +1 / +38 / +67 | +6 / +51 / +93 | +5.9 ; +6.9 |
+| A quarter of the machines of X is destroyed | +8 / +16 / 0 | +8 / +19 / −1 | +0.6 ; +0.8 |
+| Half of the machines of X is destroyed | +47 / +18 / +31 | +50 / +20 / +18 | +7.3 ; +7.1 |
+| Half of the extras spent on X move to Y | −1 / +8 / −1 | +1 / +10 / 0 | +0.2 ; +0.3 |
 
 - **When half of the machines is gone, there are not enough goods for the needs of everybody.** In the first year about half of all households go short, also those with money.
 - Otherwise the poor are hurt most **by what makes needs expensive.** Most of X is a need, and its price rises when it is scarce.
-- Rebuilding is not a straight way back. With the earlier rule for pay, hardship was normal again after about 12 years and the machines after about 20, and the poor families had a second bad time around year 8 (+41 points). We have not explained it.
-- When half is destroyed, families of B+B lose less in year 3 than when a quarter is. That is not an error: machines are made by Y, which employs mostly B, and more has to be rebuilt. Over ten years hardship is about seven times as high.
+- **The poor have a second bad time about ten years after half of the machines is destroyed** (+31 and +18 points). When people are replaced it is nearly gone (+4 and +1). So most of it comes from a model in which nobody is ever young or old.
+- When half is destroyed, families of B+B lose less in year 3 than when a quarter is. That is not an error: machines are made by Y, which employs mostly B, and more has to be rebuilt. Over ten years hardship is about ten times as high.
 
 ### What holds, and what does not
 
@@ -207,55 +207,63 @@ In hardship = misses more than 5% of its needs, for lack of money or of goods. W
 
 **Undetermined:**
 
-- **How many jobs remain.** After 40% less work: 5 points fewer in year 10 when spending lags, 1 point more when it keeps up. This is the most important lesson of this page: the answer came from our choices, not from the technology.
+- **How many jobs remain.** After 40% less work: 3 points fewer in year 10 when spending lags, 3 points more when it keeps up. This is the most important lesson of this page: the answer came from our choices, not from the technology.
 - **The history test** (REQ-131). Everything needs less work every year for 20 years. Unemployment, points:
 
 | | 1% a year, year 10 / 20 | 2% a year, year 10 / 20 |
 |---|---|---|
-| Lags | +3 / +7 | +7 / +15 |
-| Keeps up | −1 / −1 | +4 / +5 |
+| Lags | +3 / +6 | +5 / +9 |
+| Keeps up | −1 / −3 | −1 / −2 |
 
-So *lags* could not show a long time of growing efficiency without growing unemployment, and *keeps up* only when it is slow. We do not know why yet.
+So *lags* cannot show a long time of growing efficiency without growing unemployment. *Keeps up* can, and it leans a little the other way: slightly **more** jobs than before. The truth of this model lies between the two, and that is why both are always shown.
+
+*Why it failed before:* firms closed only 1% of the gap in their machines each month. That was enough for an economy that grows by 1% a year, and not for 2%: after 20 years the industry that makes the machines lacked 5% of its own, and the jobs went with them. With 2% a month (`<BUILD SPEED>`) nothing else changed much, and quiet months stayed quiet.
 
 - **How badly A+A end.** It depends on who can move, see below.
 
 ### When people are replaced
 
-The same, but who reaches the end of working life is replaced in the same household by a young adult, who chooses a profession (REQ-129). X needs 40% less work of A over 5 years; 6 to 10 runs.
+The same, but who reaches the end of working life is replaced in the same household by a young adult, who chooses a profession (REQ-129). Here the families close to the edge are drawn at random and have five dependants instead of three; otherwise they slowly stop being poor. With no change, hardship among them then stays level for 40 years (about 16% in *lags*, 12% in *keeps up*). X needs 40% less work of A over 5 years; 8 to 10 runs.
 
 | Can buy, year 10: A+A / A+B / B+B | Nobody is replaced | People are replaced |
 |---|---|---|
-| Lags, with retraining | +14 / +14 / +15% | +15 / +15 / +14% |
-| Lags, **without** retraining | −16 / +10 / +36% | **+6** / +15 / +24% |
-| Keeps up, **without** retraining | −20 / +20 / +60% | **+13** / +28 / +43% |
+| Lags, with retraining | +15 / +16 / +17% | +17 / +16 / +15% |
+| Lags, **without** retraining | −24 / +12 / +50% | **+5** / +18 / +33% |
+| Keeps up, **without** retraining | −25 / +21 / +68% | **+11** / +33 / +58% |
 
-- **Young people who choose the other profession do much of what retraining did.** So a result without them makes retraining look more important than it is. The order in year 3 stays.
-- **A gap:** families close to the edge slowly stop being so, because their adults are replaced, and hardship almost disappears (from 13% of them to below 1%). Until that is solved nothing is said about hardship with people replaced (Q27).
+- **Young people who choose the other profession do much of what retraining did.** So a result without them makes retraining look more important than it is.
+- **The order in year 3 stays:** A+A worst, then A+B, then B+B, in all runs of both sets.
+- Poor families are less often in hardship after this change (−13 points in year 10 in *lags*, −11 in *keeps up*), because X became cheaper and most of X is a need.
 
 ### A first policy: investing in reskilling
 
 X needs 40% less work of A over 5 years, and moving is hard: three quarters of a skill are missing. 12 runs each. *Reskilling* = from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. *Half as good* = three quarters of the time, half of the failures. It costs 6 a month for each person in training, paid by the government, which buys product Y with it. *Same money* = what reskilling cost in each month, paid to people out of work in equal parts. All effects and the cost are guesses.
 
-| Compared with no change | Jobs, year 3 / 10 / 20, points | Poor families in hardship, average of 10 years, points | Can buy, year 10: A+A / A+B / B+B | Debt of the government, year 10 |
+| **People are replaced.** Compared with no change | Jobs, year 3 / 10 / 20, points | Poor families in hardship, average of 10 years, points | Can buy, year 10: A+A / A+B / B+B | Debt of the government, year 10 |
 |---|---|---|---|---|
-| **Lags:** nothing | −4.2 / −5.5 / −2.9 | 0 | +7 / +14 / +20% | +1,800 |
-| reskilling | −3.0 / −4.3 / −2.8 | −2 | +13 / +14 / +16% | +300 |
-| half as good | −3.1 / −4.5 / −2.8 | 0 | +12 / +14 / +15% | +3,100 |
-| same money | −3.6 / −5.6 / −2.7 | −2 | +7 / +13 / +19% | +3,800 |
-| **Keeps up:** nothing | −1.2 / +0.2 / +2.1 | 0 | +15 / +25 / +36% | −6,000 |
-| reskilling | −0.5 / +0.3 / +2.1 | −3 | +27 / +23 / +21% | −6,300 |
-| same money | −0.8 / +0.3 / +2.3 | 0 | +15 / +26 / +37% | −4,700 |
-| **Lags, people replaced:** nothing | −4.5 / −4.6 / −2.8 | not used (Q27) | +14 / +14 / +14% | −1,100 |
-| reskilling | −3.5 / −4.2 / −3.0 | | +15 / +14 / +15% | −900 |
-| same money | −4.0 / −4.5 / −2.8 | | +15 / +14 / +14% | +600 |
-| **Keeps up, people replaced:** nothing | −1.0 / +0.2 / +1.8 | | +23 / +22 / +21% | −6,000 |
-| reskilling | −0.4 / +0.6 / +1.4 | | +26 / +23 / +20% | −7,600 |
-| same money | −0.6 / +0.2 / +2.0 | | +22 / +21 / +21% | −4,300 |
+| **Lags:** nothing | −4.2 / −3.6 / −2.5 | −5 | +15 / +16 / +15% | −3,700 |
+| reskilling | −2.9 / −3.1 / −2.4 | −7 | +16 / +16 / +15% | −4,100 |
+| half as good | −2.8 / −3.2 / −2.1 | −6 | +16 / +15 / +13% | −2,200 |
+| same money | −3.5 / −3.4 / −2.1 | −7 | +16 / +15 / +15% | −2,100 |
+| **Keeps up:** nothing | −0.2 / +1.7 / +2.2 | −7 | +21 / +25 / +30% | −14,200 |
+| reskilling | +0.4 / +1.8 / +1.6 | −8 | +27 / +23 / +20% | −13,500 |
+| half as good | +0.1 / +1.2 / +1.6 | −8 | +24 / +22 / +21% | −11,800 |
+| same money | +0.1 / +1.7 / +2.2 | −8 | +21 / +24 / +29% | −12,500 |
 
-- **Reskilling helps early in every case:** about 1 point more people with a job in year 3.
-- **It shares the gain more equally,** when nobody is replaced. When people are replaced, most of this advantage is gone.
-- **After 20 years it makes no difference** to the number of jobs that is larger than about half a point.
-- An earlier version of this page said that reskilling pays back about 60% of its cost; that was one set of choices and is not repeated.
+| The same, **nobody replaced** | Jobs, year 3 / 10 / 20, points | Poor families in hardship, points | Can buy, year 10 |
+|---|---|---|---|
+| **Lags:** nothing | −3.8 / −4.6 / −2.1 | 0 | +8 / +14 / +22% |
+| reskilling | −2.2 / −3.2 / −2.1 | −3 | +14 / +15 / +17% |
+| same money | −3.0 / −4.6 / −1.8 | −1 | +7 / +14 / +21% |
+| **Keeps up:** nothing | −0.3 / +1.8 / +2.8 | +1 | +13 / +29 / +46% |
+| reskilling | +0.2 / +2.8 / +2.6 | −3 | +27 / +27 / +27% |
+| same money | 0.0 / +1.7 / +2.8 | 0 | +12 / +29 / +45% |
+
+- **Reskilling helps early in every case:** half a point to one and a half points more people with a job in year 3.
+- **Without young people it looks much better than with them.** When people are replaced, its gain in year 10 is half a point or less.
+- **In *keeps up* it also shares the gain more equally:** A+A gain more, B+B less.
+- After 20 years it makes no clear difference to the number of jobs.
+- For the poor, reskilling and the same money differ by about one point or less when people are replaced: **undetermined**.
 
 **Why the bank does not lend to households in the core.** We tried it: poor families lived on loans for years, and after a quarter of the machines was destroyed their hardship appeared mostly in year 10, when incomes were almost normal again.
 
@@ -282,3 +290,5 @@ X needs 40% less work of A over 5 years, and moving is hard: three quarters of a
 | A firm without spare materials is stopped by every small rise in sales | Data model, section 6 |
 | **After the approval:** pay could fall by at most about 24%, and rise without such a limit | REQ-35 |
 | **After the approval:** three quiet choices decided how many jobs remain | REQ-112, 130 |
+| **After the approval:** firms bought machines too slowly for an economy that grows by 2% a year | `<BUILD SPEED>` 0.02, REQ-131 |
+| **After the approval:** poor families stopped being poor when people are replaced | REQ-129 |

@@ -224,9 +224,8 @@ Adopted by the owner on the same day. All rules were written into the spec, the 
 
 | Found while correcting | Where |
 |---|---|
-| *Spending keeps up* passes the history test at 1% a year and fails at 2% | REQ-131, Q26 |
-| People who are replaced do much of what retraining did | Core example, section 6 |
-| When people are replaced, families close to the edge disappear slowly | Q27 |
-| Only people without a job learn a new profession, so when jobs are plenty a new product with far skills is never made | New products, section 3 |
+| The history test failed at 2% a year, because firms bought machines too slowly. Solved | REQ-131 |
+| People who are replaced do much of what retraining did, and learn the new work too | Core example, section 6; new products, section 3 |
+| When people are replaced, poor families disappeared slowly. Solved | REQ-129 |
 
 Not followed: removing the library (the owner asked for it), and leaving the exchange rate out (seven of ten would keep it).

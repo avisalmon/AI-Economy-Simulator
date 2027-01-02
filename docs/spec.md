@@ -755,7 +755,6 @@ table) are in its own file and are not listed here.
 | # | Question | Where |
 |---|---|---|
 | Q6 | How do we show the trend of the economy, and of each group? *The owner wants to discuss it with the screen chapter.* The reviewers: lines over time for each group, with and without the change | Interview 6, 1.9, 1.13 |
-| Q20 | Do we approve the input model? It was corrected after the big review | [Input model](input_model.md) |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -783,6 +782,7 @@ Smaller points marked *proposed* or *provisional* are in the data model, section
 | Q15 | The second bad time of poor families after half of the machines is destroyed | Mostly because nobody is replaced in the core; nearly gone when people are |
 | Q26 | Why *spending keeps up* failed the history test at 2% a year | Firms bought machines too slowly for a growing economy. `<BUILD SPEED>` is now 0.02 |
 | Q27 | Poor families disappeared when people are replaced | They are now drawn at random and have five dependants (REQ-129) |
+| Q20 | Is the model, with the input model, good enough to go on? | Yes (owner). It is updated as we progress; parts never tried stay marked so |
 | Q7 | How long is a run? | The user chooses; 20 years after the change by default, read after 3, 10 and 20 |
 | Q8 | Are the questions in the data model, section 8, right? | Yes, with one more: which guess turns the answer |
 | Q9, Q10 | The corrections of the core; new products and policies | Adopted, with the fixes of the big review |
@@ -799,6 +799,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | **The definition of the model is complete enough to continue,** and is updated as we progress. Next: the chapter about the screen | Owner |
 | 2027-01-02 | Firms close 2% of the gap in their machines each month, not 1%; poor families are defined so that they stay | Owner agreed that Claude works on these two problems; the form is Claude's |
 | 2027-01-02 | **The recommendations of the big review are adopted:** every result about jobs under two sets of choices; people are replaced before any conclusion; the headline is the guess that decides; 20 years by default; the corrections of pay, margin, adoption and trade; a smaller first version | Owner: "Adopt the recommendations and fix it". The exact form is Claude's |
 | 2027-01-02 | The library stays in the plan, although one reviewer would remove it | The owner asked for it |

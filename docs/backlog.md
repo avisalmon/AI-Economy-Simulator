@@ -17,7 +17,9 @@
 | The history test, and poor families when people are replaced | DONE, not reviewed |
 | The corrections of the big review, adopted by the owner | DONE, not reviewed |
 | Open work: the questions in section 2 of the spec | TODO |
-| The owner's own review of the whole spec | TODO |
+| The model, with the input model, good enough to continue | DONE (owner, 2027-01-02); updated as we progress |
+| The screen chapter (spec 1.13): how to show the trend, for each group | WIP |
+| Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
 | Data model: owner decides M1, M12, M16, M17 | DONE |

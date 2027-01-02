@@ -4,6 +4,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-02
 
+- **The same name on two screens means the same runs.** Cause: "jobs, year 10, do nothing" read −3.3 on one drawn screen and −3.6 on another, because they came from two experiments (REQ-140).
 - **Test growth, not only standing still.** Cause: a speed that was right for a quiet economy was too slow for one that grows by 2% a year.
 - **Run a policy in the world in which people really live.** Cause: reskilling looked decisive only because nobody in the model was ever young.
 - **When a result never changes sign, look for the rule that fixes it, before explaining it.** Cause: job loss in every setting was explained by missing parts; three quiet choices decided it.

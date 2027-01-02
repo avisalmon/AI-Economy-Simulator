@@ -155,7 +155,7 @@ The questions this chapter started from, with the newest answers. *(PDF)* = from
 | 3 | What is it **not**? | See "What it is not" above. *(PDF)* Not a forecast, and not a list of professions at risk | ANSWERED: approved with section 0 |
 | 4 | Which economy: an invented small one, Israel, or any country? | In stages: first an abstract one, with no real names or data; then real data, for example from Israel, on the same abstraction | ANSWERED |
 | 5 | What time span and step? | A step of one month. The user chooses the length; by default 20 years after the change, and results are read after 3, 10 and 20 years | ANSWERED (length: adopted after the big review) |
-| 6 | What does a person see at the end of a run? | *(PDF)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, purchasing power, poverty, inequality, profit share, government revenue. REQ-79 to 86 and chapter 1.13 propose an answer. **Owner:** the user must see what is happening to the economy: the **trend** of each main number over time, for example how pay goes down, for each group separately | The principle is ANSWERED; how to show it is discussed in the chapter about the screen |
+| 6 | What does a person see at the end of a run? | *(PDF)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, purchasing power, poverty, inequality, profit share, government revenue. REQ-79 to 86 and chapter 1.13 propose an answer. **Owner:** the user must see what is happening to the economy: the **trend** of each main number over time, for example how pay goes down, for each group separately | The principle is ANSWERED; how to show it is **proposed** in 1.13, and waits for the owner |
 | 7 | How will we know that it works? | It is good enough to estimate the influence of changes, not an accurate copy of the world. Money balances, it is stable without a change, and a conclusion survives other settings (1.8, 1.10) | ANSWERED; the limits in numbers are proposals |
 
 ### Stages
@@ -504,130 +504,121 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 
 ### 1.13 User experience
 
-**Decided:** the engine is a pure Python library with a terminal command, and a thin screen sits on top of it. The screen is built with **Streamlit**: it is written in
-Python, opens in the browser on the user's own computer, and gives sliders, charts and tables. If the simulator ever becomes a public teaching tool, a JavaScript
-front end can replace the screen and use the same engine. The content of the screens below is **proposed**.
+**Status: proposed on 2027-01-02, waiting for the owner's review. After it, reviewers from outside read it.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
+and a thin screen sits on top of it, built with **Streamlit** (Python, opens in the browser on the user's own computer).
 
-**The basic loop:** change a setting, run, compare. Everything on the screen serves this loop.
+All screens can be seen in one place, and some of them react: [the whole tool on screens](https://claude.ai/artifact/JBWsgcLbimFFGNKDu2wa2T) (private to the owner until he shares it). The pictures below are the same screens.
+**Where their numbers come from:** the throwaway program, with an invented economy, where people are replaced (REQ-129). They are not results to rely on. The screen with five industries is an example of a form and was never run.
 
-| Screen | The question it answers | What is on it |
-|---|---|---|
-| 1. Economy | What world am I looking at? | Choose or edit an economy: professions, products, firms, households, rules. A short summary: how many people, who works where, who owns what |
-| 2. Balance | Is this world stable before I touch it? | The run with no change. A clear yes or no, and what drifts if the answer is no |
-| 3. Change | What happens to it? | Build a change from its parts: what, for whom, how much, when, how fast, whether it lasts |
-| 4. Result | What did the change do? | With and without the change on the same chart: unemployment, prices, production, inequality |
-| 5. People | Who won and who lost? | By profession, age, wealth and type of household. Choose one family and follow it month by month |
-| 6. Compare | What helps? | The same change with doing nothing, with a policy, and with the same money given to people (REQ-115 to 117): who gains, who loses, what it costs and who pays. Also with and without a new product |
-| 7. Trust | Can I believe this? | Many runs with different seeds and settings: the range, how often the conclusion holds, and which settings move it most |
+The chapter has two levels: how the tool is **organized**, and how information is **shown**.
 
-#### Feeding the data
+#### Level 1: how the tool is organized
 
-**Proposed.** The model has hundreds of numbers, and nobody should have to type them. So the user starts from something that works and goes deeper only where
-it matters.
+**One window, six steps, always in the same order.** A narrow list on the left holds the steps, and the rest of the window is the step. There are no windows over windows, and no page that is reached only from a menu.
 
-| Level | What the user does | Example |
-|---|---|---|
-| 1. Pick | Chooses a ready economy that is already stable | "Small economy: 2 professions, 2 products", which is the [core example](core.md) |
-| 2. Dials | Moves a few dials, each of which sets many numbers | How concentrated ownership is; how often partners share a profession; how easily people change profession |
-| 3. Tables | Edits lists like in a spreadsheet | One row per profession, one per product |
-| 4. Files | Edits the text file | Everything |
+![The six steps in three groups: describe, read, decide](images/screen-0-map.png)
 
-How each kind of data is fed:
+| Step | The question it answers | What is on it | The user leaves with |
+|---|---|---|---|
+| Home | What do I want to find out? | Earlier experiments, each with its finding in one line. Ready economies to start from | One experiment |
+| 1. World | What world is this, and is it stable? | Five tables: professions, people and families, products, ownership, government and bank. Beside them the run with no change | A stable economy |
+| 2. Change | What happens to it? | A sentence with blanks, or a table with a row for each effect of a driver, for example AI. A curve of what was asked | A change, and what the user expects |
+| 3. Trends | What happened, and why? | The main screen: the finding, four lines over time, the time slider. Behind a button: the chain of causes | The finding |
+| 4. People | Who was hurt? | Every family as one mark, by group. One click opens one family | Faces behind the finding |
+| 5. Compare | What helps? | Doing nothing, a policy, and the same money given to people (REQ-115 to 117) | A choice, and what it costs |
+| 6. How sure | Can I believe it? | Which guess moves the answer, where it turns, and what holds | What to check in the real world |
 
-| Data | Best way | Why |
-|---|---|---|
-| Professions, products, firms | An editable table, with totals that are checked while typing | They are lists |
-| Personal numbers, such as tendency to spend | Average and spread, with the resulting curve drawn at once | The user thinks about a population, not about 1,000 people |
-| Movement table | A colored grid, filled from the skills; any cell can be changed by hand, and changed cells are marked | 10 professions have 90 cells; a grid shows at a glance who can go where |
-| Who lives with whom | One dial, with the full table behind it | See the matching table in the data model |
-| The change | **A sentence with blanks**, and a small curve that shows it over time | It reads as what it means |
+- **An experiment** is one economy, one change, and its runs. It is the thing that is saved, opened, copied and compared. In files it is the scenario and the runs of the [input model](input_model.md).
+- **Steps can be visited in any order.** A step that has nothing to show yet says what is missing and links to it. After an edit in World or Change, the results stay on the screen, marked "from before your edit", until the next run.
+- **The number of steps is fixed.** New parts of the model (trade, groups, new products) get a tab in World, a row in Change or a chart in Trends, not a new step.
 
-The sentence of a change: *"Starting in month **24**, over **60** months, in **all of industry X**, one unit needs **40%** less work of profession **A**, **permanently**."*
+**Four things are the same on every result screen:**
 
-Each number shows its unit, its allowed range, and whether it is an assumption. A mistake is shown beside the field, in words, and not only when running.
-Undo and "back to the original" are always available.
+1. **One time slider.** It moves all charts and the crowd together, and its position is kept when moving between steps. *Play* moves it by itself.
+2. **The switch between the two sets of choices** (REQ-130). Above it one line for each test: the same in both sets, or *undetermined*.
+3. **The line at the top:** which change, which set, and "Invented economy, not a forecast" until real data is loaded.
+4. **"No change"** beside every number.
 
-#### Presenting the results
+![Home: experiments with their findings, and ready economies](images/screen-0-home.png)
 
-**Proposed.** From the whole to the person, and back.
+**Feeding the data.** Nobody should have to type hundreds of numbers. The user starts from something that works, and goes deeper only where it matters.
 
-| Step | View | What it shows |
-|---|---|---|
-| 1 | **Headline** | Two or three sentences in plain words: what changed, who was hurt most, whether the economy settled |
-| 2 | **Two lines** | Each main measure with the change and without it. The space between the lines **is** the effect, so it is colored |
-| 3 | **The crowd** | Every household is one dot, colored by its state: fine, living on savings, in debt, in hardship. Dots are grouped by the professions in the home. A slider moves through the months, and one sees the trouble spread |
-| 4 | **Moves between professions** | A flow picture: from which profession people left, where they arrived, and who got stuck |
-| 5 | **One family** | Click a dot: its story month by month, like the walkthrough, with the events marked: lost a job, savings ran out, started retraining |
-| 6 | **Where the money went** | A map of the economy with arrows between households, firms, bank and government; the thickness is the amount. Comparing two months shows where the flow was cut |
-| 7 | **How sure** | The line becomes a band: the range over many runs |
+| Level | What the user does |
+|---|---|
+| 1. Pick | Chooses a ready economy that is already stable |
+| 2. Dials | Moves a few dials, each of which sets many numbers, for example how concentrated ownership is |
+| 3. Tables | Edits lists like in a spreadsheet: a row for each profession, each product |
+| 4. Files | Edits the text file: everything |
 
-The crowd is the heart of the screen, because it shows both levels of the model at once: each person, and what they add up to. A mark has a shape and a color for its state.
+![World: tables on the left, and the answer to "is it stable" on the right](images/screen-1-world.png)
 
-- At most three charts at once; the rest is one click away.
-- The same color means the same thing everywhere, and a state is never shown by color alone.
-- Charts on the screen can be pointed at and clicked, so they are drawn with Plotly. matplotlib stays for saved pictures.
-- Every chart can be saved as a picture, and its numbers as a table.
+Each number shows its unit, its allowed range, and whether it is *data*, a *guess* or a *choice*. A mistake is explained beside the field. Undo and "back to the original" are always there. What nobody can type is a result: there is no field for how
+many people lose a job.
 
-#### What it looks like, and how it feels to understand a result
+**The change** is a sentence for a simple change, and a table for a driver that reaches each industry in its own way. Before running, the user writes what he expects, so that a surprise can be recognised.
 
-**Proposed, and older than the core.** The pictures show the form of the screens. They also show things that are not in the core (families in debt, selling homes), and they do not show yet: comparing policies, new products, and the months playing one after another. They will be drawn again after the owner decides what belongs on the screen (open question Q6).
+![A change as a sentence with blanks, with its curve](images/screen-2-change.png)
 
-These are drawings, not output of a simulator, which does not exist yet. Pictures 1, 2, 3, 5 and 7 tell one invented story; 4 and 6 show another change, the one in the walkthrough. All numbers are invented, except in pictures 4 and 6, where
-they come from the [walkthrough](walkthrough.md). They show the form of an answer, not an answer.
+![AI as a driver: one row for each industry, with its size, its speed and its curve](images/screen-2-change-ai.png)
 
-The feeling we want is of an investigation: each picture answers one question and raises the next one.
+#### Level 2: how the information is shown
 
-**"I wonder what happens if…"** You complete a sentence, and see at once what you have asked for.
+**The path of a result: finding, trend, cause, people, family.** Each screen answers one question and raises the next one.
 
-![A sentence with blanks describing a change, and a curve of the change over time](images/ux-1-change.png)
+**Trends, the main screen.** The title **is** the finding, in plain words, and says on what it turns (REQ-132). Below it are four lines over time: people with a job, pay of each profession, prices, and what each kind of family can buy. This answers the owner's request
+(question 6 of the interview): the trend of the economy is visible, and for each group separately.
 
-**"So what did it do?"** First the verdict, one line for each test of REQ-86 with its limit, and here it is **no**. Below it, the measures the tests use, so the verdict can be checked with the eye: more homes in hardship, fewer
-people with a job, and the poorest can buy less, although the product became cheaper. The band shows many runs, from the first view on. Unemployment, people in retraining and production are one click away.
+![Trends: the finding, the switch between the two sets, four charts and the time slider](images/screen-3-trends.png)
 
-![Four measures with and without the change](images/ux-2-effect.png)
+- The four are the default. Any measure of REQ-79 to 84 can replace one of them, and any chart can be split by profession, kind of family, age or wealth.
+- The verdict of REQ-86 is one line for each test: what people are short of, jobs, what the poorest can buy. *The drawing shows who is hurt first, jobs and needs; the poorest fifth was not calculated for it.*
+- If the chosen set failed the history test at the speed of the change (REQ-131), the chart of jobs says so.
 
-**"Who are these people?"** You go to the crowd and move through the months. The trouble starts in homes with profession A. In homes with two of them it turns
-red. Already after 12 months a few marks change in homes that have nothing to do with A, and later more. All screens count the months from the beginning of the change. That is the change spreading, and you can see it happen.
+**Why did this happen?** The chain of causes, in the order in which it happened: one sentence and one small line for each link. The order comes from when each measure left its "no change" line. **An order in time does not prove a cause.** So each link can be
+switched off, and the run repeated without it.
 
-![Three hundred households as marks, colored by their state, in three different months](images/ux-3-crowd.png)
+![Six links from less work in A to cheaper goods for all](images/screen-3-why.png)
 
-**"What happened to this one?"** You click one mark, and it becomes a family. Both lose their jobs, six months of savings, and then the needs are not covered. A
-percentage has become a story.
+**People.** One mark is one family, so one sees both levels of the model at once: each family, and what they add up to. The families stand in groups by the professions in the home. Beside it stands the simple guess (REQ-133).
 
-![One family's income, spending and savings month by month](images/ux-4-family.png)
+![500 families as marks in three groups, year 3](images/screen-4-people.png)
 
-**"Why didn't they just move to another profession?"** Some did. You see where they went, and who is still looking: almost all from A.
+**One family.** Income against needs, month by month; below, what each adult was doing; below that, the events in words. An average has become a story. It is one family from one run, and the screen says so.
 
-![Flows of people between professions](images/ux-5-moves.png)
+![One family over ten years: both lose their jobs, savings carry them, one moves to the other profession](images/screen-4-family.png)
 
-**"But if production is the same, where did the money go?"** Wages were cut in half, and a new arrow appeared: profit to the owners. Spending did not change, but
-it is other people who spend.
+**Compare.** A row for each measure, a column for each option, both sets one under the other. No option is marked as the best: the tool shows who gains and what it costs, and the user decides.
 
-![Money flows between households, firm and government before and after](images/ux-6-money.png)
+![Doing nothing, reskilling, and the same money to people](images/screen-5-compare.png)
 
-**"Is it always like this?"** The last and most important picture. It shows one of the three tests of REQ-86, hardship; the real screen lets the user choose which. This is no longer one story but a map of conditions: where capacity grows easily and ownership is
-spread, few are in hardship; in the opposite corner many are. Beside it, how often each conclusion holds.
+**How sure.** Each guess is moved alone from its low to its high value. A long line is a guess that matters. The blue area is where the test passes, so a line that enters it is a guess that can change the answer. This tells the user **which fact to look for
+in the real world**. Guesses moved together can turn the answer earlier, and the screen says that too.
 
-![A grid of hardship by ownership and ease of growing capacity, and how often conclusions hold](images/ux-7-conditions.png)
+![Which guess moves the number of jobs in year 10](images/screen-6-how-sure.png)
 
-**What the user should be able to say at the end:** not "AI causes unemployment", but *"in this economy, a change like this hurts mostly homes where both work in the same
-profession; whether it ends well depends on who keeps the saving and on whether people spend more; and this held in most of the settings I tried."* (An example of the form, not a result.)
+**One click away from Trends, not drawn yet:** moves between professions (who left, where they arrived, who got stuck), and a map of where the money goes between families, firms, bank and government in a chosen month. They answer "why", so they belong to that screen.
 
-#### Rules for the screen
+#### The visual language
 
-- **Every number is beside the same number without the change.** A number alone says little.
-- **The verdict comes first:** each test of REQ-86 with a tick or a cross, and the number of months after the change at which it was read.
-- **A mark in the crowd shows the worst state** that is true for the household: hardship, then debt, then living on savings.
-- **The dials that decide come first.** The settings of REQ-93 are on the screen; the others are behind "advanced".
-- **The normal view is a range, not a line:** the band over many runs is always shown, and the number of rejected settings beside it.
-- **The run without the change is a dashed gray line,** and blue is kept for the change. (Most of the sketches follow this.)
-- **Assumptions are visible.** Settings marked `ASSUMPTION` look different, and a result says which ones it rests on.
-- **A result is never shown as a forecast.** The wording is "in this economy, with these settings".
-- **Families have stories, not only averages.** From any chart one can reach the households behind it.
-- **A run starts when the user asks,** not at every movement of a slider, because a run takes time. Progress is shown, and a run can be stopped.
+![Lines, marks, tags and words that mean one thing everywhere](images/screen-language.png)
+
+| Thing | Always looks like |
+|---|---|
+| A group | One color **and** one kind of line, on all screens: A orange and solid, B blue and dashed, families with both green and dotted. Many groups: the user picks up to four, and the others are gray |
+| The whole economy, and products | Dark and solid |
+| No change | Thin, dashed, gray |
+| The range over many runs | A shade around the line: 8 of 10 runs fall inside |
+| The state of a family | The shape: a dot, a half-filled circle, a square. The worst state wins |
+| Where a number comes from | A tag: *data*, *guess*, *choice* |
+
+- **Words that mean one thing.** *Holds:* the same in both sets, and in at least 80% of the settings. *Undetermined:* it depends on a choice, and the screen says on which.
+- **What we do not do:** two scales in one chart; green for good and red for bad, because what is good for one family is bad for another; a number without "no change" beside it; more than four charts before somebody asks.
+- **Nothing is told by color alone.** Everything works with the keyboard, and each chart has a table behind it that can be saved.
+- **A run starts when the user asks,** not at every movement of a slider. Progress is shown, and a run can be stopped. The first repeat is shown at once, marked "one run".
 - **Economic terms are explained** where they appear, in one sentence.
+- **A phone is for reading,** not for building: the same screens in one column.
 
-**Three ways to use the same engine**
+#### Three ways to use the same engine
 
 | Way | Good for |
 |---|---|
@@ -635,18 +626,29 @@ profession; whether it ends well depends on who keeps the saving and on whether 
 | Terminal command | Repeating exactly, and running many |
 | Notebook | Digging into one run with one's own analysis; optional |
 
+**A risk in the chosen technology.** Streamlit runs its program again after each movement of a control. A slider that moves four charts and 500 marks together, or plays by itself, may be slow there *(not tried)*. The proposal: keep Streamlit for World, Change and Compare, and draw the
+results in one small page inside it that receives all months at once. This is open question Q26, and is tried before the screen is built.
+
 | ID | Requirement |
 |---|---|
 | REQ-100 | The screen contains no economic logic. Everything it does can also be done from the terminal, with the same result |
 | REQ-101 | A change can be defined, run and compared with the run without it, entirely from the screen |
 | REQ-102 | What was set on the screen can be saved as the same text files the terminal uses, and opened again |
-| REQ-103 | A single household can be followed month by month: income, spending, savings, debts, jobs |
+| REQ-103 | A single household can be followed month by month: income, needs, spending, savings, debts, and what each adult was doing |
 | REQ-104 | A run that fails the balance check, or an economy that is not stable, is shown clearly and its results are not presented as valid |
+| REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership, or doing nothing and a policy |
 | REQ-106 | A new user can pick a ready economy, add a change and see the result without typing a number that is not part of the change |
 | REQ-107 | Each ready economy has passed the balance and stability checks |
-| REQ-108 | A change is shown as a sentence and as a curve before it is run |
+| REQ-108 | A change is shown as a sentence or a table, and as a curve, before it is run |
 | REQ-109 | The crowd view shows every household in any month, and a click opens its story |
-| REQ-105 | Two or more runs can be compared side by side, for example equal and concentrated ownership, or doing nothing and a policy |
+| REQ-135 | One window with a home and six steps. New parts of the model do not add steps |
+| REQ-136 | One time slider for all result screens, which keeps its position between them and can play by itself |
+| REQ-137 | The switch between the two sets of choices is on every result screen, with one line for each test that says whether the sets agree |
+| REQ-138 | The title of Trends is the finding and the guess on which it turns. It is put together from fixed sentences and the tests, not written freely, so the same results always give the same title |
+| REQ-139 | Each link in the chain of causes names the measure, the month in which it left the "no change" line, and the run without that link, if it was made. Until then it says "came after", not "because of" |
+| REQ-140 | Numbers on different screens that have the same name come from the same runs. If they come from another experiment or another number of runs, the screen says so |
+| REQ-141 | What the user expected is saved with the experiment and shown beside the finding |
+| REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 
 ### 1.14 Settings
 
@@ -754,7 +756,7 @@ table) are in its own file and are not listed here.
 
 | # | Question | Where |
 |---|---|---|
-| Q6 | How do we show the trend of the economy, and of each group? *The owner wants to discuss it with the screen chapter.* The reviewers: lines over time for each group, with and without the change | Interview 6, 1.9, 1.13 |
+| Q6 | The screen chapter, as proposed on 2027-01-02: how the tool is organized, and how the trend of each group is shown. The owner reviews it first, then reviewers from outside | 1.13 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -767,6 +769,7 @@ table) are in its own file and are not listed here.
 | Q18 | Sources for the facts of REQ-78 and REQ-131 | |
 | Q24 | The start of an economy whose population already grows | REQ-128 |
 | Q25 | Try the rest of the input model: groups, public services, new skills, wants that move, several drivers | [Input model](input_model.md), section 9 |
+| Q26 | Is the time slider quick enough in Streamlit, or do the result screens need one small page inside it? To be tried before the screen is built | 1.13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
 
@@ -799,6 +802,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | *Proposed, not decided:* the screen chapter is written again in two levels: one window with six steps, and one visual language. All screens drawn with output of the throwaway program | Owner asked for two levels, everything defined, for his review and then an external one |
 | 2027-01-02 | **The definition of the model is complete enough to continue,** and is updated as we progress. Next: the chapter about the screen | Owner |
 | 2027-01-02 | Firms close 2% of the gap in their machines each month, not 1%; poor families are defined so that they stay | Owner agreed that Claude works on these two problems; the form is Claude's |
 | 2027-01-02 | **The recommendations of the big review are adopted:** every result about jobs under two sets of choices; people are replaced before any conclusion; the headline is the guess that decides; 20 years by default; the corrections of pay, margin, adoption and trade; a smaller first version | Owner: "Adopt the recommendations and fix it". The exact form is Claude's |

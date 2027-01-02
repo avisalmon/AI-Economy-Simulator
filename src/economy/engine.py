@@ -128,7 +128,8 @@ def open_state(economy: Economy, settings: Settings, start: Start) -> State:
         ledger.put("made", firm, ("stock", g), in_units(stock, THINGS), in_units(stock * start.cost[g]))
         for h, each in product.materials.items():
             amount = spare * each * made
-            ledger.put("bought", firm, ("materials", h), in_units(amount, THINGS), in_units(amount * start.price[h]))
+            pieces = in_units(amount, THINGS)
+            ledger.put("bought", firm, ("materials", h), pieces, in_units(amount * start.price[h]) if pieces else 0)
         amount = spare * product.machines * made
         ledger.put(
             "bought", firm, ("machines", maker), in_units(amount, THINGS), in_units(amount * start.price[maker])
@@ -324,7 +325,7 @@ def run_month(state: State) -> Month:
         book.step = step.number
         try:
             step.run(state, work)
-            book.check()
+            book.check(from_the_start=step is STEPS[-1])
         except LedgerError as error:
             whose = (
                 "The program has no rule for this yet; your file is not wrong."
@@ -356,10 +357,12 @@ def _record(state: State) -> Month:
         f"{item[0]} of {item[1]}, {book.name(owner)}": pair[0] - book.opening_things.get((owner, item), (0, 0))[0]
         for (owner, item), pair in book.things.items()
     }
-    # Each purchase is off by up to half a unit of the thing, and each payment by half a unit of money.
-    purchases = sum(why == "sold" for why, *_ in book.thing_entries)
+    # Each purchase is off by up to half a unit of the thing, and each payment by half a unit of money. What was made
+    # is off by half a unit too, and its materials by as much as they are in one unit.
+    in_recipes = sum(each for product in state.economy.products.values() for each in product.materials.values())
+    purchases = sum(why == "sold" for why, *_ in book.thing_entries) + in_recipes
     limit = purchases * 0.5 / THINGS * max(state.price.values()) * MONEY + 0.5 * len(book.entries)
-    things_limit = 0.5 * (1 + len(book.thing_entries))
+    things_limit = 0.5 * (1 + len(book.thing_entries) + in_recipes)
     return Month(
         state.month, book.entries, book.thing_entries, dict(payments), flows, moves, things, limit, things_limit
     )

@@ -12,7 +12,7 @@ from economy.ledger import MONEY, THINGS, in_units
 from economy.settings import Settings
 from economy.setup.description import economy_from_dict
 from economy.setup.start import calculate_start
-from worlds import CORE, THREE, UNEQUAL, UNEQUAL_PURCHASES, UNEQUAL_SETTINGS
+from worlds import CORE, THREE, UNEQUAL, UNEQUAL_PURCHASES, UNEQUAL_SETTINGS, changed
 
 WORLDS = [(CORE, {}), (UNEQUAL, UNEQUAL_SETTINGS), (UNEQUAL_PURCHASES, {}), (THREE, {})]
 NAMES = ["core", "unequal", "purchases", "three"]
@@ -135,6 +135,7 @@ def test_nothing_moves(world, chosen):
     assert month.things_moved and all(abs(n) <= 0.005 * THINGS for n in month.things_moved.values())
     assert month.nothing_moved
     purchases = sum(why == "sold" for why, *_ in month.things)
+    purchases += sum(each for p in world["products"].values() for each in p["materials"].values())
     dearest = max(state.price.values()) * MONEY
     assert month.limit == pytest.approx(0.0005 * purchases * dearest + 0.5 * len(month.entries))
 
@@ -476,6 +477,45 @@ def test_a_firm_repays_no_more_than_it_has():
     assert book.wallets[firm] == 0
     repaid = [n for _, why, by, _, n in month.entries if (why, by) == ("loan repaid", firm)]
     assert 0 < repaid[0] < 300_000 * MONEY / 24
+
+
+def test_a_trace_of_a_material():
+    """It rounds to nothing. The saboteur found that the run stopped."""
+    state, _ = opened(changed(CORE, ("products.X.materials", {"Y": 0.0000002})), {})
+    assert state.ledger.things[state.firms["X"], ("materials", "Y")] == [0, 0]
+    assert run_month(state).nothing_moved
+
+
+@pytest.mark.parametrize("pack", [10, 100, 280])
+def test_larger_units_are_no_false_alarm(pack):
+    x = CORE["products"]["X"]
+    state, start = opened(
+        changed(
+            CORE,
+            ("products.X.work", {p: n * pack for p, n in x["work"].items()}),
+            ("products.X.materials", {"Y": 0.1 * pack}),
+            ("products.X.machines", 20 * pack),
+            ("products.X.normal", {"adult": 1 / pack, "child": 0.5 / pack}),
+            ("government.buys", {"X": 200 / pack, "Y": 200}),
+        ),
+        {},
+    )
+    month = run_month(state)
+    assert month.nothing_moved
+    assert month.flows["purchases by households"]["firms"] / MONEY == pytest.approx(12421.7, rel=2e-4)
+
+
+def test_a_change_of_old_entries_stops_the_run(monkeypatch):
+    state, _ = opened(CORE, {})
+    last = engine.STEPS[-1]
+
+    def forget(state, work):
+        last.run(state, work)
+        state.ledger.entries.pop(0)
+
+    monkeypatch.setattr(engine, "STEPS", [*engine.STEPS[:-1], engine.Step(12, "time passes", forget)])
+    with pytest.raises(MonthStopped, match="month 1.*mistake in the program"):
+        run_month(state)
 
 
 def test_things_that_move_are_not_nothing():

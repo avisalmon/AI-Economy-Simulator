@@ -307,7 +307,12 @@ class TestTwoRulesForSavings:
         # X in packs of 1,000: 1/1,000 of a pack is worth 5.8, and rounding would be seen in the results.
         (changed(CORE, ("products.X.work", {"A": 300, "B": 100}), ("products.X.materials", {"Y": 100}),
                  ("products.X.machines", 20000), ("products.X.normal", {"adult": 0.001, "child": 0.0005}),
-                 ("government.buys", {"X": 0.2, "Y": 200})), {}, "product X: one unit costs .* smaller units"),
+                 ("government.buys", {"X": 0.2, "Y": 200})), {}, "product X: only 1.44 units .* smaller units"),
+        # A small part of the economy, so the totals do not show it. Its own firm is wrong by a quarter.
+        (changed(THREE, ("products.Z.normal", {"adult": 0.00001, "child": 0}), ("government.buys", {"X": 120, "Y": 90}),
+                 ("products.Z.work", {"A": 50, "B": 70, "C": 300}),
+                 ("products.X.work", {"A": 0.3, "B": 0.1, "C": 0.1})),
+         {}, "product Z: only .* smaller units"),
         # The firm without cash is the reason. The search also meets impossible taxes, and the tax was blamed.
         (changed(CORE, ("products.X.first_margin", 0.08), ("products.Y.first_margin", 0.61),
                  ("government.taxes", {"wages": 0.05, "profits": 0.07, "purchases": 0, "income_from_assets": 0.22}),
@@ -325,7 +330,8 @@ class TestTwoRulesForSavings:
     ],
     ids=["children", "government buys", "machines", "jobs outside firms", "not needed", "tax rate", "debt", "adverts",
          "tax just above", "no taxes", "a firm loses", "the bank loses", "low taxes", "no cash", "income support",
-         "nothing wanted", "product not bought", "price is rounding", "large packs", "cash before tax",
+         "nothing wanted", "product not bought", "price is rounding", "large packs", "small and dear",
+         "cash before tax",
          "payout", "buffer", "lowest margin", "wage floor"],
 )  # fmt: skip
 def test_a_start_that_cannot_exist_is_refused(world, settings, reason):

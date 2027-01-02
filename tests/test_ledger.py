@@ -167,6 +167,26 @@ def test_the_check_after_a_check_still_sees_everything(ledger):
         ledger.check()
 
 
+def test_a_change_of_what_was_already_checked_is_seen_at_the_end(ledger):
+    ledger.pay("wages", X, HOUSE, 10)
+    ledger.check()
+    ledger.entries.clear()
+    with pytest.raises(LedgerError, match="no payment explains"):
+        ledger.check(from_the_start=True)
+
+
+def test_things_that_disappear_are_seen(ledger):
+    del ledger.things[X, STOCK]
+    with pytest.raises(LedgerError, match="stock of X: firm X"):
+        ledger.check()
+
+
+def test_nothing_is_taken_from_nothing(ledger):
+    ledger.put("made", Y, STOCK, 0, 16)  # wages were paid and nothing was made: the value waits for the next piece
+    assert ledger.take("used", Y, STOCK, 0) == 0
+    assert ledger.things[Y, STOCK] == [0, 16]
+
+
 def test_the_lists_given_at_the_opening_stay_as_they_are():
     wallets = [5, -5, 0]
     members = [("households", ""), ("bank", ""), ("government", "")]

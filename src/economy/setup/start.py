@@ -17,7 +17,7 @@ AVERAGE_LEVEL = 1.5  # experience is spread evenly, from a beginner (1) to the e
 HIGHEST_TAX = 0.7  # REQ-54
 SMALLEST_PRICE = 1e-9  # as a part of the highest price; below it a price is 0 and the rest is rounding
 ROUNDING = 1e-9
-LARGEST_ROUNDING = 1e-4  # of the income of all households: what rounding one purchase may cost
+FEWEST_MADE = 5  # units of a product in a month: then rounding to 1/1,000 is at most 1/10,000 of it
 CLOSE_ENOUGH = 1e-12  # largest relative change in the last round
 MOST_ROUNDS = 1000
 HIGHEST_ON_THE_WAY = 0.95  # a tax rate while the start is searched for; what ends above HIGHEST_TAX is refused
@@ -235,14 +235,13 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
                 f"{costs + new:,.0f} for a month of wages, materials and machines. It would borrow every month. "
                 "Raise cash_buffer first, in the settings. A lower payout or a higher first_margin may also be enough"
             )
-    # Things are counted in 1/1,000. If that is worth much, rounding is seen in the results.
-    dearest = int(np.argmax(price))
-    if price[dearest] / THINGS / 2 > LARGEST_ROUNDING * income:
-        raise StartRefused(
-            f"product {products[dearest]}: one unit costs {price[dearest]:,.0f}, and all households together have an "
-            f"income of {income:,.0f} a month. The program counts in 1/{THINGS:,} of a unit, and that is too coarse "
-            "here. Describe the product in smaller units"
-        )
+    for g, amount in zip(products, made, strict=True):
+        if 0 < amount < FEWEST_MADE:
+            raise StartRefused(
+                f"product {g}: only {amount:.3g} units are made in a month. The program counts in 1/{THINGS:,} of a "
+                "unit, and that is too coarse here. Describe the product in smaller units, for example one piece "
+                "instead of a pack"
+            )
 
     firm_jobs = made[:, None] * work * recipe_scale / AVERAGE_LEVEL
     openings = [_openings(p, people[i], employed[i], settings) for i, p in enumerate(professions)]

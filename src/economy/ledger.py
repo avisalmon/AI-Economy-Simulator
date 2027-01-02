@@ -112,9 +112,12 @@ class Ledger:
         self.step = 0
         self.opening = (list(self.wallets), list(self.loans), list(self.debt))
         self.opening_things = {key: tuple(pair) for key, pair in self.things.items()}
-        # What the entries explain, as far as they were checked.
-        self._explained = {"wallets": list(self.wallets), "loans": list(self.loans), "debt": list(self.debt)}
-        self._explained_things = {key: list(pair) for key, pair in self.things.items()}
+        self._forget_checks()
+
+    def _forget_checks(self) -> None:
+        """What the entries explain is the opening, until the entries are read."""
+        self._explained = dict(zip(("wallets", "loans", "debt"), map(list, self.opening), strict=True))
+        self._explained_things = {key: list(pair) for key, pair in self.opening_things.items()}
         self._checked = self._checked_things = 0
 
     # Money
@@ -190,7 +193,7 @@ class Ledger:
         if value is None:
             value = average_cost(pair[1], amount, pair[0])
         _whole(value, reason)
-        if value > pair[1] or (amount == pair[0] and value != pair[1]):
+        if value > pair[1] or (amount == pair[0] and value != pair[1] and amount):
             raise LedgerError(
                 f"{item[0]} of {item[1]}: {self.name(owner)} has a value of {_money(pair[1])}, and {_money(value)} "
                 f"is to be {reason}"
@@ -202,8 +205,13 @@ class Ledger:
 
     # The check
 
-    def check(self) -> None:
-        """Opening + entries = now, for everybody; and each account adds up to 0 (REQ-70, 71)."""
+    def check(self, *, from_the_start: bool = False) -> None:
+        """Opening + entries = now, for everybody; and each account adds up to 0 (REQ-70, 71).
+
+        It reads only the entries since the last check, which is fast. From the start of the month it reads all.
+        """
+        if from_the_start:
+            self._forget_checks()
         for name, now in (("wallets", self.wallets), ("loans", self.loans), ("debt", self.debt)):
             if sum(now):
                 raise LedgerError(f"the {name} of all together should come to 0, and come to {_money(sum(now))}")
@@ -229,7 +237,7 @@ class Ledger:
             pair[1] += sign * value
         self._checked_things = len(self.thing_entries)
         if things != self.things:
-            owner, item = next(key for key in self.things if things.get(key) != self.things[key])
+            owner, item = next(key for key in {**things, **self.things} if things.get(key) != self.things.get(key))
             raise LedgerError(f"{item[0]} of {item[1]}: {self.name(owner)} has an amount that nothing explains")
 
     def name(self, member: int) -> str:

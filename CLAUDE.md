@@ -29,9 +29,11 @@ updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.
 
 ## Standing rules
 
-1. **Gates are real.** Interview, thin spec, data model, **owner approval**, full spec, backlog, sprints. Never skip ahead.
+1. **Gates are real.** Interview, thin spec, data model, **owner approval**, full spec, backlog, epics. Never skip ahead.
+   **Inside an epic do not stop:** run sprint after sprint, with reviewers before and after each one, and meet the owner only at the end of the epic
+   ([methodology](docs/methodology.md), section 3). The first epic starts when the owner says "start".
    An approval that leaves an open question unanswered does not answer that question.
-2. **One question at a time.** The owner often works by voice.
+2. **One question at a time,** and inside an epic none: decide, mark it as yours, and show it at the end of the epic. The owner often works by voice.
 3. **The spec and the backlog are the two sources of truth**, updated together, in the same commit as the work or decision.
 4. **Tests first.** Write the failing test, see it fail, then write the code.
 5. **The virtualenv is the folder `env/`, local only, never committed.** What goes in git is `requirements.txt` (runtime) and

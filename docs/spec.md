@@ -1262,6 +1262,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | **Claude runs a whole epic without stopping, and meets the owner at its end.** Reviewers before and after each sprint | Owner |
 | 2027-01-02 | **Twelve epics instead of ten.** Testing the guesses comes before help and includes the repair of the history test; AI is split from trade; new products come before trade; loans, caution and pensions come before real data | Owner adopted, after three reviewers |
 | 2027-01-02 | The road is a list of epics, in section 0a, and replaces the nine steps of 1.10a. First with ten titles | Owner |
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |

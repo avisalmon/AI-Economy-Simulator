@@ -6,7 +6,9 @@ It is a **living file**: when we learn something, it is added here with what hap
 
 ## 1. The sequence
 
-Each step waits for the owner before the next one starts.
+Each step waits for the owner before the next one starts. **From step 6 on he is met only at the end of each epic** (section 3).
+
+*An epic* is a large step that ends with something one can run or learn from (spec, 0a). *A sprint* is a small piece of an epic.
 
 | Step | Output | Gate |
 |---|---|---|
@@ -14,8 +16,8 @@ Each step waits for the owner before the next one starts.
 | 2. Thin spec | `spec.md` section 0: one short chapter in plain words | Owner approves |
 | 3. Data model | `data_model.md`: agents, what each one owns and owes, how they relate, how money moves | **Hard stop: owner approves, and can explain it in their own words** |
 | 4. Full spec | The rest of `spec.md`, in high-level chapters | Owner approves |
-| 5. Backlog | `backlog.md`: epics, then sprints, each item tied to a spec section | Owner approves the first sprint |
-| 6. Sprints | Working, tested code, one sprint at a time | Definition of done, below |
+| 5. Backlog | `backlog.md`: epics, each item tied to a spec section | Owner approves the requirements of the first epic, and says "start" |
+| 6. Epics | Working, tested code, sprint after sprint without stopping | **Owner reviews at the end of each epic.** Inside it: reviewers before and after each sprint, and the definition of done |
 
 **Why the data model comes before the full spec.** It is what everything else stands on, and it is expensive to change once code
 depends on it. In a simulator it is most of the design: a missing debt or an unowned profit makes every later result wrong.
@@ -31,10 +33,63 @@ each one is asked and answered by itself.
 - Status words: `IDEA`, `TODO`, `WIP`, `DONE`, `DROPPED`. Status changes in the same commit as the work.
 - Decisions go in the spec's decisions log: date, decision, why.
 
-## 3. Sprints
+## 3. Epics and sprints
+
+Decided by the owner on 2027-01-02.
+
+### The loop
+
+**Claude runs an epic from beginning to end without stopping, and meets the owner only at its end.**
+
+| Step | What happens |
+|---|---|
+| 1. Cut the epic | The epic is divided into sprints, in the backlog. The reviewers of the first sprint judge this list too |
+| 2. Plan the sprint | One page, `docs/sprints/E1-S1.md` (epic 1, sprint 1): the goal, the requirements, the tests that will prove them, what one will be able to run, and what is not in it |
+| 3. **Review before** | The reviewers read the intent, the spec, the backlog and the plan, and answer one question: *is this the right thing to do now?* |
+| 4. Work | Test first, see it fail, write the code, see it pass (section 4) |
+| 5. Check | The **whole** test suite, also of all earlier sprints, and the definition of done below |
+| 6. **Review after** | The reviewers look at the work itself: they run it, read the code and the tests, and compare it with the plan and the spec |
+| 7. Close | Faults are corrected, and the whole suite runs again. Plan, answers and corrections are in the sprint's page. Commit, push, and **go straight on to the next sprint** |
+
+### The reviewers
+
+The same four views, before and after each sprint. Each review is made by a fresh agent that did not see the work being made.
+
+| Reviewer | Looks at | Before the sprint | After the sprint |
+|---|---|---|---|
+| **The general one,** on the strongest model there is (today Fable 5.2) | The whole: intent, spec, order, quality | Is this the right next step? Is something missing, or too much? | Does it do what the plan and the spec say? Is the code clear? |
+| **User experience** | Whoever uses it. Before there are screens: files, commands, error messages, tables, charts and the guide | Will somebody be able to use and understand the result? | Uses it like a beginner, and reports each place where he got stuck |
+| **Economy and statistics** | The rules, the numbers and what may be concluded | Are the rules and the tests right, and can they show an error? | Recalculates some numbers by himself, and checks each sentence about a result |
+| **The saboteur** (Claude's addition) | How it could be wrong while everything looks right | Names three ways in which all planned tests pass and the result is still wrong. A test is added for each that is real | Breaks the code on purpose, in a copy, in five places. Each break that no test notices becomes a new test |
+
+- **They read and do not change.** Whoever wants to run or break something works in a copy.
+- **Each answers:** *go*, *go after these corrections*, or *no*, with reasons and with what was not checked.
+- **A "no", or a fault that makes a result wrong, is settled before going on.** The corrected version goes back to that reviewer, at most twice. If they still disagree, Claude decides, writes down why, and **shows it to the owner at the end of the epic**. Nobody can decide against a failing test, or money that does not balance.
+- **Claude checks each finding** before acting on it. Reviewers are wrong too.
+- **They are AI.** They do not replace tests, and they do not replace the owner.
+
+### Questions on the way
+
+- **Claude does not stop to ask.** He takes the choice that is easiest to change later, marks it as his, and brings it to the end of the epic.
+- **What the owner approved is not changed on the way.** If it turns out to be wrong, the work goes on by the approved rule, and the proposal waits for him.
+- **Three things do stop the work:** a step that cannot be undone outside the repo; a step that costs money or needs a secret; and a fault in something approved, without which nothing else in the epic can go on.
+- If a working session ends in the middle, the backlog and the sprint's page say where to continue.
+
+### The end of an epic
+
+The owner gets one page, and something to run:
+
+1. What he can do now that he could not do before, and how to try it.
+2. What we found, and how far to believe it.
+3. What Claude decided alone, and every place where a reviewer was overruled.
+4. What is not done or weak, and how many tests ran.
+5. The next epic: its requirements, and its sprints in one line each.
+
+**The next epic starts only after the owner says so.**
+
+### What a sprint is
 
 - A sprint is small and ends with something that runs and can be looked at, not with "half of a layer".
-- At the start: list the items and the tests that will prove them.
 - **Simplest whole economy first.** A tiny closed economy that balances comes before any detail. Then add one mechanism at a time,
   so that when a result changes we know what changed it.
 - Research and real data are their own items. Prove a data source on one small slice before importing all of it.
@@ -47,6 +102,7 @@ each one is asked and answered by itself.
 - [ ] Every new parameter has a source or is marked `ASSUMPTION`
 - [ ] Somebody looked at the output as a chart and checked it makes sense against the inputs
 - [ ] Spec, data model and backlog match the code
+- [ ] The reviewers saw the plan and the work, and every finding was corrected or answered
 - [ ] Anything learned is in this file and in `lessons_log.md`
 
 ## 4. Test-driven development

@@ -30,12 +30,18 @@ outputs, validation, limits. Give each requirement an ID. Each behaviour rule st
 
 **Backlog.** Epics, then sprints. The first sprint is the smallest whole economy that balances.
 
-**Sprint** (only when the phase allows code):
-1. List the items and the tests that will prove them. Get a yes.
+**Epic** (only when the phase allows code, and the owner said "start"). Follow `docs/methodology.md`, section 3. Run all its sprints without stopping; do not
+ask the owner for a yes inside the epic. At its end give him the page described there, and wait.
+
+**Sprint:**
+0. Write the plan in `docs/sprints/`. Send it to the four reviewers (general on the strongest model, user experience, economy and statistics, saboteur). Settle their findings.
+1. List the items and the tests that will prove them in that plan.
 2. Check the environment: `env/` exists and matches `requirements-dev.txt`.
 3. For each item: failing test, see it fail, code, see it pass.
 4. Run the `verify-simulator` skill.
-5. Update the status and docs in the same commit. Show the owner the result as a chart or table, and what it does **not** show.
+5. Send the work to four fresh reviewers with the same views. Check each finding, correct, and run the whole suite again.
+6. Update the status, the docs and the sprint's page in the same commit, push, and start the next sprint. The results, and what they do **not** show, are collected for the
+   owner's page at the end of the epic.
 
 ## 3. Economics in the spec
 
@@ -44,5 +50,5 @@ and check it. If you could not check it, write `UNVERIFIED` beside it.
 
 ## 4. End of a step
 
-Commit with what and why. Tell the owner in two lines what now exists and the single next question or step.
+Commit with what and why. Outside an epic, or at its end: tell the owner in two lines what now exists and the single next question or step.
 Something went wrong or was corrected? Add the rule to the methodology and a dated line to the lessons log.

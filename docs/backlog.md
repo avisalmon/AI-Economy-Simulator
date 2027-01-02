@@ -66,7 +66,8 @@
 | Two corrections in the approved core (REQ-44, 47), and its tables run again | DONE, adopted by the owner |
 | Explain the second bad time of the poor after half of the machines is destroyed | DONE: mostly because nobody is replaced in the core |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
-| Epics and first sprint planned, approved | TODO |
+| The way of working: whole epics without stopping, four reviewers before and after each sprint ([methodology](methodology.md), section 3) | DONE, decided by the owner |
+| Requirements of epic 1 approved, and "start" from the owner | TODO |
 
 ## Later stages (not planned yet)
 

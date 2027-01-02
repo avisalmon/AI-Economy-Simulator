@@ -397,3 +397,58 @@ Calculated with the throwaway program: X needs 40% less work of A over 5 years, 
 Done afterwards, not reviewed: the policy form, chance on Compare and the explained debt, and sheet 2 on Why and One family.
 
 The corrected screens were not reviewed again.
+
+## The third cycle: eight reviewers on the whole
+
+2027-01-02. Eight AI reviewers, each with one job, on the spec, the screens and the numbers. They are not people. The owner had asked for another cycle and for no more questions, so what follows was decided by Claude.
+
+| Reviewer | Scores |
+|---|---|
+| Designer | Experience 6, graphics 7 |
+| Economist | Model definition 6, policy conclusions 4 |
+| Statistician, with 96 new runs of his own | Correct numbers 8, reading of them 6 |
+| Software architect | Completeness 6, consistency 5 |
+| Data engineer | Entering data by a program: idea 6, definition 3 |
+| Skeptical journalist | Documents 7, screens 4 |
+| Curious visitor | No score |
+| Product lead | Fit to the goal 7, readiness 4 |
+
+**Together they say:** the core and its first steps can be planned after corrections. Conclusions about policies were not ready. Entering data by a program is not ready to be planned. **Nobody read the upward roll as time**, which was the main fault of the cycle before.
+
+### What was wrong, and what was done
+
+| What they found | Who | What was done |
+|---|---|---|
+| **"Reskilling helps jobs for ten years, on both sheets" holds only for perfect training.** Half as good, it does not on sheet 2 | Economist, skeptic, designer | New title, a column *half as good*, and REQ-116: a title may say only what holds for both |
+| **On sheet 2 reskilling later costs jobs.** We had called it "no clear difference" | Statistician | Confirmed with 96 runs: −0.30 ± 0.07 points in years 10 to 20. Said on the screen and in the core example |
+| "Reskilling lowers the debt" comes from sheet 1, not from reskilling | Economist | Withdrawn |
+| Much of the early gain on sheet 1 is the spending, not the training | Economist | A new comparison: the same money on goods (REQ-117) |
+| Compare hides who loses | Designer, economist | What each kind of family can buy, and a box *Who gains less* |
+| **Program error:** on sheet 2 *the same money* was about a fifth more | Economist, statistician | Corrected, all policies run again |
+| The history test looks in one direction; sheet 2 fails the other way | Economist | REQ-131. At the speed of our example neither sheet passes, so jobs are *undetermined* |
+| "The truth lies between the two" has no support; single guesses lead outside | Economist, skeptic | Removed; How sure shows both sheets, and what leads beyond them |
+| Jobs were judged by year 10 alone, against our own rule | Statistician, architect, skeptic | Years 5 to 10 on all screens; REQ-86 |
+| *Could be chance* measures how many runs were made | Statistician | Three words: clear, too small to matter, not known yet (REQ-169) |
+| Poor families: three children on the screen, five dependants in the runs, and no explanation | Skeptic | Corrected and explained on Compare |
+| A cut-out picture loses "invented" | Skeptic | The words stand inside the pictures |
+| A half-rolled sheet covers curves and mixes the sheets on People | Designer | The label is on the roll; People snaps to one sheet |
+| The time slider differs between Trends and People | Designer | The same 20 years |
+| A simple change had two different curves; changes with an end, policies and learning ability had no form | Architect | [Input model](input_model.md) |
+| The number of runs contradicts itself | Architect | 2,400 runs (REQ-88) |
+| No list of the first version | Architect | Spec, 1.10a |
+| **The sender of a number decides how much it is believed** | Data engineer | The tool decides, after it looked the number up in its source (REQ-171) |
+| A record does not say what was measured, when, or of what | Data engineer | New form of a record; REQ-172 to 174, 177 |
+| "Not a forecast" would disappear with the first real number | Data engineer | It never disappears (REQ-175) |
+| A stop of the run stood last on Research | Designer | It is the title and the first box |
+
+### Not done
+
+- **Entering data by a program is still not ready.** Missing: how products are made to fit (jobs = work for one unit × units), and a trial with real sources.
+- Two rules without a formula (REQ-87, 99) and facts without limits (REQ-78) are marked *not in the first version*.
+- The handle of the sheet lies below the first screen of a small laptop.
+- The policy form shows values by tapping through them, and not as a list.
+- A view of who owns the profits, a typical and a worst family, and a screen that answers "will AI do ...?" directly.
+- The spec is long. It was not split.
+- The table of new products was not run again with averages and ranges.
+
+**The corrected rules, numbers and screens were not reviewed again.**

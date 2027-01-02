@@ -25,7 +25,7 @@ The [data model](data_model.md) says what the simulator **holds** in every month
 |---|---|---|
 | Number | Something that stays | `12` |
 | **Number over time** | A cause that may move | see below |
-| Spread | People who differ | `{average: 0.5, spread: 0.15}`, or shares such as `[10%, 20%, 40%, 20%, 10%]` |
+| Spread | People who differ | `{average: 0.5, spread: 0.15}`, evenly `{from: 0.3, to: 0.7}`, or shares such as `[10%, 20%, 40%, 20%, 10%]` |
 | Table | A link between two lists | Work of each profession in each product |
 | Rule | Money the government gives | Condition, amount, duration |
 
@@ -92,7 +92,7 @@ Example: a skill takes 3 years, the person misses 0.5 of it. For an average youn
 
 How many people are in each profession is written once, under the groups.
 
-### Population groups *(later)*
+### Population groups *(one group in the first version, several later)*
 
 People are not all the same (*owner*). A group is a name with attributes, for example a community, a region or a level of education. **The model never reads the name, only the attributes.** One group called "everybody" is allowed, and is what the core has.
 
@@ -108,7 +108,7 @@ People are not all the same (*owner*). A group is a name with attributes, for ex
 | families that start close to the edge | share | Who falls first |
 
 - **Effective years** means what people can really do, not how long they sat in school. In Israel, for example, tests of adult skills show gaps between communities that years of study alone do not explain ([Bank of Israel](https://boi.org.il/en/communication-and-publications/press-releases/skills-of-israel-s-population-by-international-comparison-initial-findings-of-the-2022-2023-piaac-survey/), found by a reviewer). With equal years the model would let all move equally easily.
-- **Learning ability has the same spread in every group.** We know of no sound measure for whole communities, and a difference typed in here would later look like a finding. Education and starting conditions carry the differences.
+- **Learning ability has the same spread in every group,** written once for the whole economy: `learning_ability: {average: 0.5, spread: 0.15}`. We know of no sound measure for whole communities, and a difference typed in here would later look like a finding. Education and starting conditions carry the differences.
 - A child belongs to the group of its parents; when they differ, to one of them at random.
 - Adults who do not look for work are not counted as unemployed. They are always shown beside it. They live in households like everybody else, and the same share of each group's new adults does not look for work; otherwise the number of workers would grow by itself.
 
@@ -253,7 +253,7 @@ worth it for  = (1 + <DIFFERENCES> - k / b) / (2 * <DIFFERENCES>)            kep
 pace          = up_to / (12 * years)
 aim           = up_to * worth it for                                        0 before `start`
 use           moves towards the aim, by at most the pace each month, up or down
-gain of users = 1 + <DIFFERENCES> * (1 - use / up_to)                       those who gain most join first
+gain of users = 1 + <DIFFERENCES> * (1 - use / up_to)                       those who gain most join first; **without `supply`: 1**
 work for one unit          = old work * (1 - use * size * gain of users)
 money saved on one unit    = b * use * gain of users - k * use
 ```
@@ -266,6 +266,8 @@ The price, the wage and the exchange rate are those of last month. It is decided
 - **Firms are slow also when it pays.** Nothing is faster than the pace.
 - **A brake that nobody enters:** when people lose jobs and pay falls, `b` falls too, and it is worth less.
 - **A driver with a price that saves nothing** (`b` is 0 or less) is not used. If it costs nothing, only the pace counts. For `new_skills` and `want_moves` nothing is saved on work, so they also follow only the pace.
+
+**A simple change has no supply,** so it moves in equal steps: halfway through "40% less over 5 years" the work is 20% less, and a size up to 100% is allowed. This is how the core example was calculated.
 
 **Check by hand.** Work for one unit 1 month, going wage 10, size 60%: `b` = 6. With `<DIFFERENCES>` 0.5:
 
@@ -309,7 +311,23 @@ A supplier inside the economy is an ordinary product in the materials table. The
 
 ### Policies and other changes
 
-Policies (REQ-115 to 117) are written in the scenario too. Every simple change of REQ-60, such as "this product needs 40% less work of A, over 5 years", is a driver with one effect and no price.
+**A simple change** (REQ-60), such as "this product needs 40% less work of A, over 5 years", is a driver with one effect and no supply. **Every effect may say how long it stays:** `lasts_months`; without it, for good. So a push of 3 months can be written.
+
+**Policies** (REQ-115 to 117) are a list in the scenario:
+
+```yaml
+policies:
+  training:
+    help: reskilling            # the ones of the first version: reskilling, higher_benefit
+    start_month: 0
+    lasts_months: always
+    after_months: 3             # without work
+    time: {low: 0.75, expected: 0.5, high: 0.5}      # part of the usual time
+    failures: {low: 0.5, expected: 0, high: 0}       # part of the usual failures
+    cost_a_month: 6             # money for each person in training
+    paid_by: debt               # or: taxes_at_once
+compare_with: [nothing, same_money_to_people, same_money_on_goods]     # always all three
+```
 
 ## 6. One example
 
@@ -477,25 +495,25 @@ A program delivers **records**, one for each number:
 ```json
 {
   "form": 1,
-  "about": "professions.teacher.education",
+  "id": "2026-IL-0412",
+  "about": "professions.teacher.education", "code": "ISCO-08 23",
   "kind": "cause",
-  "value": 15, "low": 14, "high": 16,
-  "unit": "years",
-  "place": "Israel", "year": 2026,
-  "source": "INVENTED, to show the form",
-  "strength": "guess",
-  "found_by": "research agent, run 12",
-  "found_on": "2027-01-02"
+  "measured": "INVENTED: median years of schooling of employed teachers",
+  "value": 15, "low": 14, "high": 16, "unit": "years",
+  "place": "Israel", "from": "2025-01", "to": "2025-12",
+  "publisher": "INVENTED", "address": "INVENTED", "where": "table 3, row 2", "quote": "INVENTED",
+  "found_by": "research agent, run 12", "found_on": "2027-01-02"
 }
 ```
 
 - **`about`** is the place in the description, the same path as in the files of section 6.
 - **`kind`** is `cause` or `measured`. A cause goes into the description. A *measured result*, such as how much bread was sold or how many are unemployed, is never entered (section 7). It is kept to compare it with what comes out, and to make the start fit.
-- **`strength`**, from strong to weak: `by hand`, `official total`, `statistics`, `study`, `guess`. Without a source it is a `guess`.
-- When several records speak about the same place and year, the strongest is used, and among equals the newest. The others stay visible.
+- **There is no field for strength.** The tool looks the number up at its address and decides itself: `official total`, `statistics`, `study` or `guess` (REQ-171). `By hand` can only be set by a person. Otherwise an agent could call its own invention an official total, and it would never move.
+- Which record is used: REQ-173. The others stay visible.
 
 **Making the numbers fit.** Researched one by one, they contradict each other: people bought 100 (a guess, 85 to 115), the bakeries sold 80 (a study, 78 to 88). Both become 85: the guess stops at its low.
 
+0. First each number is checked: low ≤ value ≤ high, the unit, and the order of size (a total in thousands is found here).
 1. Numbers set by hand and official totals stay.
 2. The others move as little as possible, the weaker ones more, and none leaves its low and high.
 3. If that is not enough, nothing is forced. The tool names the numbers that contradict each other, so that research returns to them, and the run does not start. The same when two numbers that may not move contradict each other.
@@ -511,3 +529,6 @@ Tried in a throwaway program, on invented tables of people by profession and ind
 | 50 × 40 | 10.6% | 9.7% | 0.2%, 0.6%, 2.2% | 0.1 s |
 
 **It makes numbers agree; it does not make them right.** In the larger table nearly all of the error stayed. For many more professions a solver for sparse tables is needed; that was not tried.
+
+
+**What must add up** is a list, and it is not written yet *(before stage 2)*. Some are sums: people by profession = all who work. Some are products: jobs = work for one unit × units made. The method above solves sums. For products one side is fixed first, or they are solved in rounds; **this was not tried**. The start of the data model (5a) then corrects recipes and tax rates by one number each. Each of these numbers is shown, and one outside 0.9 to 1.1 (`ASSUMPTION`) stops the start, because it would change official numbers through the back door. A guess of 0 may move by its high, not by a part of 0.

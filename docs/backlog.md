@@ -8,7 +8,7 @@
 |---|---|
 | Deep research report in `docs/` | DONE |
 | Development method adapted and in the repo | DONE |
-| Interview | WIP: question 5 (length of a run) is not confirmed, 6 (what a person sees) is answered in principle and waits for the screen chapter, and the list of question 2 is not confirmed |
+| Interview | DONE: answered by the owner, or adopted with his reviews |
 | The spec made consistent with itself, before the owner's own review | DONE |
 | Input model: what the user enters ([input model](input_model.md)) | DONE as a draft, waiting for review |
 | Input model: adoption, AI as an import, exports and an exchange rate tried in a small program | DONE, once; not reviewed |
@@ -34,8 +34,17 @@
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
 | Sheet 2 on Why and One family; chance on Compare, and the debt there | DONE, not reviewed |
-| Why reskilling leaves fewer jobs in year 20 when spending keeps up | DONE: one year misleads; averages are used (REQ-170) |
-| Third review cycle: the spec, the screens, and the new numbers, eight reviewers | WIP |
+| Why reskilling leaves fewer jobs later when spending keeps up | The loss is real but small (−0.3 points in years 10 to 20, 96 runs). Its cause was not tested alone |
+| Third review cycle: the spec, the screens, and the new numbers, eight reviewers ([reviews](reviews.md)) | DONE |
+| The corrections after it, with 96 new runs of every policy | DONE, not reviewed again |
+| One list of what the first version contains (spec, 1.10a) | DONE |
+| Entering data by a program: how products are made to fit, and a trial with real sources | TODO; not in the first version |
+| New products: run the table again with averages and ranges | TODO, before any conclusion |
+| Limits and sources for the facts of REQ-78; formulas for REQ-87 and 99 | TODO, not in the first version |
+| Screens: the handle visible at once on a laptop, a list of values in the policy form, who owns the profits, a typical and a worst family, an answer to "will AI do ...?" | TODO |
+| A table for a screen reader behind each picture | TODO |
+| Test with five people (1.13) | TODO, when there is something to click |
+| Split the spec into shorter files | IDEA |
 | People and How sure on a phone | IDEA: an option for later (owner) |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

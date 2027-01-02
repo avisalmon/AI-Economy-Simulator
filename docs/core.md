@@ -17,7 +17,10 @@ The [spec](spec.md) says which parts are in the core (1.10a), and the [data mode
 | How every result is measured and shown | REQ-130 to 134 |
 | The first step after the core | REQ-129: people are replaced |
 | Added after the core | REQ-114 to 117: [new products, and policies](extensions.md). REQ-118 to 128: [input model](input_model.md); its form is used in the core, with what it adds switched off |
-| Later, not part of the engine | REQ-100 to 109, the screen |
+| Later, not part of the engine | REQ-100 to 109 and 135 to 158, the screen |
+| How results are read | REQ-169, 170, 172 |
+
+The content of the **first version** is one list, in the [spec](spec.md), 1.10a. It decides where this table and that list differ.
 
 ## 2. What the user gives
 
@@ -215,9 +218,9 @@ In hardship = misses more than 5% of its needs, for lack of money or of goods. W
 | Lags | +3 / +6 | +5 / +9 |
 | Keeps up | −1 / −3 | −1 / −2 |
 
-So *lags* cannot show a long time of growing efficiency without growing unemployment. *Keeps up* can, and it leans a little the other way: slightly **more** jobs than before. The truth of this model lies between the two, and that is why both are always shown.
+So *lags* cannot show a long time of growing efficiency without growing unemployment. *Keeps up* can, and it leans a little the other way: slightly **more** jobs than before. **So both fail at 1% a year, each in its own direction:** *lags* loses too many jobs, *keeps up* gains too many. They are two cases and not two limits, and nothing says that the truth is between them.
 
-*Why it failed before:* firms closed only 1% of the gap in their machines each month. That was enough for an economy that grows by 1% a year, and not for 2%: after 20 years the industry that makes the machines lacked 5% of its own, and the jobs went with them. With 2% a month (`<BUILD SPEED>`) nothing else changed much, and quiet months stayed quiet.
+*Why it failed before:* firms closed only 1% of the gap in their machines each month. That was enough for an economy that grows by 1% a year, and not for 2%: after 20 years the industry that makes the machines lacked 5% of its own, and the jobs went with them. With 2% a month (`<BUILD SPEED>`) nothing else changed much, and quiet months stayed quiet. This number was chosen so that *keeps up* does not fail at 2%, so that part of the test proves nothing.
 
 - **How badly A+A end.** It depends on who can move, see below.
 
@@ -239,6 +242,8 @@ The same, but who reaches the end of working life is replaced in the same househ
 
 X needs 40% less work of A over 5 years, and moving is hard: three quarters of a skill are missing. 12 runs each. *Reskilling* = from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. *Half as good* = three quarters of the time, half of the failures. It costs 6 a month for each person in training, paid by the government, which buys product Y with it. *Same money* = what reskilling cost in each month, paid to people out of work in equal parts. All effects and the cost are guesses.
 
+**The next two tables are the first attempt:** single years and 12 runs. They also hold an error: when spending keeps up, *same money* was about a fifth more than what the training cost. Use the tables after them.
+
 | **People are replaced.** Compared with no change | Jobs, year 3 / 10 / 20, points | Poor families in hardship, average of 10 years, points | Can buy, year 10: A+A / A+B / B+B | Debt of the government, year 10 |
 |---|---|---|---|---|
 | **Lags:** nothing | −4.2 / −3.6 / −2.5 | −5 | +15 / +16 / +15% | −3,700 |
@@ -259,31 +264,42 @@ X needs 40% less work of A over 5 years, and moving is hard: three quarters of a
 | reskilling | +0.2 / +2.8 / +2.6 | −3 | +27 / +27 / +27% |
 | same money | 0.0 / +1.7 / +2.8 | 0 | +12 / +29 / +45% |
 
-- **Done again with 24 runs (2027-01-02, not reviewed),** people replaced, moving hard. Difference from doing nothing, with its 95% range:
+**Done again with 96 runs** (2027-01-02, after the third review; the error is corrected), people replaced, moving hard. *Same money on goods* = spent on product Y, with no training. Difference from doing nothing, averages over a period, with the 95% range of luck:
 
-| | Jobs, year 3 | year 10 | year 20 | Debt, year 10 | year 20 |
-|---|---|---|---|---|---|
-| *Lags:* reskilling | +1.2 ± 0.2 | +0.6 ± 0.2 | 0.0 ± 0.2 | −390 ± 300 | +260 ± 320 |
-| *Lags:* the same money | +0.7 ± 0.1 | +0.2 ± 0.2 | +0.3 ± 0.1 | +1,600 ± 220 | −100 ± 200 |
-| *Keeps up:* reskilling | +0.5 ± 0.1 | −0.1 ± 0.3 | **−0.7 ± 0.3** | +910 ± 630 | +1,900 ± 710 |
-| *Keeps up:* the same money | +0.3 ± 0.1 | 0.0 ± 0.2 | −0.3 ± 0.2 | +1,430 ± 460 | +1,030 ± 370 |
-
-- **Why reskilling lowers the debt when spending lags,** over about ten years against doing nothing: training costs 10,600, and other purchases and pay of the government 5,700 more; help for people without work is 4,200 lower, and taxes bring 12,600 more. So it nearly pays for itself, and by year 20 the difference may be chance. When spending keeps up it does not pay for itself. Part of the gain is not the training: the government spends the money on product Y, and that is extra demand.
-- **One year misleads; averages do not.** When spending keeps up, people and pay swing between A and B for the whole 20 years, and reskilling shifts the swing. So single years jump (−0.1 in year 10, −0.7 in year 20). Averages over a period, 24 runs, difference from doing nothing in jobs, points:
-
-| | Years 0 to 5 | 5 to 10 | 10 to 20 |
+| Jobs, points | Years 0 to 5 | 5 to 10 | 10 to 20 |
 |---|---|---|---|
-| *Lags:* reskilling | +1.0 ± 0.1 | +1.1 ± 0.1 | +0.1 ± 0.1 |
-| *Lags:* the same money | +0.4 ± 0.1 | 0.0 ± 0.1 | 0.0 ± 0.1 |
-| *Keeps up:* reskilling | +0.7 ± 0.1 | +0.8 ± 0.1 | −0.2 ± 0.2 |
-| *Keeps up:* the same money | +0.1 ± 0.0 | −0.3 ± 0.1 | 0.0 ± 0.1 |
+| *Lags:* reskilling | +0.96 ± 0.04 | +1.08 ± 0.06 | +0.03, too small to matter |
+| half as good | +0.97 | +0.64 ± 0.05 | −0.03 |
+| same money to people | +0.38 | +0.11 | +0.07 |
+| same money on goods | +0.64 | +0.30 | +0.09 |
+| *Keeps up:* reskilling | +0.72 ± 0.04 | +0.68 ± 0.09 | **−0.30 ± 0.07** |
+| half as good | +0.32 ± 0.03 | −0.12 | **−0.64 ± 0.08** |
+| same money to people | +0.12 | −0.15 | −0.03 |
+| same money on goods | +0.16 | −0.22 | −0.02 |
 
-- **So reskilling helps jobs for ten years in both sets, and more than the same money.** After that it does not. The small minus at the end fits what was seen without any change: a permanent offer of short training keeps about 3 more of 1,000 workers in training, and those do not work.
-- **Reskilling helps early in every case:** half a point to one and a half points more people with a job in year 3.
-- **Without young people it looks much better than with them.** When people are replaced, its gain in year 10 is half a point or less.
-- **In *keeps up* it also shares the gain more equally:** A+A gain more, B+B less.
-- After 20 years it makes no clear difference to the number of jobs.
-- For the poor, reskilling and the same money differ by about one point or less when people are replaced: **undetermined**.
+| Others | *Lags:* reskilling / half as good / same money | *Keeps up:* reskilling / half as good |
+|---|---|---|
+| Can buy, years 5 to 10: both in A | +3.8% | +6.1% |
+| one in A, one in B | 0 | −1.2% |
+| both in B | −3.6% | −8.8% |
+| Debt, year 10 | −425 ± 138 / +1,207 / +1,443 | +1,246 / +2,853 |
+| Debt, year 20 | +346 ± 128 / −97 / +108 | +2,244 / +2,865 |
+
+*(What families can buy is given for reskilling only.)* Paid by taxes at once (REQ-115), reskilling gives nearly the same jobs in years 5 to 10: +0.9 and +0.8.
+
+What these tables say, in this invented economy:
+
+- **Reskilling helps jobs in the first five years, on both sheets, also when it works half as well.** In years 5 to 10 that is so on both sheets only if it works as well as assumed.
+- **When spending keeps up, it later leaves slightly fewer jobs:** 0.3 points in years 10 to 20, and 0.6 when it is half as good. The first loss is real but just below what we call a difference that matters, so the screen says *not known yet* (REQ-169); the second is clear. A possible cause, not tested alone: a permanent offer of short training keeps about 3 more of 1,000 workers in training, and those do not work.
+- **Somebody pays for it:** families with both adults in B gain less than without the help, because more people look for work there.
+- **When spending lags, much of the early gain is the spending and not the training:** the same money on goods gives +0.64 of the +0.96.
+- **A lower debt is no merit of reskilling.** When spending lags, almost any spending comes back as tax. That set of choices fails the history test.
+- **Without young people it looks better than with them** (the older tables above).
+- For the poor, reskilling and the same money differ by about one point or less: **undetermined**.
+
+**Single years mislead here.** When spending keeps up, people and pay swing between A and B, one full swing in about 16 years, and reskilling shifts the swing. Averages over a period reduce this and do not remove it. The ranges above hold only luck, not our guesses.
+
+**Withdrawn:** earlier versions of this page said that reskilling helps for ten years in both sets, that it makes no clear difference after 20 years, and that it nearly pays for itself.
 
 **Why the bank does not lend to households in the core.** We tried it: poor families lived on loans for years, and after a quarter of the machines was destroyed their hardship appeared mostly in year 10, when incomes were almost normal again.
 
@@ -312,3 +328,5 @@ X needs 40% less work of A over 5 years, and moving is hard: three quarters of a
 | **After the approval:** three quiet choices decided how many jobs remain | REQ-112, 130 |
 | **After the approval:** firms bought machines too slowly for an economy that grows by 2% a year | `<BUILD SPEED>` 0.02, REQ-131 |
 | **After the approval:** poor families stopped being poor when people are replaced | REQ-129 |
+| **After the approval:** the same money was not the same when the government buys for fixed money | REQ-116 |
+| **After the approval:** the history test looked in one direction only | REQ-131 |

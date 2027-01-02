@@ -50,8 +50,13 @@ Nobody has all the skills of C at the start, in both cases. Near only means that
 - **Reskilling, in the test:** from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. It costs 6 a month for each person in training. The government pays, and **buys product Y with it**, because there is no training firm yet. All these are guesses.
 - **Half as good:** training takes three quarters of the time, and half of the failures remain. Same cost a month.
 - **The same money:** what reskilling cost in each month is paid in the same month, in equal parts, to people out of work and not in training. No tax on it. It comes on top of the income support.
+- **The same money on goods:** the same amount is spent on product Y, with no training (REQ-117).
+- **Paid by taxes at once:** the tax on pay is higher by last month's cost divided by last month's pay of all people (REQ-115).
+- **A cost is an amount of money in both sets of choices.** The first program scaled it by prices when spending keeps up; that was an error.
 
 ## 3. What we found
+
+**Read this table with care** (third review): it holds single years, 8 runs for each row and no ranges, and REQ-169 and 170 no longer allow conclusions from that. It must be run again before anything is concluded. Reskilling alone was run again, with 96 runs: see the [core example](core.md).
 
 X needs 40% less work of A over 5 years. The new product takes a fifth of the extras. All numbers: compared with **no change at all**, in both sets of choices (spec, REQ-130). **People are replaced** by young adults when they reach the end of working life (REQ-129).
 
@@ -75,7 +80,7 @@ X needs 40% less work of A over 5 years. The new product takes a fifth of the ex
 - **Holds in both sets:** a new product that only replaces other spending gives fewer jobs in year 10 than no new product.
 - **Extra spending gives more jobs, also without a new product.** When spending keeps up by itself, no new product is needed for the jobs to return.
 - **Who learns the new work? Mostly the young.** With young adults, who choose a profession, the product with far skills is made, without any policy. An earlier version of this page said that reskilling decides whether far skills are used at all. **That is withdrawn:** it came from a model in which nobody is ever young.
-- So here reskilling adds little to the number of jobs after 10 years. It helps in the first years ([core example](core.md)).
+- So here reskilling changes the number of jobs after 10 years little, **and can also lower it**. It helps in the first years ([core example](core.md)).
 
 ## 4. What is weak
 

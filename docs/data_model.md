@@ -918,7 +918,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | Left out | What it may distort |
 |---|---|
 | Different firms in the same industry | No winners and losers inside an industry; competition is a number, not a struggle |
-| Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs. An option is planned, its rule is not written yet (REQ-49) |
+| Workers and machines replacing each other smoothly | A lower wage does not bring back work that a recipe no longer needs. An option is written and was not tried (REQ-49) |
 | New kinds of work appearing by themselves | In the model new jobs come from people buying more, or from products and professions the user adds. A result with few new jobs is partly this choice |
 | Beginners and experienced people being hit differently | The model cannot show a technology that hurts young workers first. Our research reports such a result for the United States |
 | Places and commuting | Moving is easier in the model than in life |

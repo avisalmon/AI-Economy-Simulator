@@ -504,7 +504,7 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 
 ### 1.13 User experience
 
-**Status: proposed on 2027-01-02, waiting for the owner's review. After it, reviewers from outside read it.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
+**Status: proposed on 2027-01-02. The owner saw it, and six reviewers from outside read it ([reviews](reviews.md#the-screens-in-the-chosen-style-six-outside-reviewers)). The corrections after them wait for the owner.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
 and a thin screen sits on top of it, built with **Streamlit** (Python, opens in the browser on the user's own computer).
 
 All screens can be seen in one place, and some of them react: [the whole tool on screens](https://claude.ai/artifact/JBWsgcLbimFFGNKDu2wa2T) (private to the owner until he shares it). The pictures below are the same screens.
@@ -684,7 +684,7 @@ The source stays with every number. The files stay on the user's computer.
 
 ![Trends: the finding, the guess, two sheets, the years, and both sheets in a table](images/screen-3-trends.png)
 
-- **Beside each average stands how many are on the other side of it.** In year 5, families with both in A can buy 5% more on average on sheet 1, and 15 of 100 of them can buy clearly less. Without the second number the first one misleads.
+- **Beside each average stands how many are on the other side of it.** In year 3, families with both in A can buy as much as before on average on sheet 1, and yet 19 of 100 of them can buy clearly less. Without the second number the first one misleads.
 - A group is made of the families as they were when the change began. Some leave A later, and the screen says so.
 - Any measure of REQ-79 to 84 can take the place of a chart, and any chart can be split by profession, kind of family, age, wealth, or **by what the family owns**: a part of the saved work becomes profit, and the screen must be able to show who receives it. *Not drawn yet.*
 - The verdict of REQ-86 is one line for each test: what people are short of, jobs, what the poorest can buy. *Only jobs are drawn so far.*
@@ -697,7 +697,7 @@ switched off, and the run repeated without it.
 
 **People.** One mark is one family, so one sees both levels of the model at once: each family, and what they add up to. The families stand in groups by the professions in the home, on both sheets. Beside it stands the simple guess (REQ-133).
 
-![500 families as marks in three groups, year 5, on two sheets](images/screen-4-people.png)
+![500 families as marks in three groups, year 3, and both sheets in a table](images/screen-4-people.png)
 
 **One family.** Income against needs, month by month; below, what each adult was doing; below that, the events in words. An average has become a story. It is one family from one run, and the screen says so.
 
@@ -750,6 +750,9 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-140 | Numbers on different screens that have the same name come from the same runs. If they come from another experiment or another number of runs, the screen says so |
 | REQ-141 | Before the answer the user is asked for a guess, by choosing from fixed answers. He may skip it. The guess is saved with the experiment and shown beside the finding |
 | REQ-154 | Beside each average of a group stands the number of its families that are clearly on the other side: by more than 5%, each family compared with itself in the run with no change |
+| REQ-156 | Families or groups that stand side by side in one picture come from the same sheet and the same year |
+| REQ-157 | Each result screen leads to the next question with a button, also on a phone |
+| REQ-158 | A difference is written in words ("4.2 fewer", "lower") with its unit, not only with a sign, because fewer is bad for jobs and good for families in need |
 | REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
@@ -759,14 +762,14 @@ results in one small page inside it that receives all months at once. This is op
 
 ### 1.13a Look and feel
 
-**Status: the style is decided by the owner on 2027-01-02: style 15, *two sheets*.** The details below are proposed, and the owner reviews them on the screens. Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
+**Status: the style is decided by the owner on 2027-01-02: style 15, *two sheets*.** The details below were corrected after six outside reviewers, and the owner has not confirmed that the sheet now rolls upward (Q32). Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
 How it was chosen, and the 22 styles that were drawn: [reviews](reviews.md#the-screens-and-the-look-five-designers).
 
 #### The idea
 
-**The same change is calculated under two sets of rules (REQ-130). Each set is a sheet of paper, with the same charts in the same places. One sheet lies on the other, and the user rolls the upper one back with his hand. Where the lines under it go elsewhere, nobody knows the answer.**
+**The same change is calculated under two sets of rules (REQ-130). Each set is a sheet of paper, with the same charts in the same places. One sheet lies on the other, and the user rolls the upper one up with his hand. Where the lines under it go elsewhere, nobody knows the answer.**
 
-![Trends: the light sheet is rolled back over the dark one](images/screen-3-trends.png)
+![Trends: the light sheet lies on the dark one, whose edge is visible below](images/screen-3-trends.png)
 
 Why this fits the tool: its most important message is also the hardest one, "this we do not know, and here is why". In this style it is not small print but the thing one does with the hand.
 
@@ -802,24 +805,30 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 
 #### The sheet
 
-- It is rolled by pulling its edge, or with a slider below the picture, which also works with the keyboard.
-- **The roll is not time.** The years run along the bottom and have their own slider. That somebody takes sheet 2 for "later" is the largest danger of this style, and it is asked in the test in 1.13.
-- The gap between the two sheets in the chosen year is always visible, as a striped bar, wherever the roll stands. The table below shows both sheets in full. So the roll never hides a number.
-- On *Compare* the sheets lie one under the other, because there the eye must go along the rows.
-- A saved picture shows both sheets (REQ-147).
+- **It rolls upward, not sideways.** The years run from left to right, so an edge that moves sideways always stands on a year, and everybody reads the dark side as "later". All six outside reviewers did. An edge that moves up never touches the years.
+- **At rest sheet 1 covers everything except a dark strip at the bottom,** which says: "The same 20 years under other rules. Pull the edge up." The user makes the first roll himself.
+- It is moved by its yellow handle, which stands in the margin and covers no number, or with two buttons, *Sheet 1* and *Sheet 2*, which also work with the keyboard. Dragging anywhere else on the chart moves **the year**.
+- **Both sheets are on the picture of jobs in every year, wherever the roll stands:** the line of the other sheet is thin, and the area between the two is striped. The table below shows both in full. So the roll uncovers a world; it is not needed to find a number.
+- **One picture never shows groups from two sheets side by side** as if they could be compared. On *People* the whole of one sheet is shown first, and the table below counts both, beside "no change".
+- On *Compare* the sheets lie one under the other, because there the eye must go along the rows. On *How sure* both are marked on the scale. *Why* and *One family* lie on sheet 1, with the edge of sheet 2 under them.
 - More than two sets: one chooses which two lie on each other.
+
+**The page that one saves** (REQ-147) shows both sheets whole, one under the other, and "invented economy, not a forecast" stands inside each picture, so that it stays when somebody cuts a piece out.
+
+![The page to save: the finding, both sheets whole, and the table](images/screen-saved-page.png)
 
 #### Details
 
 | | Value | Note |
 |---|---|---|
-| Light sheet, dark sheet | `#FBF5E9`, `#3B1644` | Contrast of the ink: 15.8 and 15.2 |
+| Light sheet, dark sheet | `#FBF5E9`, `#3B1644` | Contrast of the ink: 15.8 and 15.2. **The dark purple is used for sheet 2 and for nothing else** |
+| The table on which the sheets lie, and the list of steps | `#F1E7D3`, `#E2D2B4` | Darker than the sheet, so that one sees paper. Buttons are ink |
 | Ink, quiet text | `#2A1230`, `#5A4655`; on dark `#FFFFFF`, `#EBDCF0` | |
 | Groups on light | `#B34700`, `#0B6F62`, `#1F55B5` | Contrast 5.1 or more |
 | Groups on dark | `#FFA877`, `#74DBC6`, `#9CC0FF` | Contrast 8.0 or more |
 | Can be changed | `#FFD447`, in fields `#FFE58A` | Contrast of the ink 12 or more |
 | Letters | Titles Bitter, everything else Source Sans 3 | Free. Hebrew needs another pair *(whether these two have Hebrew letters was not checked)* |
-| Sizes | Finding 31, titles 19, text 16, small labels 13 or more | |
+| Sizes | Finding 31, titles 19, text 16, small labels 13 or more **as seen on the screen** | Letters inside a picture shrink with it. The drawings still break this on narrow windows |
 | Movement | The sheet follows the finger. Nothing moves when nobody touched it, except *Play* | |
 
 **Known weak points**
@@ -829,6 +838,9 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 | In gray, orange and blue are nearly the same (contrast 1.3 and 1.0) | The kind of line carries the difference. Where there is no line, as in the crowd, the name of the group stands above it |
 | Ten professions are not drawn yet | To be drawn before the screen is built |
 | A version for right to left is not drawn yet | The same |
+| The drawing of People and How sure on a phone is missing; only Trends has one | To be drawn before the screen is built |
+| On *Why* and *One family*, sheet 2 is not calculated | The same |
+| On *Compare*, how much of a difference is chance is not calculated. And debt is lower with reskilling than without, although it costs money: not explained yet | Said on the screen (chance) and here (debt). To be checked before anybody uses it |
 | Dark and light are taken by the two sheets, so there is no "dark mode" | Accepted |
 
 | ID | Requirement |
@@ -947,7 +959,7 @@ table) are in its own file and are not listed here.
 
 | # | Question | Where |
 |---|---|---|
-| Q6 | The screens in the chosen style, and the two chapters as they stand now. The owner looks at them first, then reviewers from outside | 1.13, 1.13a |
+| Q32 | The sheet rolls upward instead of sideways, as two of the six reviewers asked and the finding of all six requires. Does the owner agree? | 1.13a |
 | Q31 | May an example use real names ("Programmers", "Teachers") before there is real data? A designer warns that it then reads as a forecast | 1.13, REQ-155 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
@@ -994,6 +1006,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude, for the owner (Q32) |
 | 2027-01-02 | **The style of the tool is number 15, two sheets** | Owner |
 | 2027-01-02 | The designers' points went into 1.13: who loses beside each average, both sets always together, How sure before Compare, a guess by choosing, questions of ordinary people on Home, one name for the two sets. Claude announced this before the choice; the owner sees it on the screens | Claude, for the owner's review |
 | 2027-01-02 | Five designers reviewed the screens and the 12 styles and added ten. Their points are recorded, clear faults are corrected, and the rest waits for the owner (Q29, Q30) | Owner asked for the review |

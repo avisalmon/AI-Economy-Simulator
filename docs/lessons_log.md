@@ -31,3 +31,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 - **The use case is not the model.** The first draft of the intent was written around AI, because the repo and the research are about AI.
   The owner corrected it: the model is about any change. Before naming something in the model, ask whether it is the mechanism or only an example of it.
+
+- **A beautiful gesture can say something false (2027-01-02).** A sheet that rolls sideways over a chart of years says "later", whatever its title says. We knew the danger and wrote it down as a weak point, instead of removing it. All six outside reviewers fell into it.
+  Rule: a known danger that a small change can remove is removed before a review, not listed.
+- **What stands side by side is compared (2027-01-02).** People showed two groups from one world and the third from another, and nobody here noticed, because each half was correct. Rule: REQ-156, and look at each picture as somebody who reads no labels.

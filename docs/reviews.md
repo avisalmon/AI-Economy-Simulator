@@ -350,3 +350,49 @@ Calculated with the throwaway program: X needs 40% less work of A over 5 years, 
 - World showed 188, 124 and 188 families and People 165, 169 and 166, without a word. The first is the start, the second the month in which the change begins. World now says both.
 - "Why" said that the price falls by 19% in year 5. It is 19.65%, so 20% everywhere. It also said "most families can buy more", which was not known then; it now says "on average".
 - In the waveform viewer a signal fell back to 0 after year 5, as if the change had ended.
+
+## The screens in the chosen style: six outside reviewers
+
+2027-01-02. Six AI reviewers on different models, none of whom had seen the tool. They are not people, and this does not replace the test with five people (REQ-149). Each looked at the pictures first, wrote down what he understood, and only then read the chapters. Each judged the experience and the graphics with equal weight.
+*The "visitor" read the chapters before the pictures by mistake, so his first impressions count less.*
+
+| Reviewer | Experience | Graphics |
+|---|---|---|
+| Experience designer | 6 | 6 |
+| Art director | 5 | 6 |
+| Editor of charts at a newspaper | 6 | 6 |
+| Accessibility and phones | 6 | 6 |
+| Curious visitor | 6 | 8 |
+| Policy analyst, skeptic | 5 | 6 |
+| **Average** | **5.7** | **6.3** |
+
+**What they want to keep:** the order guess, finding, why, people, doubt, help; the finding as the title; "undetermined" in its striped box; how many lose beside each average; a color and a kind of line for each group.
+
+### What was wrong, and what was done
+
+| What they found | How many | What was done |
+|---|---|---|
+| **The rolled sheet reads as time:** light is "before", dark is "later". At rest the roll also hid year 10, the year in the title | 6 of 6 | The sheet rolls upward, and starts whole |
+| **People compared groups from two worlds:** two groups on sheet 1 and the third on sheet 2, so families in B looked safer than they are (3 with somebody out of work instead of 13). Checked in the data: true | 2 | One sheet at a time, a table with both, and "no change" |
+| The dark purple means sheet 2, the steps, the buttons and a panel | 4 | Only sheet 2 |
+| The style lives on two screens, the rest are cards | 5 | Sheets under Why and One family, both sheets marked on How sure. *Partly: the input screens are still forms, and should be* |
+| Touching the chart anywhere moved the sheet | 3 | Only the handle moves the sheet; the chart moves the year |
+| The striped bar looked like the loss against no change | 4 | Stripes between two lines that carry their names |
+| Compare: is minus good or bad? | 6 | Words and units. The title now says that the help is small by year 20 |
+| How sure contradicts Trends, and does not name its sheet; "the test passes" is not understood | 4 | Both sheets on the scale, a sentence on why one guess alone does not reach sheet 2, plain words |
+| "Invented, not a forecast" is the smallest text | 2 | Bold, on every screen, and inside the charts |
+| No page to save, and a cut-out picture loses its warning | 1 | The page is drawn |
+| The form with AI looks like a forecast | 2 | The title says that it is invented and was not run |
+| The phone has no steps and no legend, and the handle covers a title | 4 | Corrected on Trends |
+| Screens without a way on | 1 | A button to the next question |
+| The guess is asked twice | 1 | Once |
+
+### Not done
+
+- A policy form, and adding a profession (the policy analyst cannot build his own case yet).
+- The range of chance on Compare, and why debt is lower with reskilling than without.
+- Sheet 2 on Why and One family; People and How sure on a phone.
+- A table for a screen reader behind each picture; letters that do not shrink with the picture.
+- One said to sort the families by state, so that one sees amounts. Not done: the table gives the numbers, and a family should keep its place from year to year.
+
+The corrected screens were not reviewed again.

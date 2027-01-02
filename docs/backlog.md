@@ -104,7 +104,7 @@ First with averages and without luck, up to the exact check; then with single pe
 |---|---|---|---|
 | [E1-S1](sprints/E1-S1.md) Files, and the calculated start | The start of the core example, printed | REQ-178, 180; 190 and 192 in part | DONE |
 | [E1-S2](sprints/E1-S2.md) The ledger, and the payments of one month | The flow table of the core example, section 4 | REQ-186, 187; 181 and 185 in part | DONE |
-| [E1-S2b](sprints/E1-S2.md#sprint-2b-the-rules-of-the-month) The rules of the month | A month away from rest, against a second program | REQ-181, 182, 184, 185; 183 in part | TODO |
+| [E1-S2b](sprints/E1-S2.md#sprint-2b-the-rules-of-the-month) The rules of the month | A month away from rest, against a second program | REQ-181, 182, 184, 185; 183 in part | STARTED |
 | E1-S3 Many months, and both sheets | 240 months in which nothing moves, with the table of months and a first chart | REQ-187, 190, 191; 192 in part | TODO |
 | E1-S4 Small pushes with averages | The economy is pushed and comes back; the first month of section 5 as a built-in test, because it is the only exact check of firms that dismiss | REQ-189 in part | TODO |
 | E1-S5 The people | 1,000 adults in 500 families, with a table of who they are | REQ-179; the second rule for savings with unequal families | TODO |

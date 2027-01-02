@@ -1262,6 +1262,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | **The work is done on the owner's own computer,** in a Linux VM, steered from his phone. The cloud is plan B | Owner |
 | 2027-01-02 | **Claude runs a whole epic without stopping, and meets the owner at its end.** Reviewers before and after each sprint | Owner |
 | 2027-01-02 | **Twelve epics instead of ten.** Testing the guesses comes before help and includes the repair of the history test; AI is split from trade; new products come before trade; loans, caution and pensions come before real data | Owner adopted, after three reviewers |
 | 2027-01-02 | The road is a list of epics, in section 0a, and replaces the nine steps of 1.10a. First with ten titles | Owner |

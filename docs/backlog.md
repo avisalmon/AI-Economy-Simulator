@@ -67,7 +67,8 @@
 | Explain the second bad time of the poor after half of the machines is destroyed | DONE: mostly because nobody is replaced in the core |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | The way of working: whole epics without stopping, four reviewers before and after each sprint ([methodology](methodology.md), section 3) | DONE, decided by the owner |
-| Requirements of epic 1 approved, and "start" from the owner | TODO |
+| Where the work happens: the owner's Linux VM, steered from the phone ([methodology](methodology.md), section 6) | DONE, decided by the owner. The machine is not set up yet |
+| Requirements of epic 1 approved, and "start" from the owner | TODO: the next step |
 
 ## Later stages (not planned yet)
 

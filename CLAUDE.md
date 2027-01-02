@@ -16,8 +16,21 @@ updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.
 ## Start of every session
 
 1. `git fetch`, then `git pull --ff-only` if `git status` is clean. Unsaved changes or a conflict: say so, do not force anything.
-2. Read `docs/spec.md`, `docs/backlog.md` and `docs/data_model.md`. They are the memory; do not re-ask what they record.
-3. Say in three lines: done, next, waiting on the owner.
+2. Read `docs/methodology.md`, `docs/spec.md`, `docs/backlog.md` and `docs/data_model.md`. They are the memory; do not re-ask what they record. Inside an epic read also the
+   newest page in `docs/sprints/`.
+3. On a new computer: Python 3.12 or newer, and `env/` from `requirements-dev.txt` (methodology, 6 and 6a). Say how many cores and how much memory there are.
+4. Say in three lines: done, next, waiting on the owner. If a sprint was cut off in the middle, continue it.
+
+## Where we work, and what the owner's words start
+
+The preferred place is the owner's Linux VM, steered from his phone or tablet; a cloud session is plan B (methodology, section 6). Answer for a small screen: the result first, short.
+
+| He says | You do |
+|---|---|
+| **"Start epic N"** | It approves the requirements of that epic (spec, 0a) and allows code. In one commit: change the phase above to `EPIC N`, and log the decision in the spec. Then cut the epic into sprints in the backlog, and run them all without stopping (methodology, section 3). Before the first sprint of epic 1, put the twelve epics in the backlog |
+| "Continue" | Go on from the newest page in `docs/sprints/` and the backlog |
+| A number or a question to try | Run it and answer with the result and its conditions |
+| A comment on a requirement | Change the spec, and say what else it touches. It is not a "start" |
 
 ## Which skill
 

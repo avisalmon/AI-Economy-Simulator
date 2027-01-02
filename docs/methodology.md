@@ -134,7 +134,48 @@ These are strong defaults. An exception is written down when it is made.
 8. **Outputs are not assumptions.** Unemployment, inequality and prices come out of the model. If one is set by hand, the spec says so.
 9. **Model and presentation are separate.** The simulation runs without charts or a screen, so it can be tested and run many times.
 
-## 6. Environment and dependencies
+## 6. Where the work happens
+
+Decided by the owner on 2027-01-02.
+
+**The preferred way: on the owner's own computer, steered from his phone or tablet.** He works away from the computer most of the time. Claude Code runs in his Linux virtual machine, on a clone of this repo, and he connects to it with [Remote Control](https://code.claude.com/docs/en/remote-control). The machine keeps working when he puts the phone away, long calculations can run overnight, and nothing in the folder is temporary.
+
+| | |
+|---|---|
+| **Linux VM, not Windows itself** | It limits what a program can touch. An epic runs without stopping, so Claude needs wide permission to run commands. The owner chooses the permission mode when he starts the session; the repo does not set it |
+| **Inside `tmux`** | Closing the connection must not end the session |
+| **Many cores for the VM** | The speed comes from many independent runs side by side, one for each core. The graphics card does not help: people in the model decide one after another |
+| **The computer stays on** | No sleep, and no automatic restart in the middle of an epic |
+| **GitHub after every sprint** | The truth is in the repo and not on one computer |
+| **Plan B: a session in the cloud** | If the computer cannot be reached, a cloud session clones the repo and goes on from the last push. Programs that run for hours do not fit there |
+
+**First time on a computer**
+
+```bash
+git clone https://github.com/avisalmon/AI-Economy-Simulator.git
+cd AI-Economy-Simulator
+python3 --version                 # 3.12 or newer
+python3 -m venv env
+env/bin/python -m pip install -r requirements-dev.txt
+tmux new -s economy               # later, to come back: tmux attach -t economy
+claude                            # then type /remote-control, and open the session on the phone
+```
+
+**What a new session has to know** is all in the repo. `CLAUDE.md` says what to read and what each word of the owner starts. If something that matters was only said in a chat, it is a fault of ours: write it down here or in the spec.
+
+**Showing results to somebody with a phone**
+
+- The answer itself is in the message: a few sentences and a small table.
+- Charts are saved as pictures that can be read on a narrow screen, and sent in the chat if the session can do that. The pictures of an epic's page are also in the repo (`docs/sprints/`), so that they open on GitHub.
+- He can ask in words, for example "run it with 20% instead of 40%". Claude runs it and answers with the result.
+
+**Calculations that take hours**
+
+- First measure one run, count the cores and the memory, and say how long the whole will take.
+- They run in their own `tmux` window with a log, save after each run, and can be continued after a stop (REQ-233). They leave one core free.
+- Claude works on something else meanwhile, and looks at the log from time to time.
+
+## 6a. Environment and dependencies
 
 The environment lives on each computer and is never in git. The recipe for it is.
 

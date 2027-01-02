@@ -720,6 +720,8 @@ switched off, and the run repeated without it.
 
 ![Six links from less work in A to cheaper goods for all](images/screen-3-why.png)
 
+![The same on sheet 2, in part: other events, and another order](images/screen-3-why-sheet-2.png)
+
 **People.** One mark is one family, so one sees both levels of the model at once: each family, and what they add up to. The families stand in groups by the professions in the home, on both sheets. Beside it stands the simple guess (REQ-133).
 
 ![500 families as marks in three groups, year 3, and both sheets in a table](images/screen-4-people.png)
@@ -727,6 +729,10 @@ switched off, and the run repeated without it.
 **One family.** Income against needs, month by month; below, what each adult was doing; below that, the events in words. An average has become a story. It is one family from one run, and the screen says so.
 
 ![One family over ten years: both lose their jobs, savings carry them, one moves to the other profession](images/screen-4-family.png)
+
+![A family of sheet 2, in part](images/screen-4-family-sheet-2.png)
+
+The two sheets have different families, because their ten quiet years were not the same. Each example was chosen because both adults lost their jobs early, and the screen says so.
 
 **How sure.** Each guess is moved alone from its low to its high value. A long line is a guess that matters. The lilac area is where the test passes, so a line that enters it is a guess that can change the answer. This tells the user **which fact to look for
 in the real world**. Guesses moved together can turn the answer earlier, and the screen says that too.
@@ -736,6 +742,8 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 **Compare.** A row for each measure, a column for each option, both sheets one under the other. No option is marked as the best: the tool shows who gains and what it costs, and the user decides.
 
 ![Doing nothing, reskilling, and the same money to people](images/screen-6-compare.png)
+
+**A difference that could be chance says so:** under each option stands *could be chance* when the 95% range of its difference from doing nothing includes zero. **The bill is explained:** how much of a help comes back through more tax and less benefit ([core](core.md)).
 
 **Building a help.** A help is a sentence with blanks, like a change (owner). One starts from a ready sentence and taps what should be different. The same help can be written by a program.
 
@@ -782,7 +790,7 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-109 | The crowd view shows every household in any month, and a click opens its story |
 | REQ-135 | One window with a home and six steps. New parts of the model do not add steps |
 | REQ-136 | One time slider for all result screens, which keeps its position between them and can play by itself |
-| REQ-137 | The result screens show both sets of choices, as two sheets. Two screens follow one story, *Why* and *One family*: they name their sheet, and one button shows the same on the other *(the button is not drawn yet)*. No set can be seen, saved or shared as if it were the only one. Where they disagree, the screen says so |
+| REQ-137 | The result screens show both sets of choices, as two sheets. Two screens follow one story, *Why* and *One family*: they name their sheet, and one button shows the same question on the other. No set can be seen, saved or shared as if it were the only one. Where they disagree, the screen says so |
 | REQ-138 | The title of Trends is the finding and the guess on which it turns. It is put together from fixed sentences and the tests, not written freely, so the same results always give the same title |
 | REQ-139 | Each link in the chain of causes names the measure, the month in which it left the "no change" line, and the run without that link, if it was made. Until then it says "came after", not "because of" |
 | REQ-140 | Numbers on different screens that have the same name come from the same runs. If they come from another experiment or another number of runs, the screen says so |
@@ -799,6 +807,7 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so *(proposed)* |
 | REQ-165 | When numbers contradict each other, the weakest moves, and only between its low and high. A number set by hand and an official total never move. What cannot be made to fit is named and not forced (owner) |
 | REQ-166 | A policy is written as a sentence with blanks, from ready sentences; a program can write the same. Only policies that the model can calculate are offered, and one that was never tried says so (owner: the sentence) |
+| REQ-169 | On Compare each difference from doing nothing that is within the range of chance is marked, and no title rests on such a difference |
 | REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
@@ -899,8 +908,6 @@ Drawn with **invented numbers**, because the test program knows only two profess
 | What | What is done |
 |---|---|
 | In gray, orange and blue are nearly the same (contrast 1.3 and 1.0) | The kind of line carries the difference. Where there is no line, as in the crowd, the name of the group stands above it |
-| On *Why* and *One family*, sheet 2 is not calculated | The same |
-| On *Compare*, how much of a difference is chance is not calculated. And debt is lower with reskilling than without, although it costs money: not explained yet | Said on the screen (chance) and here (debt). To be checked before anybody uses it |
 | Dark and light are taken by the two sheets, so there is no "dark mode" | Accepted |
 
 | ID | Requirement |
@@ -1069,6 +1076,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | Both sheets on Why and One family. Compare has 24 runs, marks what could be chance, and explains why reskilling lowers the debt on sheet 1 in year 10. Not reviewed | Claude |
 | 2027-01-02 | **English only. The computer comes first; a phone is an option** | Owner |
 | 2027-01-02 | The style was tested with ten professions, in invented numbers, and holds with REQ-167 and 168. New group colors that pass a check for color-blind readers | Claude, for the owner's review |
 | 2027-01-02 | **A help is a sentence with blanks, with ready sentences to start from** | Owner agreed with Claude's suggestion |

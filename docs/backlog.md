@@ -33,7 +33,8 @@
 | Right to left (Hebrew) | DROPPED: English only (owner) |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
-| Sheet 2 on Why and One family; chance on Compare, and the debt there | WIP |
+| Sheet 2 on Why and One family; chance on Compare, and the debt there | DONE, not reviewed |
+| Why reskilling leaves fewer jobs in year 20 when spending keeps up | TODO |
 | People and How sure on a phone | IDEA: an option for later (owner) |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

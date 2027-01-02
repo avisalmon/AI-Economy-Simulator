@@ -259,6 +259,17 @@ X needs 40% less work of A over 5 years, and moving is hard: three quarters of a
 | reskilling | +0.2 / +2.8 / +2.6 | −3 | +27 / +27 / +27% |
 | same money | 0.0 / +1.7 / +2.8 | 0 | +12 / +29 / +45% |
 
+- **Done again with 24 runs (2027-01-02, not reviewed),** people replaced, moving hard. Difference from doing nothing, with its 95% range:
+
+| | Jobs, year 3 | year 10 | year 20 | Debt, year 10 | year 20 |
+|---|---|---|---|---|---|
+| *Lags:* reskilling | +1.2 ± 0.2 | +0.6 ± 0.2 | 0.0 ± 0.2 | −390 ± 300 | +260 ± 320 |
+| *Lags:* the same money | +0.7 ± 0.1 | +0.2 ± 0.2 | +0.3 ± 0.1 | +1,600 ± 220 | −100 ± 200 |
+| *Keeps up:* reskilling | +0.5 ± 0.1 | −0.1 ± 0.3 | **−0.7 ± 0.3** | +910 ± 630 | +1,900 ± 710 |
+| *Keeps up:* the same money | +0.3 ± 0.1 | 0.0 ± 0.2 | −0.3 ± 0.2 | +1,430 ± 460 | +1,030 ± 370 |
+
+- **Why reskilling lowers the debt when spending lags,** over about ten years against doing nothing: training costs 10,600, and other purchases and pay of the government 5,700 more; help for people without work is 4,200 lower, and taxes bring 12,600 more. So it nearly pays for itself, and by year 20 the difference may be chance. When spending keeps up it does not pay for itself. Part of the gain is not the training: the government spends the money on product Y, and that is extra demand.
+- **When spending keeps up, reskilling leaves fewer people with a job in year 20 than doing nothing.** Why was not looked into.
 - **Reskilling helps early in every case:** half a point to one and a half points more people with a job in year 3.
 - **Without young people it looks much better than with them.** When people are replaced, its gain in year 10 is half a point or less.
 - **In *keeps up* it also shares the gain more equally:** A+A gain more, B+B less.

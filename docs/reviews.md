@@ -390,9 +390,10 @@ Calculated with the throwaway program: X needs 40% less work of A over 5 years, 
 ### Not done
 
 - A policy form, and adding a profession (the policy analyst cannot build his own case yet).
-- The range of chance on Compare, and why debt is lower with reskilling than without.
 - Sheet 2 on Why and One family; People and How sure on a phone.
 - A table for a screen reader behind each picture; letters that do not shrink with the picture.
 - One said to sort the families by state, so that one sees amounts. Not done: the table gives the numbers, and a family should keep its place from year to year.
+
+Done afterwards, not reviewed: the policy form, chance on Compare and the explained debt, and sheet 2 on Why and One family.
 
 The corrected screens were not reviewed again.

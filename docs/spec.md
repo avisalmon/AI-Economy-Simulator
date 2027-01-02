@@ -143,7 +143,7 @@ The questions this chapter started from, with the newest answers. *(PDF)* = from
 | 3 | What is it **not**? | See "What it is not" above. *(PDF)* Not a forecast, and not a list of professions at risk | ANSWERED: approved with section 0 |
 | 4 | Which economy: an invented small one, Israel, or any country? | In stages: first an abstract one, with no real names or data; then real data, for example from Israel, on the same abstraction | ANSWERED |
 | 5 | What time span and step? | A step of one month. *(PDF)* 10 to 20 years. The tests of "ends well" need at least 10 years after the change begins (REQ-86) | The step is ANSWERED; the length is **not confirmed** |
-| 6 | What does a person see at the end of a run? | *(PDF)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, purchasing power, poverty, inequality, profit share, government revenue. REQ-79 to 86 and chapter 1.13 propose an answer | **OPEN** |
+| 6 | What does a person see at the end of a run? | *(PDF)* Employment and unemployment by age and profession, moves between sectors, income and wealth by decile, consumption, output, prices, purchasing power, poverty, inequality, profit share, government revenue. REQ-79 to 86 and chapter 1.13 propose an answer. **Owner:** the user must see what is happening to the economy: the **trend** of each main number over time, for example how pay goes down, for each group separately | The principle is ANSWERED; how to show it is discussed in the chapter about the screen |
 | 7 | How will we know that it works? | It is good enough to estimate the influence of changes, not an accurate copy of the world. Money balances, it is stable without a change, and a conclusion survives other settings (1.8, 1.10) | ANSWERED; the limits in numbers are proposals |
 
 ### Stages
@@ -709,7 +709,9 @@ table) are in its own file and are not listed here.
 
 | # | Question | Where |
 |---|---|---|
-| Q6 | What does a person see at the end of a run, in stage 1? | Interview 6, 1.9, 1.13 |
+| Q6 | How do we show the trend of the economy, and of each group? *The owner wants to discuss it with the screen chapter, later* | Interview 6, 1.9, 1.13 |
+| Q20 | What does the user enter, and in what exact form? *Being discussed now* | REQ-1, 2, 6, 11; the sketch in the [core example](core.md), section 2 |
+| Q21 | Should people grow older from the first studies, because runs of 10 to 20 years are long? *Raised by the owner; Claude suggests to move it up in the order* | 1.10a, REQ-15 to 19 |
 | Q7 | How long is a run: 10 years, 20, or the user's choice? | Interview 5 |
 | Q8 | Are the questions in the data model, section 8, the right ones? | Interview 2 |
 | Q9 | Do we approve the two corrections to the core? | REQ-44, 47; [core example](core.md), section 6 |
@@ -747,6 +749,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | The user must see the trend of the economy over time, for each group. How to show it is decided later, in the screen chapter | Owner |
 | 2027-01-02 | The whole spec was made consistent with itself: outdated answers, questions and pictures marked, and hidden numbers listed (1.14) | Owner's request, before his own review |
 | 2027-01-02 | Two rules of the approved core corrected: the price of a shortage always fades and is limited (REQ-47), and when a firm that misses machines pays its owners (REQ-44). The earthquakes became milder | Claude, after the review of the additions. **Not confirmed yet by the owner** |
 | 2027-01-02 | New order after the core: policies, new products, firms that use more people when pay falls, and then passing of time and the rest | Owner agreed with Claude's suggestion |

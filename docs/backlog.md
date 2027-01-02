@@ -77,6 +77,37 @@
 | Stage 2: real data from a specific economy, for example Israel | IDEA |
 | Mathematical treatment of the model | IDEA |
 
-## Epic 1 and on
+## The twelve epics
 
-_(Created after the full spec is approved. No code before that.)_
+What each one is for, and its requirements: [spec, 0a](spec.md#0a-the-road-twelve-epics).
+
+| Epic | Status |
+|---|---|
+| 1. A small economy that stands still | WIP, started 2027-01-02 |
+| 2. Something changes | TODO, waits for the owner |
+| 3. People come and go | TODO |
+| 4. How sure are we? | TODO |
+| 5. What helps? | TODO |
+| 6. See it | TODO |
+| 7. AI across many industries | TODO |
+| 8. New products and professions | TODO |
+| 9. Trade, and AI from abroad | TODO |
+| 10. What families fall back on | TODO |
+| 11. A real economy | TODO |
+| 12. A fuller life | TODO |
+
+## Epic 1: the sprints
+
+First with averages and without luck, up to the exact check; then with single people. The list may change as we learn; a change is noted in the page of the sprint.
+
+| Sprint | What one can run at its end | Requirements | Status |
+|---|---|---|---|
+| [E1-S1](sprints/E1-S1.md) Files, and the calculated start | The start of the core example, printed | REQ-178, 180; 190 and 192 in part | WIP |
+| E1-S2 One month with averages, and the ledger | The flow table of the core example, section 4 | REQ-181, 182, 184 to 187; 183 in part | TODO |
+| E1-S3 Many months, and both sheets | 240 months in which nothing moves, with the table of months and a first chart | REQ-187, 190, 191; 192 in part | TODO |
+| E1-S4 Small pushes with averages | The economy is pushed and comes back; the first month of section 5 as a built-in test, because it is the only exact check of firms that dismiss | REQ-189 in part | TODO |
+| E1-S5 The people | 1,000 adults in 500 families, with a table of who they are | REQ-179; the second rule for savings with unequal families | TODO |
+| E1-S6 Single people at work | The labor market with single people and luck | REQ-183, 191 | TODO |
+| E1-S7 Single people at home, and the whole month | Months with single people, in whole units of money, with exact balance. The time of a run is measured | REQ-182, 184 to 186 | TODO |
+| E1-S8 It stands still, and it comes back | 30 seeds on both sheets, in parallel, with a verdict | REQ-188 to 190 | TODO |
+| E1-S9 The guide, and the page for the owner | The whole epic, by somebody who follows the guide | REQ-192 | TODO |

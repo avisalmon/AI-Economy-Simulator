@@ -85,7 +85,7 @@ Example: a skill takes 3 years, the person misses 0.5 of it. For an average youn
 | Input | Form |
 |---|---|
 | name | |
-| first going wage: pay of a beginner at the start | number. Later pay is a result |
+| `beginner_wage`: the first going wage, pay of a beginner at the start | number. Later pay is a result |
 | skills needed | table: level 0 to 1 in each skill |
 | years of education asked for | number |
 | a move from one profession to another that differs from the calculation | table, optional |
@@ -101,8 +101,8 @@ People are not all the same (*owner*). A group is a name with attributes, for ex
 | people in each profession | table: group × profession | Who a change reaches first |
 | adults who do not work and do not look for work | number | One wage in the family, or two |
 | education | spread, in **effective years**, for each profession in the group; if not written, what the profession asks for | Which professions are open, how long a move takes |
-| living alone; children in a family | shares | What the family needs, and who can lean on whom |
-| who lives with whom: how often inside the group, and how often inside the profession | two numbers, 0 to 1 | One change can hit both wages |
+| living alone; children in a family | shares; for the children also `children_in_total`, one number for the group, spread at random | What the family needs, and who can lean on whom |
+| who lives with whom: how often inside the group, and `sorting` by profession: this share of the couples is matched inside the profession, the others at random (data model) | two numbers, 0 to 1 | One change can hit both wages |
 | tendency to spend | spread | **Savings follow from it.** They are not entered: savings that do not fit the way people spend would move by themselves, without any change |
 | part of the ownership of firms | share | Who receives the profit |
 | families that start close to the edge | share | Who falls first |
@@ -342,11 +342,11 @@ skills:
   hands:     {years: 2}
   teaching:  {years: 2}
 professions:
-  programmer: {wage: 20, education: 15, skills: {study: 0.5, software: 0.8}}
-  clerk:      {wage: 12, education: 12, skills: {study: 0.3, software: 0.2}}
-  farmer:     {wage: 9,  education: 0,  skills: {hands: 0.6}}
-  plumber:    {wage: 13, education: 0,  skills: {hands: 0.8}}
-  teacher:    {wage: 11, education: 15, skills: {study: 0.5, teaching: 0.7}}
+  programmer: {beginner_wage: 20, education: 15, skills: {study: 0.5, software: 0.8}}
+  clerk:      {beginner_wage: 12, education: 12, skills: {study: 0.3, software: 0.2}}
+  farmer:     {beginner_wage: 9,  education: 0,  skills: {hands: 0.6}}
+  plumber:    {beginner_wage: 13, education: 0,  skills: {hands: 0.8}}
+  teacher:    {beginner_wage: 11, education: 15, skills: {study: 0.5, teaching: 0.7}}
 groups:
   group_1:
     people: {programmer: 150, clerk: 250, farmer: 50, plumber: 100, teacher: 60}
@@ -354,7 +354,8 @@ groups:
     education: {average: 14, spread: 2}
     alone: 20%
     children: {couples: [10%, 20%, 40%, 20%, 10%], alone: [80%, 15%, 5%, 0%, 0%]}
-    partner_inside: {group: 0.9, profession: 0.3}
+    partner_inside_group: 0.9
+    sorting: 0.3
     tendency_to_spend: {average: 0.5, spread: 0.1}
     owns: 90%
     close_to_the_edge: 5%
@@ -364,7 +365,8 @@ groups:
     education: {average: 11, spread: 2}
     alone: 10%
     children: {couples: [5%, 10%, 20%, 25%, 40%], alone: [90%, 10%, 0%, 0%, 0%]}
-    partner_inside: {group: 0.95, profession: 0.2}
+    partner_inside_group: 0.95
+    sorting: 0.2
     tendency_to_spend: {average: 0.7, spread: 0.1}
     owns: 10%
     close_to_the_edge: 25%
@@ -405,7 +407,7 @@ drivers:
       - {effect: new_skills, where: school,   profession: teacher, becomes: teacher_with_ai, do_not_manage: {low: 5%, expected: 15%, high: 30%}, start: 1, years: 6, up_to: 100%}
 from_the_library: [{product: new_product_2, after_years: 3, share_of_extras: 10%, new_money: {low: 0, expected: 0.5, high: 1}}]
 updated_professions:
-  teacher_with_ai: {wage: as teacher, education: 15, skills: {study: 0.5, teaching: 0.7, software: 0.2}}
+  teacher_with_ai: {beginner_wage: as teacher, education: 15, skills: {study: 0.5, teaching: 0.7, software: 0.2}}
 ```
 
 ```yaml

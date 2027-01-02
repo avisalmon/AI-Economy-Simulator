@@ -521,7 +521,7 @@ The chapter has two levels: how the tool is **organized**, and how information i
 | Step | The question it answers | What is on it | The user leaves with |
 |---|---|---|---|
 | Home | What do I want to find out? | Earlier experiments, each with its finding in one line. Ready economies to start from | One experiment |
-| 1. World | What world is this, and is it stable? | Five tables: professions, people and families, products, ownership, government and bank. Beside them the run with no change | A stable economy |
+| 1. World | What world is this, and is it stable? | Dials, four tables (professions, people and families, products, money and rules) and files. Beside them the run with no change | A stable economy |
 | 2. Change | What happens to it? | A sentence with blanks, or a table with a row for each effect of a driver, for example AI. A curve of what was asked | A change, and what the user expects |
 | 3. Trends | What happened, and why? | The main screen: the finding, four lines over time, the time slider. Behind a button: the chain of causes | The finding |
 | 4. People | Who was hurt? | Every family as one mark, by group. One click opens one family | Faces behind the finding |
@@ -541,19 +541,45 @@ The chapter has two levels: how the tool is **organized**, and how information i
 
 ![Home: experiments with their findings, and ready economies](images/screen-0-home.png)
 
-**Feeding the data.** Nobody should have to type hundreds of numbers. The user starts from something that works, and goes deeper only where it matters.
+#### Entering data
 
-| Level | What the user does |
-|---|---|
-| 1. Pick | Chooses a ready economy that is already stable |
-| 2. Dials | Moves a few dials, each of which sets many numbers, for example how concentrated ownership is |
-| 3. Tables | Edits lists like in a spreadsheet: a row for each profession, each product |
-| 4. Files | Edits the text file: everything |
+Nobody should have to type hundreds of numbers. The user starts from something that works, and goes deeper only where it matters. Each level is a tab in World, and all of them change the same economy.
 
-![World: tables on the left, and the answer to "is it stable" on the right](images/screen-1-world.png)
+| Level | What the user does | Where |
+|---|---|---|
+| 1. Pick | Chooses a ready economy that is already stable | Home |
+| 2. Dials | Moves a few dials, each of which sets many numbers. Beside each one stands, in words, what it now means | World, *Main dials* |
+| 3. Tables | Edits lists like in a spreadsheet | World, four tabs |
+| 4. Files | Edits the text, or brings a table of his own | World, *Files* |
 
-Each number shows its unit, its allowed range, and whether it is *data*, a *guess* or a *choice*. A mistake is explained beside the field. Undo and "back to the original" are always there. What nobody can type is a result: there is no field for how
-many people lose a job.
+![Five dials, each with its meaning in words](images/screen-1-dials.png)
+
+| Tab | What is entered | What is calculated beside it |
+|---|---|---|
+| Professions | People, pay of a beginner, skills | Time to move between professions, who lives with whom |
+| People and families | Number of families, people alone, children, families close to the edge. How people differ: age, learning ability, tendency to spend | The shape of the crowd |
+| Products | Necessity, normal amount, machines, margin, reaction to price; work and materials for one unit | The price, and what it is made of |
+| Money and rules | Ownership, taxes, interest, each rule of help (who, how much, how long), what the government and the bank need | What each fifth owns; the tax rates after the correction of the start |
+
+![Professions, and the answer to "is it stable" on the right](images/screen-1-world.png)
+
+![People and families: the user describes the crowd, the program creates the people](images/screen-1-people.png)
+
+![Money and rules: ownership, taxes, help, and what the government needs](images/screen-1-money.png)
+
+**Every number opens the same box.** It can be one value, a guess (low, expected, high), a trend, or a table over time, and it carries its source. The form is the one of the [input model](input_model.md), section 2: only causes can have a trend, and a number inside a trend can itself be a guess.
+
+![One box for every number: one value, a guess, a trend or a table](images/screen-number.png)
+
+**Bringing a table** is the way to real data in stage 2. The user opens a CSV file or pastes from a spreadsheet, says what each column is, and sees a warning when a column does not mean what the model needs, for example average pay instead of the pay of a beginner.
+The source stays with every number. The files stay on the user's computer.
+
+![Text files with an error explained at its line, and matching the columns of a table](images/screen-1-files.png)
+
+- Each number shows its unit, its allowed range, and whether it is *data*, a *guess* or a *choice*. What is refused is listed in the input model, section 8; the message stands beside the field, and in a file at its line.
+- Undo and "back to the original" are always there. After any edit the answer to "is it stable?" becomes *not checked yet*, and the check runs before the change does.
+- **What nobody can type is a result:** there is no field for how many people lose a job. Savings have no field either, because they follow from how people spend.
+- **Not drawn yet:** the forms of parts that join later (trade with other countries, population groups, public services, the library) and the form of a policy. They use the same tables and the same box.
 
 **The change** is a sentence for a simple change, and a table for a driver that reaches each industry in its own way. Before running, the user writes what he expects, so that a surprise can be recognised.
 
@@ -649,6 +675,10 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-140 | Numbers on different screens that have the same name come from the same runs. If they come from another experiment or another number of runs, the screen says so |
 | REQ-141 | What the user expected is saved with the experiment and shown beside the finding |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
+| REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
+| REQ-144 | Any number is entered in one box with four forms: one value, a guess, a trend, a table over time. It keeps its source |
+| REQ-145 | A table (CSV, or pasted) is brought in by saying what each column is. Nothing is taken over before the user has seen the rows and the warnings |
+| REQ-146 | After an edit, the earlier answer about stability is no longer shown as valid. The check runs before the change |
 
 ### 1.14 Settings
 
@@ -802,6 +832,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | *Proposed, not decided:* the screens for entering data: dials, four tables, one box for every number, files and bringing a table | Owner asked how data is entered, and the drawings showed only one table; he agreed that the rest is drawn before the external review |
 | 2027-01-02 | *Proposed, not decided:* the screen chapter is written again in two levels: one window with six steps, and one visual language. All screens drawn with output of the throwaway program | Owner asked for two levels, everything defined, for his review and then an external one |
 | 2027-01-02 | **The definition of the model is complete enough to continue,** and is updated as we progress. Next: the chapter about the screen | Owner |
 | 2027-01-02 | Firms close 2% of the gap in their machines each month, not 1%; poor families are defined so that they stay | Owner agreed that Claude works on these two problems; the form is Claude's |

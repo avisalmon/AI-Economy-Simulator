@@ -548,10 +548,10 @@ All other countries, as one element. It can be switched off, and then the econom
 | products it offers | price, per product | Imports: money goes out. Set from outside, not by the model |
 | ownership | shares | Which part of our firms it owns; that part of the profit goes abroad |
 | balance | money | What it has accumulated from us, or owes us |
-| exchange rate | number | Fixed at first |
+| exchange rate | number | 1 at the start. It moves slowly against the gap between imports and exports, and against what we owe abroad (spec, REQ-57) |
 
 If a firm replaces a local worker with a service bought abroad, the wage stops and the payment leaves. The money does not disappear: the outside world now
-holds a claim on our economy. It may come back as purchases of our exports, or may not.
+holds a claim on our economy. It comes back as purchases of our exports, when the exchange rate has made them cheap enough.
 
 ### Change
 
@@ -864,7 +864,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | 8 | Payments and shopping: needs with rent, loans due, extras. Firms buy materials for next month, and machines; government and outside world buy | REQ-21, 22, 24 to 29, 43, 57, 58, 65, 114, 116 | Goods, wallets |
 | 9 | Other trade in homes and shares, and their prices move | REQ-66, 67 | Assets |
 | 10 | Firms and the bank settle: profit, tax, loan payments, dividends; who cannot pay shrinks or is rescued | REQ-44, 46, 51 | Cash, loans, machines |
-| 11 | Government: debt against its goal, tax rates for next month; base rate | REQ-54, 56 | Debt, rates |
+| 11 | Government: debt against its goal, tax rates for next month; base rate; exchange rate | REQ-54, 56, 57 | Debt, rates |
 | 12 | Time passes: age, experience, school, retraining, births, deaths, wear. Then the balance check, and the month is recorded | REQ-15 to 19, 29, 38, 70, 71, 79 to 85 | People, machines |
 
 **Materials:** in step 8 a firm buys what this month's plan needs, and keeps `<SPARE>` more in hand, so that a small rise in sales does not stop it.
@@ -947,7 +947,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | M18 | Who receives the money paid for retraining? | PROVISIONAL: training is a product, made by a firm or a public service, and it employs people. Not in the core. In the first test of reskilling the money buys product Y instead |
 | M19 | Do new professions and new products appear only when the user says so? | ANSWERED by the owner: yes, the user assumes them. Otherwise we could not tell a result from an assumption |
 | M20 | Do people in retraining count as unemployed? | PROVISIONAL: no, but they are always shown beside unemployment, so they cannot hide |
-| M21 | Is there an outside world? | DRAFTED as an optional element, not confirmed |
+| M21 | Is there an outside world? | AGREED by the owner: a small one, which only trades. Its exchange rate is Claude's proposal |
 | M22 | How are home prices and rents set, and can homes be built? | PROVISIONAL: see spec REQ-66. Homes wear out and are repaired, so building has work in calm times |
 | M23 | When do people retire, and whose is the pension? | PROVISIONAL: at the end of working life. Each adult has an account in the pension fund, paid out evenly over the expected years left; what remains is inherited |
 | M24 | What if nobody wants to buy what must be sold? | PROVISIONAL: the price falls by a limited step each month until somebody buys. Until then the household goes on to the next step in its order |

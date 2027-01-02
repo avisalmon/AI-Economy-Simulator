@@ -251,7 +251,7 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 | REQ-54 | Government debt | `target = starting rate * (1 + <DEBT STRENGTH> * (debt - goal) / goal)` for the taxes the user lists, by default all four alike, kept between 0 and 0.7. Each month the rate covers `<TAX SPEED>` of the way. The goal is a **fixed** amount of money. Policy option, off by default: `goal` grows each month by `<PRICE PULL> * (1 - price level / starting price level)`, the bracket kept between −1 and 1, which brings the price level back with new government debt. The user's rate is a cause; the rate really paid is a result |
 | REQ-55 | Pension fund | `<PENSION PART>` of each wage goes to the adult's own account. The fund holds shares and deposits, and every account gains and loses with them. In retirement an account pays itself out evenly over the expected months left (half of the months to the highest age). The fund keeps `<FUND CASH>` months of pensions as deposits. If that is not enough, all pensions of the month are paid in the same proportion, the rest stays in the account, and income support covers the household |
 | REQ-56 | Interest rates | Yearly, divided by 12. Base rate: fixed at `<BASE RATE>`, or with the central bank's rule on, `<BASE RATE> + <RATE STRENGTH> * price rise in the last 12 months`, never below 0. Government debt, reserves and central bank loans pay the base rate; loans pay `<LOAN SPREAD>` more; deposits pay `<DEPOSIT SPREAD>` less, never below 0. Paid in step 6, except interest on loans, which is in the loan payment (REQ-28). In stage 1 the rate acts only through these payments |
-| REQ-57 | Outside world, optional | A small part of it comes first: a supplier of AI abroad, to whom money is paid (REQ-123). The whole of it buys more of our products when they are cheaper than abroad; sells at its own prices; may own shares |
+| REQ-57 | Outside world, optional | Small: one "abroad" that only trades (owner agreed). It buys more of our products when they are cheaper than abroad, and sells at its own prices. At the start exports pay for imports. An **exchange rate** moves slowly against the gap between them and against what we owe abroad. AI from abroad is an ordinary import. Formulas in the [input model](input_model.md), section 3. Later it may own shares |
 | REQ-58 | Government as buyer and employer | In the core it buys fixed amounts of each product and employs fixed numbers in each profession, set by the user. Later also by a **fixed rule for each public service** (owner): work and purchases for each person served, for example teachers for each child, with a trend the user gives ([input model](input_model.md)). They do not react by themselves. It pays its share of needs (M7) |
 | REQ-69 | The government does not react | In every normal run its welfare rules, purchases and jobs follow the rules they had before the change (for example, teachers for each child); only its tax rates move, by REQ-54. Any other action of the government, or of the central bank, is a change that the user adds, and the result says so. A test compares them before and after the change |
 | REQ-59 | Compulsory service, optional | A share of new adults serves `<SERVICE MONTHS>` at a fixed pay before entering work |
@@ -275,7 +275,7 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 |---|---|
 | REQ-121 | **Drivers.** What affects the economy from outside is a driver, with a name, a strength over time and a list of effects. AI is one of them, with nothing special. Each effect says what it touches: less work for a unit, the same work with new skills, wants that move to another product, wants that change, or machines that are lost. Price, pay and jobs are never effects; they follow |
 | REQ-122 | **Adoption.** For each product or public service the user gives when it starts, how many years it takes, how far it goes and how large the effect is. An industry uses the driver only as far as it is worth its price, and never faster than its pace. This replaces the two modes of REQ-48 when a driver brings the new recipe |
-| REQ-123 | **The supplier of AI can be abroad,** and then AI is only a cost (owner): its price over time is entered. The money paid leaves the country; how much of it comes back as orders is `<MONEY COMES BACK>`, **not decided** |
+| REQ-123 | **The supplier of AI can be abroad,** and then AI is only a cost (owner): its price over time is entered. The money paid leaves the country, and comes back only through exports (REQ-57). Exports are a result. What is paid for the driver is subtracted from the saving in REQ-42 |
 | REQ-124 | **The same work with new skills** (owner's example: teachers). People learn while working; who does not manage is dismissed, and people with the skills are hired. This is the only exception to random dismissal (REQ-31) |
 | REQ-125 | **Skills differ in how hard they are to get** (owner): each has years to learn, and if wanted a learning ability it asks for. The time of a move is the sum over the missing skills. This replaces the one setting `<MONTHS PER SKILL>` for skills that have years |
 | REQ-126 | **Population groups** (owner): the population is made of groups with attributes: professions, adults who do not look for work, education, families, who lives with whom, tendency to spend, ownership. The model never reads a group's name. Learning ability has the same spread in every group |
@@ -418,9 +418,9 @@ Then the rest is switched on, one at a time, in this order (**decided**, 2027-01
 5. Education
 6. Caution
 7. Homes, rent, loans of households and trade in homes, and then trade in shares
-8. The outside world, the central bank's rule, and compulsory service
+8. The central bank's rule, and compulsory service. The outside world was here, and has to move up (see below)
 
-**Asked for later, and not yet placed in this order** (open question Q23): drivers with adoption and a supplier abroad (REQ-121 to 124), skills that differ (125), population groups (126), public services that follow the population (REQ-58), and the library (127). Three of them are needed before the model can answer the owner's question about AI: drivers, the supplier, and new products.
+**Asked for later, and not yet placed in this order** (open question Q23): drivers with adoption (REQ-121, 122, 124), and trade with abroad, which an import of AI needs (REQ-57, 123), skills that differ (125), population groups (126), public services that follow the population (REQ-58), and the library (127). Three things are needed before the model can answer the owner's question about AI: drivers, trade, and new products.
 
 **The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement. Passing of time comes fourth; until then every result says so.
 
@@ -702,7 +702,7 @@ table) are in its own file and are not listed here.
 | `<YEARS OF PROFIT>` | years | 12 | 5-25 |  |
 | `<SPARE MONEY>` | months of needs | 12 | 6-36 |  |
 | `<NEW MONEY>` | share | 0.5 | 0-1 | How much of the spending on a new product comes on top of other spending. Decides the result, so it is always shown from 0 to 1. Not in the core |
-| `<MONEY COMES BACK>` | share | not decided | 0-1 | Of what was paid abroad. May decide the result, so it is always shown from 0 to 1. Not in the core |
+| `<RATE SPEED>` | per month | 0.03 | 0.01-0.1 | How fast the exchange rate answers a gap in trade. **Sensitive:** in the first test it decided the jobs of the first 10 years. Not in the core |
 | `<DIFFERENCES>` | share | 0.5 | 0.1-0.9 | How much the gain from a driver differs inside an industry. Not in the core |
 | `<LEARNING AT WORK>` | share | 0.5 | 0.2-1 | Speed of learning a new skill beside the job, compared with full-time training. Not in the core |
 | `<TIME TO ADAPT>` | months | 24 | 6-60 | How long a person may take to learn it before being dismissed. Not in the core |
@@ -734,7 +734,7 @@ table) are in its own file and are not listed here.
 |---|---|---|
 | Q6 | How do we show the trend of the economy, and of each group? *The owner wants to discuss it with the screen chapter, later* | Interview 6, 1.9, 1.13 |
 | Q20 | Do we approve the input model? | [Input model](input_model.md), REQ-118 to 128 |
-| Q22 | Money paid abroad for AI: how much of it comes back as orders for our products? | REQ-123 |
+| Q22 | Is a simple exchange rate right? Claude added it after a test; the owner had agreed to a version without it | REQ-57 |
 | Q23 | In what order do the new parts join the core? | 1.10a |
 | Q21 | Should people grow older from the first studies, because runs of 10 to 20 years are long? *Raised by the owner; Claude suggests to move it up in the order* | 1.10a, REQ-15 to 19 |
 | Q7 | How long is a run: 10 years, 20, or the user's choice? | Interview 5 |
@@ -755,7 +755,7 @@ table) are in its own file and are not listed here.
 | Q17 | Investors in a new firm pay in step 4 of the month; in the test they paid after shopping | [New products](extensions.md), section 1 |
 | Q18 | Sources for the facts of REQ-78 | REQ-78 |
 | Q24 | The start of an economy whose population grows | REQ-128 |
-| Q25 | Try drivers, adoption, new skills and groups in a small program | [Input model](input_model.md) |
+| Q25 | Try the rest of the input model in a small program: groups, public services, the library, several drivers | [Input model](input_model.md), section 9 |
 | Q19 | The start with single people and **without luck** was never tried | REQ-13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
@@ -777,7 +777,8 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | What the user enters is a model of its own: economy, library, scenario and run. With drivers and adoption, skills that differ in difficulty, population groups, public services that follow the population, imaginary new work, guesses with a range, and no limit on the number of elements | Owner, in conversation; the exact form is Claude's proposal |
-| 2027-01-02 | The supplier of AI can be abroad; then it is only a cost | Owner |
+| 2027-01-02 | The supplier of AI can be abroad; then it is only a cost, an ordinary import | Owner |
+| 2027-01-02 | A small outside world: imports and exports that react to price | Owner agreed with Claude's suggestion, after he asked whether AI is not simply an import. **The exchange rate was added by Claude afterwards:** without it money left without end in the test |
 | 2027-01-02 | Families differ in their number of children, by statistics the user gives; the population stays steady; nobody dies before retirement, except through a change | Owner agreed with Claude's suggestion. The earlier rule, as many births as deaths, was tried in a small program with 400 children at the start: working people became 7% fewer in 10 years and 14% in 20. The new rule kept their number exactly, for 40 years |
 | 2027-01-02 | The user must see the trend of the economy over time, for each group. How to show it is decided later, in the screen chapter | Owner |
 | 2027-01-02 | The whole spec was made consistent with itself: outdated answers, questions and pictures marked, and hidden numbers listed (1.14) | Owner's request, before his own review |

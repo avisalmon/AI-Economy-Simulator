@@ -2,7 +2,7 @@
 
 The [data model](data_model.md) says what the simulator **holds** in every month. This page says what the user **writes**. They are not the same: the user writes "500 people in profession A", and the program creates the 500 people.
 
-- **Status: DRAFT, written from the owner's requests of 2027-01-02. Not approved, not reviewed, and not tried in a program.** *Owner* marks what he asked for; the exact form is Claude's proposal.
+- **Status: DRAFT, written from the owner's requests of 2027-01-02. Not approved and not reviewed. Adoption, an import of AI and exports were tried once in a small program (section 9); the rest was not.** *Owner* marks what he asked for; the exact form is Claude's proposal.
 - It is made for stage 1, with invented numbers. But it has the shape that real data of a real economy, for example Israel, will need in stage 2.
 - The [core example](core.md) uses only a small part of it. What is not written is switched off or gets its default.
 - All numbers here are invented. The real names (software, teacher) only make the examples clear; the program never knows what a name means.
@@ -11,7 +11,7 @@ The [data model](data_model.md) says what the simulator **holds** in every month
 
 | Description | Holds | Why it is separate |
 |---|---|---|
-| **Economy** | Skills, professions, people, products, public services, government, bank, ownership | The world before anything happens. Used again and again |
+| **Economy** | Skills, professions, people, products, public services, government, bank, ownership, trade with abroad | The world before anything happens. Used again and again |
 | **Library** | New professions and new products that may appear one day | A bank to choose from; nothing in it happens by itself |
 | **Scenario** | Drivers (AI, fashion, an earthquake), what each one affects, what is taken from the library, and policies | The change. The same economy can meet many |
 | **Run** | Months, seeds, options, settings | How to calculate, not what is calculated |
@@ -148,6 +148,31 @@ So fewer children need fewer teachers, and the user decides whether a child will
 | Base interest rate | number over time; loans and deposits by a fixed distance from it |
 | How concentrated the ownership of firms is | number, 0 to 1 |
 
+### The outside world
+
+Small on purpose (*owner agreed*): there is one "abroad", and it only trades.
+
+| Input | Form | Meaning |
+|---|---|---|
+| imports | table: how many units firms need for one unit, what the government buys, or a product that households buy; each with a price abroad over time | AI is one of them |
+| exports of each product at the start | number | The start multiplies all of them by one number, so that exports pay for imports |
+| price abroad of each of our products | number over time, as a share of its start; default steady | If AI makes software cheaper **everywhere**, this falls too, and we gain no advantage |
+| reaction to price | number, **above 1**; default 2 | How strongly buyers abroad react when we are cheaper |
+
+```
+units exported   = units at the start * (our price / (price abroad * exchange rate)) ^ (-reaction)
+price of imports = price abroad * exchange rate
+money abroad     = what foreigners hold in our bank: + imports - exports + interest. Below 0: they owe us
+exchange rate    : each month it changes by <RATE SPEED> * (gap + money abroad / (60 * trade)), at most 2%
+                   trade = imports + exports in this month, gap = (imports - exports) / trade
+```
+
+The exchange rate is the price of foreign money, 1 at the start. When a country buys more abroad than it sells, foreign money becomes more expensive. Then its exports are cheaper for others, imports cost it more, and trade moves back towards balance.
+
+**Why it has to be here.** Claude first proposed to leave it out. In the test the country then paid for AI for 20 years with nothing bringing the money back: foreigners held more money than the whole economy had at the start, and 25 to 40 points fewer adults had a job in many runs. That came from the missing part, not from AI. With a reaction of 1 or less it does not work either, so such a number is refused.
+
+Left out: several countries, people who cross the border, investment from abroad, and tariffs.
+
 ## 4. The library: work that does not exist yet
 
 Nobody can say what the new work will be. So it is **imaginary**, also when the rest of the economy is real: *new profession 1*, *new product 1* (*owner*). The user fills a bank of them and chooses from it in a scenario.
@@ -195,6 +220,7 @@ A **driver** is something from outside that affects the economy: AI, fashion, an
 | `new_skills` | The same amount of work, but it asks for an updated profession | Teachers who can work with AI |
 | `want_moves` | Part of what people want goes from one product to another | From legal advice to an AI service |
 | `want_changes` | How much people want | Fashion |
+| `price_abroad` | The price of our product in other countries | AI makes software cheaper everywhere |
 | `machines_lost` | A part of the machines | Earthquake |
 
 Each effect says **where**: a product or a public service, and for work also the profession. It can be written for a profession **everywhere**; a line for one product then replaces it there. `less_work` and `new_skills` can be written for the same work.
@@ -213,7 +239,7 @@ Three different questions, which are easily mixed (*owner:* software fast, banki
 
 ```
 b = money saved on one unit by using it   = old work * size * strength * going wage, added over the professions
-k = price of the driver for one unit      = units of it needed * its price in this month
+k = price of the driver for one unit      = units of it needed * its price in this month, in our money
 worth it for  = (1 + <DIFFERENCES> - k / b) / (2 * <DIFFERENCES>)           kept between 0 and 1
 pace          = up_to / (12 * years)
 aim           = up_to * worth it for                                       0 before `start`
@@ -254,17 +280,16 @@ So here dismissal is **not** at random. This is the only exception to REQ-31.
 
 ### Who supplies the driver
 
-**Decided by the owner: the supplier of AI can be abroad, and then it is only a cost.** The user enters its price over time; it can rise or fall. Firms, and the government for its services, pay it, and the money leaves the country.
+**Decided by the owner: the supplier of AI can be abroad, and then AI is an ordinary import:** a cost. The user enters its price over time, in foreign money; it can rise or fall. Firms, and the government for its services, pay it, and the money leaves the country. How a country pays for what it imports is in "The outside world", section 3.
 
 | Input | Form |
 |---|---|
-| price | number over time |
+| price abroad | number over time |
 | units needed for one unit of a product, or for one person served | table |
-| money that comes back | `<MONEY COMES BACK>`, 0 to 1: the part of what was paid abroad that returns in the next month as orders for our products, divided like the spending of households |
-
-**This last number is not decided.** With 0, money leaves the country every month and nothing brings it back. With 1, the work only changes its customers. It may decide the result as `<NEW MONEY>` does, so until it is decided it is shown for its whole range.
 
 A supplier inside the economy is an ordinary product in the materials table. Then its jobs and profits stay here.
+
+**What a driver costs lowers the saving.** In the price rule (REQ-42) the saving of a new recipe is the work saved *less* what is paid for the driver. Only the rest is divided between buyers and the firm.
 
 ### Policies and other changes
 
@@ -325,6 +350,10 @@ government:
     - {name: income support, condition: income below needs, amount: up to 70% of needs}
 bank: {base_rate: 2%}
 ownership: {concentration: 0.6}
+outside_world:
+  imports: {government: {medicine: {units: 20, price_abroad: 10}}}
+  exports: {software: {units: 10}, food: {units: 5}}
+  reaction_to_price: 2
 ```
 
 ```yaml
@@ -332,7 +361,7 @@ ownership: {concentration: 0.6}
 drivers:
   ai:
     strength: {start: 0.5, reach: 1, in_years: 5}
-    supply: {from: abroad, price: {low: {start: 10, per_year: -20%}, expected: {start: 10, per_year: -5%}, high: {start: 10, per_year: +10%}}}
+    supply: {from: abroad, price_abroad: {low: {start: 10, per_year: -20%}, expected: {start: 10, per_year: -5%}, high: {start: 10, per_year: +10%}}}
     effects:
       - {effect: less_work,  where: software, profession: programmer, size: 60%, start: 0, years: 2,  up_to: 100%, units: 0.1}
       - {effect: less_work,  where: banking,  profession: clerk,      size: 60%, start: 1, years: 7,  up_to: 100%, units: 0.08}
@@ -349,7 +378,7 @@ updated_professions:
 months_before_the_change: 120
 months_after_the_change: 240
 seeds: {population: 10, events: 1}
-options: {passing_of_time: on, outside_world: only the supply of drivers}
+options: {passing_of_time: on, outside_world: on}
 ```
 
 ## 7. What is never entered
@@ -361,6 +390,7 @@ options: {passing_of_time: on, outside_world: only the supply of drivers}
 | Jobs, unemployment, how many teachers there are | Work needed, and the people who can do it |
 | How much is made and sold | What people want and can pay |
 | Profit, savings, debt | The flows of money |
+| Exports, the exchange rate, money owed abroad | Prices here and abroad |
 | How many firms use AI in a given month | Pace, price and pay |
 | Hardship and inequality | Everything above |
 
@@ -374,11 +404,35 @@ options: {passing_of_time: on, outside_world: only the supply of drivers}
 - Two effects that together take more than all the work of a unit
 - Family shares that cannot keep the population steady
 
-## 9. What is open
+## 9. First test
+
+A throwaway program, not in the repo and not reviewed: the core economy with 1,000 people, where half of what the government buys of X is exported instead, and the government imports for the same money. So trade is small here, about 7% of production. AI from abroad does half of the work of A in X, and is taken up over 5 years. 6 runs each; money balanced in every month. **Sizes mean nothing; no forecast.** Compared with no change:
+
+| Price of AI, as a share of the work it saves | Used after 10 / 20 years | Adults with a job, year 3 / 10 / 20, points | What an average family can buy, year 10 / 20 |
+|---|---|---|---|
+| 0, free | 100 / 100% | −5 / −5 / −5 | +20 / +24% |
+| 0.25 | 95 / 88% | −5 / −9 / 0 | −6 / +2% |
+| 0.5 | 36 / 37% | −6 / −1 / +1 | −10 / −3% |
+| 0.75 | 12 / 18% | −6 / +1 / +1 | −6 / −2% |
+| First 1.4, then falls to 0.3 in 10 years | 71 / 76% | −1 / −8 / +2 | −7 / +3% |
+| First 0.3, then rises to 1.4 | 0 / 0% | −7 / −1 / +1 | −7 / 0% |
+
+What to check, and not to believe yet:
+
+- **The price of AI changes the kind of result, not only its size.** Free AI makes things cheaper and leaves fewer jobs. AI that has to be paid for brings jobs back, because somebody must make the exports that pay for it. But then people can buy less for many years.
+- Its price in our money rises with the exchange rate, so an industry that began to use it can stop.
+- In such a small trade the exchange rate had to double. With more trade it would move less. Not tried.
+- A slower exchange rate (0.01) gave 12 points fewer jobs in year 10 instead of 1. So `<RATE SPEED>` can decide the result for many years.
+
+**People who have to learn while working** (200,000 invented people, one calculation): with 0.2 missing of a skill of 3 years, 22% do not manage, 15% of the young and 30% of those above 50. With 0.4 missing it is 91%. So the rule jumps: `<TIME TO ADAPT>` decides almost alone. To be discussed.
+
+**Not tried:** population groups, public services that follow the children, skills with years in the whole economy, the library, wants that move, several drivers together.
+
+## 10. What is open
 
 | # | Question |
 |---|---|
-| I1 | Money paid abroad: how much of it comes back? `<MONEY COMES BACK>` |
+| I1 | Is a simple exchange rate right, and how fast should it move? `<RATE SPEED>` |
 | I2 | A start for an economy whose population grows |
-| I3 | Values of `<DIFFERENCES>`, `<LEARNING AT WORK>` and `<TIME TO ADAPT>`: first guesses, not tried |
-| I4 | Nothing on this page has been tried in a program, except the steady population |
+| I3 | Who does not adapt: by `<TIME TO ADAPT>`, which jumps, or should the user enter the share of people who do not manage? |
+| I4 | What was not tried in section 9 |

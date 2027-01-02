@@ -4,6 +4,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-02
 
+- **Before leaving a part out, ask what it holds in place.** Cause: Claude advised to leave out the exchange rate; the first test drained the whole country of money.
 - **An answer closes its question in the same commit.** Cause: the interview table still said "not answered yet" a day after the owner answered; he found it.
 - **A price rule needs a limit.** Cause: a shortage pushed prices up for 20 years. Nobody saw it in the core, where shortages are short; a new product showed it.
 - **Add a row that has only the suspected cause.** Cause: the new product got the credit for the extra spending.

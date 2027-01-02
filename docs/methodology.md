@@ -131,3 +131,4 @@ Chosen because they apply here. The number is the mistake number in the original
 - **Add a row that has only the suspected cause.** (2027-01-02: a new product got the credit for bringing jobs back; the extra spending alone did the same.)
 - **After changing an approved rule, run everything again, not one run.** (2027-01-02: one run of each size said that the earthquakes stayed nearly the same. The full runs, with one more correction, did not.)
 - **An answer closes its question in the same commit.** (2027-01-02: the owner answered who the simulator is for, and the decision was logged, but the interview table still said "not answered yet".) After each decision, search all documents for the question it answers.
+- **Before leaving a part out, ask what it holds in place.** (2027-01-02: imports without an exchange rate took money out for 20 years, and looked like a disaster caused by AI.) Every flow that leaves needs something that brings it back, or a limit.

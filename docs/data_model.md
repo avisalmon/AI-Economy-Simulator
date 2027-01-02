@@ -195,7 +195,7 @@ Loans are subtracted once, in the surplus. `savings` leaves out the dividends, r
 **What is wanted is not always what can be paid.** First the household closes its gap (section 5, the list). Then it pays in this order, and stops when the money ends:
 
 ```
-1. needs, rent included     what is missing is hardship
+1. needs, rent included     what is missing is hardship, when it is more than 5% (REQ-25)
 2. loans due                what is missing is a missed payment
 3. extras
 ```
@@ -566,7 +566,7 @@ What the user introduces into a stable economy. The word is *change*, not shock;
 | speed | From sudden to slow; how many periods until it is complete | 60 periods | Sudden |
 | lasting | Permanent, or returns after some periods | Permanent | Permanent; firms must rebuild |
 
-- **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), how much households spend (a factor on extras, or on all spending), purchases and jobs of the government, orders from outside, machines or people that disappear, tax rates, welfare rules, moving costs, outside prices, competition, a new product (spec, REQ-114), the conditions of retraining, and money given by the government, once or every month (policies: REQ-115 to 117).
+- **A change may only touch a cause.** Causes: recipes, normal amounts and necessity (what people want), how much households spend (a factor on extras, or on all spending), purchases and jobs of the government, exports at the start, machines or people that disappear, tax rates, welfare rules, moving costs, prices abroad, births, competition, a new product (spec, REQ-114), the conditions of retraining, and money given by the government, once or every month (policies: REQ-115 to 117).
   Results such as unemployment, total income or inequality can never be changed directly.
 - **Several changes can run together**, for example a technology that removes work from profession A and creates the need for a new profession.
 - **The reason is only a label.** The model does not read it.
@@ -685,6 +685,7 @@ Real things have no one who owes them, so they do not add up to zero. They are t
 | Pension contributions | − |  |  | + |  |  |  | 0 |
 | Pensions | + |  |  | − |  |  |  | 0 |
 | Pension account inherited | + |  |  | − |  |  |  | 0 |
+| Between households: a gift to a child who leaves, an inheritance, two wallets that become one | − + |  |  |  |  |  |  | 0 |
 | Estate without heirs | − |  |  |  | + |  |  | 0 |
 | Dividends | + | − | − + | + | + |  | + | 0 |
 | Interest on loans | − | − | + |  |  |  |  | 0 |
@@ -793,7 +794,7 @@ there after a small push.
 | The general level of prices | Yes, once; then it stops | The fixed debt goal holds the amount of money. Without it prices would move without end |
 
 These rules were tested in a throwaway model (two industries, two professions, retraining, machines, loans and a bank, one average household, a government that does not react, invented numbers; not in the repo). **Not in the test:** single people and families, luck,
-pensions, homes, ageing, new products, new professions. **The test is older than the later corrections:** the price of a shortage that fades (REQ-47) and the payout of a firm that misses machines (REQ-44). It was not repeated, so its line about the earthquake should not be used. Newer tests, with single people: [the core example](core.md) and [new products](extensions.md).
+pensions, homes, ageing, new products, new professions. **The test is older than the later corrections:** the price of a shortage that fades (REQ-47) and the payout of a firm that misses machines (REQ-44). It was not repeated, so its line about the earthquake was taken out. It also used the older rule for pay, and only the choices of *spending lags* (spec, REQ-130). Newer tests, with single people: [the core example](core.md) and [new products](extensions.md).
 
 300 random settings. In 21 the chosen quit rate and starting unemployment did not fit, and the start was refused, as it should be. In the other 279, with `<HOLD>` 0:
 
@@ -803,7 +804,6 @@ pensions, homes, ageing, new products, new professions. **The test is older than
 | Industry X needs 40% less work of profession A, over 60 months | 279 | +8.0 points (+5.9 to +11.0) | −17% | +6.9 |
 | Both industries need 20% less work | 279 | +9.7 (+7.3 to +14.1) | −24% | +9.3 |
 | Both need 15% more work | 248 | −3.2 (−5.2 to −1.6) | +53% | −3.2 |
-| A quarter of the machines of X is destroyed | 278 | +1.3 (+0.1 to +3.1) | +8% | +1.0 |
 | Taste moves from X to Y | 279 | +0.1 (−0.1 to +0.6) | +2% | 0.0 |
 
 "The end" is about 80 years later. 264 of the 279 were back within 10 years after the small push.
@@ -817,7 +817,7 @@ pensions, homes, ageing, new products, new professions. **The test is older than
 **What this says, and what it does not**
 
 - The direction comes from the change: less work needed raises unemployment, more work needed lowers it.
-- **After work is saved, unemployment ended higher in every one of the 279 settings.** So in this small model it is not an open question, and we must say so. What could bring jobs back was missing from the test: new products, new professions, and firms that use more people when they are cheap. New products were tried later, and then the direction depends on whether people spend more ([new products](extensions.md)). The last has no rule yet (REQ-49).
+- **After work is saved, unemployment ended higher in every one of the 279 settings.** So in this small model it is not an open question, and we must say so. What could bring jobs back was missing from the test: new products, new professions, and firms that use more people when they are cheap. **The big review showed that this explanation was wrong, or at least not the whole reason:** three quiet choices decide it (spec, REQ-130).
 - `<HOLD>` decides whether it lasts. 0 is a choice, made because the owner allows a new level; it is not a finding.
 - When work disappears slowly, almost nobody is dismissed: firms do not replace those who leave. So the loss falls on people who are looking, and later on new adults.
 - After an earthquake, a firm ran out of cash in 28 settings, because the bank could not lend more. There REQ-45 and REQ-46 decide, and they were not in the test.
@@ -842,8 +842,11 @@ finds everything else, so that nothing moves:
 | 8 | Open jobs | `leavers = <QUIT RATE> * people with a job + people who retire`. `Looking` = people without a job at the moment of applying, so this month's leavers and new adults are in it. Find the number of advertised jobs `V` for which `V * (1 - exp(-<MATCH CHANCE> * looking / V)) = leavers`. Starting tightness = V / (V + looking), and `usual` starts there |
 | 9 | Pensions | The number of retired people follows from REQ-17 to 19. What the fund owns is set so that contributions + its earnings = pensions. In the core there are none |
 
+**With more parts switched on** the order is: children and public services first; then the work left for firms; prices with imported inputs; income, spending and savings; the value of imports, and the one number for exports; then the quantities, recipes, stocks, debt and taxes. A reviewer calculated such a start for 200 random economies; all had one.
+
+
 Steps 2 to 7 are repeated until nothing changes by more than one part in a billion, at most 1,000 times; then the start is refused. If a step has no answer, for example when leavers are more than the people looking could replace, the start is refused with the
-reason. Then the average is spread over people (REQ-10 to 14), and the version without luck runs until it settles (REQ-13).
+reason. Then the average is spread over people (REQ-10 to 14), and the economy with single people runs until it settles (REQ-13).
 In the [core example](core.md), steps 1 to 8 gave a start in which no number moved for 240 months. That was with averages, without single people. Step 9 has not been tried with a fund that owns something.
 
 **Neither check shows that the model describes the real world.** That needs real data, which is stage 2.
@@ -855,9 +858,9 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | # | What happens | Rules (spec) | Changes |
 |---|---|---|---|
 | 1 | The change moves to its value for this month | REQ-60 to 63, 114 to 117 | The cause it touches |
-| 2 | Firms look at last month: cost, price, margin, recipe, expected demand, plan, machines they want. People update expected risk | REQ-40 to 43, 45, 47, 48, 22 | Plans, prices |
+| 2 | Firms look at last month: cost, price, margin, recipe, use of drivers, expected demand, plan, machines they want. People update expected risk | REQ-40 to 43, 45, 47, 48, 22, 122 | Plans, prices |
 | 3 | Wages move. Some leave jobs; firms dismiss or advertise; people apply, are hired, start retraining, or stop looking | REQ-30 to 39 | Wages, jobs, activity |
-| 4 | Firms make sure they can pay wages, materials and machines: cash, a loan, no payout, new shares to present owners; for a new firm, shares to households with money to spare. Who cannot be paid is dismissed before working, and what cannot be paid is not ordered | REQ-45, 46, 50, 114 | Loans, shares, jobs |
+| 4 | Firms make sure they can pay wages, materials and machines: cash, a loan, no payout, new shares to present owners; for a new firm, shares to households with money to spare, from savings without last month's income from assets. What is paid for imports and drivers counts here. Who cannot be paid is dismissed before working, and what cannot be paid is not ordered | REQ-45, 46, 50, 114 | Loans, shares, jobs |
 | 5 | Production with workers, machines and materials in hand | REQ-36, 41 | Goods in stock |
 | 6 | Money comes in: wages (less tax and pension part), welfare, pensions, and all interest | REQ-20, 52, 53, 55, 56, 59 | Wallets |
 | 7 | **Each household closes its gap:** it knows its income and what it must pay, and follows the list of section 5, one round per line. Buyers of shares and homes give their offers first, so a sale has a buyer and is paid at once; what is not sold stays | REQ-23, 50, 66 to 68 | Assets, loans |
@@ -898,7 +901,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 
 ## 8. Questions the model must be able to answer
 
-**Proposed**, from section 0 of the spec and the conversation. The owner has not confirmed the list yet (spec, question Q8).
+**Proposed**, from section 0 of the spec and the conversation.
 
 1. Who is hurt by a change, and who gains: by profession, age, education, wealth, and mix of professions at home?
 2. How far does a change spread to people it did not touch, and by which road: spending, prices, jobs, worry, or children?
@@ -907,7 +910,8 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 5. Who can move to another profession, who gets stuck, and why: money, skills, age, or no open jobs?
 6. How much of a saving in cost reaches buyers, workers and owners?
 7. What does a policy change, compared with doing nothing and with giving people the same money? Who pays for it?
-8. What changes if new products appear that need updated skills, and do people then spend more, or only differently?
+8. Which guess decides the answer, and at which value does it turn?
+9. What changes if new products appear that need updated skills, and do people then spend more, or only differently?
 
 ## 9. Left out on purpose
 

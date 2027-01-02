@@ -14,7 +14,8 @@
 | Input model: adoption, AI as an import, exports and an exchange rate tried in a small program | DONE, once; not reviewed |
 | Input model: try groups, public services, the library and several drivers | TODO |
 | The big round: ten reviewers, also of the open questions ([reviews](reviews.md)) | DONE |
-| The owner decides about their main findings; then the corrections | WIP |
+| The corrections of the big review, adopted by the owner | DONE, not reviewed |
+| Open work: questions Q14 to Q27 of the spec | TODO |
 | The owner's own review of the whole spec | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |
@@ -26,9 +27,9 @@
 | The core: last small review, and its corrections | DONE |
 | **The model definition of the core, approved by the owner (2027-01-02)** | DONE |
 | Data model, approved by the owner | DONE |
-| New products that need updated skills (REQ-114): rules written, tried, reviewed and corrected ([extensions](extensions.md)) | DONE, waiting for the owner |
-| Policies compared with doing nothing (REQ-115 to 117): reskilling and giving the same money, tried with and without a new product, reviewed and corrected | DONE, waiting for the owner |
-| Two corrections in the approved core (REQ-44, 47), and its tables run again | DONE, waiting for the owner |
+| New products that need updated skills (REQ-114): rules written, tried, reviewed and corrected ([extensions](extensions.md)) | DONE, adopted by the owner |
+| Policies compared with doing nothing (REQ-115 to 117): reskilling and giving the same money, tried with and without a new product, reviewed and corrected | DONE, adopted by the owner |
+| Two corrections in the approved core (REQ-44, 47), and its tables run again | DONE, adopted by the owner |
 | Explain the second bad time of the poor, 8 years after half of the machines is destroyed | TODO |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | Epics and first sprint planned, approved | TODO |

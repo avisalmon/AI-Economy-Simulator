@@ -152,7 +152,7 @@ After the corrections the two programs agree on the direction in most rows. They
 
 ## Big review of the whole spec, with the input model: ten reviewers
 
-2027-01-02. Each worked alone, without the conversation behind the spec and without the others' answers. Two had the same general questions. AI models, not human experts. **Nothing was changed in the rules yet; the owner decides first.**
+2027-01-02. Each worked alone, without the conversation behind the spec and without the others' answers. Two had the same general questions. AI models, not human experts. The owner then adopted the recommendations.
 
 | Role | Model | Core | New products, policies | Input model, drivers, trade |
 |---|---|---|---|---|
@@ -217,3 +217,16 @@ With all three, 15% more work for everything also ends where it began (−0.1). 
 | Exchange rate (Q22) | Seven: keep it simple, always show several speeds. Three: postpone trade |
 | Who does not adapt (I3) | Nine: the user enters the share |
 | Order (Q23) | Different in detail. Nearly all: groups, public services and the library late |
+
+### What was done
+
+Adopted by the owner on the same day. All rules were written into the spec, the input model and the data model; most of those that change numbers were tried in the throwaway program, and the tables of the [core example](core.md), the [new products](extensions.md) and the [input model](input_model.md) were calculated again. **The corrections were not reviewed.**
+
+| Found while correcting | Where |
+|---|---|
+| *Spending keeps up* passes the history test at 1% a year and fails at 2% | REQ-131, Q26 |
+| People who are replaced do much of what retraining did | Core example, section 6 |
+| When people are replaced, families close to the edge disappear slowly | Q27 |
+| Only people without a job learn a new profession, so when jobs are plenty a new product with far skills is never made | New products, section 3 |
+
+Not followed: removing the library (the owner asked for it), and leaving the exchange rate out (seven of ten would keep it).

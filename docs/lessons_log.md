@@ -4,6 +4,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-02
 
+- **Run a policy in the world in which people really live.** Cause: reskilling looked decisive only because nobody in the model was ever young.
 - **When a result never changes sign, look for the rule that fixes it, before explaining it.** Cause: job loss in every setting was explained by missing parts; three quiet choices decided it.
 - **Before leaving a part out, ask what it holds in place.** Cause: Claude advised to leave out the exchange rate; the first test drained the whole country of money.
 - **An answer closes its question in the same commit.** Cause: the interview table still said "not answered yet" a day after the owner answered; he found it.

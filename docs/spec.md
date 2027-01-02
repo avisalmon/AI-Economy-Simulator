@@ -168,7 +168,7 @@ The questions this chapter started from, with the newest answers. *(PDF)* = from
 
 ## 0a. The road: twelve epics
 
-> **The twelve epics are adopted by the owner (2027-01-02),** after three reviewers ([reviews](reviews.md#are-these-the-right-epics-three-reviewers)). The intent paragraphs, and the requirements of epics 1 to 5, were written by Claude and wait for the owner's review.
+> **The twelve epics are adopted by the owner (2027-01-02),** after three reviewers ([reviews](reviews.md#are-these-the-right-epics-three-reviewers)). **The requirements of epic 1 are approved by the owner, and epic 1 has started (2027-01-02).** The intent paragraphs, and the requirements of epics 2 to 5, were written by Claude and wait for the owner's review.
 
 Each epic ends with something one can run or learn from. Epics 1 to 5 together are the first useful version (1.10a).
 
@@ -1262,7 +1262,9 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
-| 2027-01-02 | **The work is done on the owner's own computer,** in a Linux VM, steered from his phone. The cloud is plan B | Owner |
+| 2027-01-02 | **Epic 1 starts; its requirements (REQ-178 to 192) are approved as written.** Each finished sprint is pushed to `main` | Owner |
+| 2027-01-02 | **Development, Python and long runs happen on the owner's Windows PC.** This replaces the Linux VM | Owner |
+| 2027-01-02 | **The work is done on the owner's own computer,** in a Linux VM, steered from his phone. The cloud is plan B **Changed later: on the Windows PC itself.** | Owner |
 | 2027-01-02 | **Claude runs a whole epic without stopping, and meets the owner at its end.** Reviewers before and after each sprint | Owner |
 | 2027-01-02 | **Twelve epics instead of ten.** Testing the guesses comes before help and includes the repair of the history test; AI is split from trade; new products come before trade; loans, caution and pensions come before real data | Owner adopted, after three reviewers |
 | 2027-01-02 | The road is a list of epics, in section 0a, and replaces the nine steps of 1.10a. First with ten titles | Owner |

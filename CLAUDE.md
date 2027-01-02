@@ -8,9 +8,9 @@ engineer who is not an economist: explain economic terms briefly the first time 
 The development method is adapted from Avi's [FullStackBKM](https://github.com/avisalmon/FullStackBKM).
 The full text is [docs/methodology.md](docs/methodology.md).
 
-## Current phase: SPEC ONLY
+## Current phase: EPIC 1
 
-**Do not write simulator code.** We are defining the spec. The phase changes only when the owner says so, and this line is
+**Simulator code is allowed for epic 1 only** (spec, 0a; started by the owner on 2027-01-02). The phase changes only when the owner says so, and this line is
 updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.md).
 
 ## Start of every session
@@ -23,7 +23,7 @@ updated in the same commit. Where we stand is in [docs/backlog.md](docs/backlog.
 
 ## Where we work, and what the owner's words start
 
-The preferred place is the owner's Linux VM, steered from his phone or tablet; a cloud session is plan B (methodology, section 6). Answer for a small screen: the result first, short.
+Everything happens on the owner's Windows PC, in this folder: development, Python and long runs. He may steer it from his phone or tablet; a cloud session is plan B (methodology, section 6). The PC also runs his other services: never restart it, and stop only programs you started. Answer for a small screen: the result first, short.
 
 | He says | You do |
 |---|---|

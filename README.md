@@ -34,6 +34,8 @@ python3 -m venv env
 env/bin/python -m pip install -r requirements-dev.txt
 ```
 
+On Windows: `python -m venv env`, then `.\env\Scripts\python.exe -m pip install -r requirements-dev.txt`.
+
 ## Roadmap
 
 1. Survey existing research (done) and write the spec (now).
@@ -43,6 +45,6 @@ env/bin/python -m pip install -r requirements-dev.txt
 
 ## Project status
 
-Spec phase: we are defining the simulator and there is no simulator code yet. No calibrated model or economic forecasts are available yet.
+Epic 1 has started: a small economy that stands still. There is no working simulator yet. No calibrated model or economic forecasts are available yet.
 
 [Project website](https://avisalmon.github.io/AI-Economy-Simulator/)

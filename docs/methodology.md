@@ -138,27 +138,24 @@ These are strong defaults. An exception is written down when it is made.
 
 Decided by the owner on 2027-01-02.
 
-**The preferred way: on the owner's own computer, steered from his phone or tablet.** He works away from the computer most of the time. Claude Code runs in his Linux virtual machine, on a clone of this repo, and he connects to it with [Remote Control](https://code.claude.com/docs/en/remote-control). The machine keeps working when he puts the phone away, long calculations can run overnight, and nothing in the folder is temporary.
+**On the owner's Windows PC, in this folder: development, Python and long runs.** This replaced an earlier plan to use a Linux virtual machine. He may steer the session from his phone or tablet with [Remote Control](https://code.claude.com/docs/en/remote-control).
 
 | | |
 |---|---|
-| **Linux VM, not Windows itself** | It limits what a program can touch. An epic runs without stopping, so Claude needs wide permission to run commands. The owner chooses the permission mode when he starts the session; the repo does not set it |
-| **Inside `tmux`** | Closing the connection must not end the session |
-| **Many cores for the VM** | The speed comes from many independent runs side by side, one for each core. The graphics card does not help: people in the model decide one after another |
-| **The computer stays on** | No sleep, and no automatic restart in the middle of an epic |
-| **GitHub after every sprint** | The truth is in the repo and not on one computer |
-| **Plan B: a session in the cloud** | If the computer cannot be reached, a cloud session clones the repo and goes on from the last push. Programs that run for hours do not fit there |
+| **The PC also runs his other services** | Claude works inside this folder, with the permissions the owner chose for the session. He never restarts the PC, installs its updates, or stops a program he did not start |
+| **Many cores** | 14 cores, 20 threads, 32 GB. The speed comes from many independent runs side by side. The graphics card does not help: people in the model decide one after another |
+| **The PC stays on** | On mains power it does not sleep or hibernate (checked 2027-01-02). It is a laptop: a long run needs the charger |
+| **GitHub after every sprint** | The truth is in the repo and not on one computer. The code also has to work on Linux, so paths are never written for one system |
+| **Plan B: a session in the cloud** | If the PC cannot be reached, a cloud session clones the repo and goes on from the last push. Programs that run for hours do not fit there |
 
 **First time on a computer**
 
-```bash
+```powershell
 git clone https://github.com/avisalmon/AI-Economy-Simulator.git
 cd AI-Economy-Simulator
-python3 --version                 # 3.12 or newer
-python3 -m venv env
-env/bin/python -m pip install -r requirements-dev.txt
-tmux new -s economy               # later, to come back: tmux attach -t economy
-claude                            # then type /remote-control, and open the session on the phone
+python --version                  # 3.12 or newer
+python -m venv env
+.\env\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 **What a new session has to know** is all in the repo. `CLAUDE.md` says what to read and what each word of the owner starts. If something that matters was only said in a chat, it is a fault of ours: write it down here or in the spec.
@@ -172,7 +169,7 @@ claude                            # then type /remote-control, and open the sess
 **Calculations that take hours**
 
 - First measure one run, count the cores and the memory, and say how long the whole will take.
-- They run in their own `tmux` window with a log, save after each run, and can be continued after a stop (REQ-233). They leave one core free.
+- They run in the background with a log, at low priority, save after each run, and can be continued after a stop (REQ-233). They leave at least one core free for the owner's services.
 - Claude works on something else meanwhile, and looks at the log from time to time.
 
 ## 6a. Environment and dependencies

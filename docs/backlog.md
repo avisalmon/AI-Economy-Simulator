@@ -2,7 +2,7 @@
 
 > Status words: `IDEA`, `TODO`, `WIP`, `DONE`, `DROPPED`. Update the status in the same commit as the work.
 
-## Epic 0 - Definition (current)
+## Epic 0 - Definition
 
 | Item | Status |
 |---|---|
@@ -67,8 +67,8 @@
 | Explain the second bad time of the poor after half of the machines is destroyed | DONE: mostly because nobody is replaced in the core |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | The way of working: whole epics without stopping, four reviewers before and after each sprint ([methodology](methodology.md), section 3) | DONE, decided by the owner |
-| Where the work happens: the owner's Linux VM, steered from the phone ([methodology](methodology.md), section 6) | DONE, decided by the owner. The machine is not set up yet |
-| Requirements of epic 1 approved, and "start" from the owner | TODO: the next step |
+| Where the work happens: the owner's Windows PC, also for long runs ([methodology](methodology.md), section 6) | DONE, decided by the owner. It replaces the Linux VM |
+| Requirements of epic 1 approved, and "start" from the owner | DONE (2027-01-02) |
 
 ## Later stages (not planned yet)
 

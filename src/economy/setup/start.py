@@ -17,6 +17,7 @@ SPARE_CASH_PAID = 0.1  # part of the cash above the buffer that a firm pays out 
 HIGHEST_TAX = 0.7  # REQ-54
 CLOSE_ENOUGH = 1e-12  # largest relative change in the last round
 MOST_ROUNDS = 1000
+HIGHEST_ON_THE_WAY = 0.95  # a tax rate while the start is searched for; what ends above HIGHEST_TAX is refused
 
 ByProfession = dict[str, float]
 ByProduct = dict[str, float]
@@ -49,6 +50,7 @@ class Start:
     household_extras: float
     household_savings: float  # without last month's income from assets, which also lies in the wallet
     balance: dict[str, dict[str, float]]  # what is owned (+) and owed (-), by sector
+    firms: dict[str, dict[str, float]]  # by product: cash, loans, profit before tax, machines, stock and materials
     bank_capital: float
     real_things: dict[str, float]
 
@@ -105,14 +107,17 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
         """Step 4: what has to be made when this is bought by households and the government."""
         return np.linalg.solve(unit - inputs.T, bought)
 
-    _check_it_can_be_made(prices, quantities, work, available, necessity * normal, (1 - necessity) * normal,
-                          government_buys)  # fmt: skip
+    _check_it_can_be_made(professions, prices, quantities, work, available, necessity * normal,
+                          (1 - necessity) * normal, government_buys)  # fmt: skip
 
     base = settings["base_rate"]
     on_debt = base / 12
     on_loans = (base + settings["loan_spread"]) / 12
     on_deposits = max(0.0, base - settings["deposit_spread"]) / 12
     user_rates = government.taxes.model_dump()
+    if not any(user_rates.values()):
+        raise StartRefused("the tax rates bring in nothing, so the government cannot pay what it spends")
+    highest_scale = HIGHEST_ON_THE_WAY / max(user_rates.values())
     benefit = settings["unemployment_benefit"] * float(wage @ (people - employed))
     all_wages, public_wages, bank_wages = (float(wage @ jobs) for jobs in (employed, public_jobs, bank_jobs))
     tendency, use_of_savings = group.tendency_to_spend.average, settings["use_of_savings"]
@@ -147,14 +152,16 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
         new_scale = ratio * needed.sum() / available.sum()
 
         # Step 6: firms, the bank, and what the government owes.
-        machine_value = float(machines @ made) * price[maker]
-        loans = settings["loan_share"] * machine_value
-        firm_costs = float(made @ (work @ (recipe_scale * going_wage) + materials @ price))
+        # One firm for each product, so all of this is a row with a number for each firm.
+        machine_value = machines * made * price[maker]
+        firm_loans = settings["loan_share"] * machine_value
+        firm_costs = made * (work @ (recipe_scale * going_wage) + materials @ price)
         buffer = settings["cash_buffer"] * firm_costs
         kept = ((1 - settings["payout"]) / SPARE_CASH_PAID - 1) * (1 - rates["profits"])
-        margin_earned = float((price - cost) @ made)
-        firm_profit = (margin_earned - on_loans * loans + on_deposits * buffer) / (1 - on_deposits * kept)
-        cash = buffer + kept * firm_profit
+        margin_earned = (price - cost) * made
+        firm_profits = (margin_earned - on_loans * firm_loans + on_deposits * buffer) / (1 - on_deposits * kept)
+        firm_cash = buffer + kept * firm_profits
+        loans, firm_profit, cash = float(firm_loans.sum()), float(firm_profits.sum()), float(firm_cash.sum())
         bank_capital = (settings["bank_minimum"] + settings["bank_target"]) * loans
         deposits = savings + from_assets
         debt = deposits + cash + bank_capital - loans
@@ -172,9 +179,7 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
             "income_from_assets": asset_income,
         }
         received = sum(user_rates[name] * amount for name, amount in taxed.items())
-        if received <= 0:
-            raise StartRefused("the tax rates bring in nothing, so the government cannot pay what it spends")
-        new_tax_scale = paid / received
+        new_tax_scale = min(paid / received, highest_scale) if received > 0 else highest_scale
 
         now = np.array([*new_scale, new_tax_scale, new_from_assets, *made, *price, debt])
         if not np.isfinite(now).all():
@@ -190,10 +195,28 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
         raise StartRefused(problem)
     if not np.isfinite(now).all():
         raise StartRefused("no start was found: the numbers grow without end")
+    for g, profit, left in zip(products, firm_profits, firm_cash, strict=True):
+        if profit < 0:
+            raise StartRefused(
+                f"the firm that makes {g} would lose {-profit:,.1f} every month: its margin does not pay the interest "
+                "on its loans. A higher first_margin would help"
+            )
+        if left < 0:
+            raise StartRefused(f"the firm that makes {g} would have no cash left after paying its owners")
+    if bank_profit < 0:
+        raise StartRefused(
+            f"the bank would lose {-bank_profit:,.1f} every month: the interest it earns does not pay its people. "
+            "Fewer jobs in the bank would help"
+        )
+    if income < settings["income_support_line"] * needs:
+        raise StartRefused(
+            f"the average household has {income / needs:.2f} times what it needs, which is below income_support_line, "
+            "so everybody would receive income support"
+        )
     if debt <= 0:
         raise StartRefused(
             f"the government would have no debt ({debt:,.0f}), because people save too little. The rule for taxes "
-            "needs a debt above 0. A lower tendency_to_spend gives more savings"
+            "needs a debt above 0. A lower tendency_to_spend gives more savings, and may help"
         )
 
     firm_jobs = made[:, None] * work * recipe_scale / AVERAGE_LEVEL
@@ -206,6 +229,8 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
         return dict(zip(products, map(float, values), strict=True))
 
     materials_used, worn = made @ materials, float(wear @ made)
+    stock = settings["wanted_stock"] * made * cost
+    in_hand = (1 + settings["spare"]) * made * (materials @ price)
     return Start(
         employed=named(employed),
         average_level=AVERAGE_LEVEL,
@@ -240,16 +265,27 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
             "loans": {"households": 0.0, "firms": -loans, "bank": loans, "government": 0.0},
             "government_debt": {"households": 0.0, "firms": 0.0, "bank": debt, "government": -debt},
         },
+        firms={
+            g: {
+                "cash": float(firm_cash[i]),
+                "loans": float(firm_loans[i]),
+                "profit": float(firm_profits[i]),
+                "machines": float(machine_value[i]),
+                "goods in stock": float(stock[i]),
+                "materials in hand": float(in_hand[i]),
+            }
+            for i, g in enumerate(products)
+        },
         bank_capital=bank_capital,
         real_things={
-            "machines": machine_value,
-            "goods in stock": settings["wanted_stock"] * float(made @ cost),
-            "materials in hand": (1 + settings["spare"]) * float(materials_used @ price),
+            "machines": float(machine_value.sum()),
+            "goods in stock": float(stock.sum()),
+            "materials in hand": float(in_hand.sum()),
         },
     )
 
 
-def _check_it_can_be_made(prices, quantities, work, available, needs, optional, government_buys) -> None:
+def _check_it_can_be_made(professions, prices, quantities, work, available, needs, optional, government_buys) -> None:
     """Refuse at once, with the reason, what no number of rounds could solve."""
     try:
         first_prices = prices(np.ones(work.shape[1]))
@@ -261,13 +297,18 @@ def _check_it_can_be_made(prices, quantities, work, available, needs, optional, 
             "product needs no work at all. Look at machines and materials"
         )
     if not optional.any():
-        raise StartRefused("every necessity is 1, so people have nothing to spend on beyond their needs")
+        raise StartRefused(
+            "people have nothing to buy beyond their needs: every product has a necessity of 1 or a normal amount of 0"
+        )
+    for p, amount in zip(professions, quantities(needs + optional + government_buys) @ work, strict=True):
+        if amount <= 0:
+            raise StartRefused(f"profession {p}: nobody buys the products that need its work")
     work_left = available.sum() - quantities(needs + government_buys) @ work.sum(axis=1)
     if work_left <= 0:
         raise StartRefused(
             f"the needs of people and the purchases of the government take more work than there is: "
             f"{available.sum() - work_left:,.0f} beginner months, and firms have {available.sum():,.0f}. "
-            "Fewer children, smaller purchases, or less work for one unit would help"
+            "Fewer children, smaller purchases, or less work, fewer machines or materials for one unit would help"
         )
 
 
@@ -275,7 +316,7 @@ def _tax_problem(rates: dict[str, float]) -> str | None:
     name, rate = max(rates.items(), key=lambda item: item[1])
     if rate <= HIGHEST_TAX:
         return None
-    return f"the tax on {name} would have to be {rate:.0%} to pay for what the government spends; the limit is 70%"
+    return f"the tax on {name} would have to be above {HIGHEST_TAX:.0%}, the limit, to pay for what the government does"
 
 
 def _openings(profession: str, people: float, employed: float, settings: Settings) -> tuple[float, float, float]:

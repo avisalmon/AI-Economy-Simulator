@@ -18,6 +18,9 @@ _SETTINGS_USED = {
 }  # fmt: skip
 
 
+_SETTINGS_ONLY_CHECKED = {"advert_cap", "income_support_line"}
+
+
 def not_used_yet() -> set[str]:
     """Fields and settings that are read and checked, and change no number of the start."""
     return set(_FIELDS_NOT_USED) | (set(SETTINGS) - _SETTINGS_USED)
@@ -49,20 +52,24 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
 
     section(
         "People and work",
-        f"{economy.start_unemployment:.1%} of the people in each profession have no job. Pay is money for one month; "
-        f"the average person earns {start.average_level:g} times the pay of a beginner.",
+        f"{100 * economy.start_unemployment:g}% of the people in each profession have no job. Pay is money for one "
+        f"month; the average person with a job earns {start.average_level:g} times the pay of a beginner.\n"
+        "Your recipes and tax rates were adjusted so that nothing moves. What the program changed, see below.",
         table(
-            ["", "people", "with a job", "pay of a beginner", "average pay", *(f"jobs in {g}" for g in products)],
+            ["", "people", "with a job", "pay of a beginner", "average pay", *(f"jobs in {g}" for g in products),
+             "in government", "in the bank"],
             [
                 [p, f"{people[p]:,}", f"{start.employed[p]:,.2f}", f"{economy.professions[p].beginner_wage:,.2f}",
-                 f"{start.average_wage[p]:,.2f}", *(f"{start.firm_jobs[g][p]:,.2f}" for g in products)]
+                 f"{start.average_wage[p]:,.2f}", *(f"{start.firm_jobs[g][p]:,.2f}" for g in products),
+                 f"{economy.government.jobs.get(p, 0):,.2f}", f"{economy.bank.jobs.get(p, 0):,.2f}"]
                 for p in professions
             ],
         ),
     )  # fmt: skip
     section(
         "Leaving and finding a job, in one month",
-        "As many people are hired as leave. Firms advertise a few more jobs than they need, because some stay empty.\n"
+        "As many people are hired as leave. Those who leave this month are already among those who look.\n"
+        "More jobs are advertised than are needed, because some stay empty: share filled = hired / advertised.\n"
         "Tightness = open jobs / (open jobs + people looking): the higher, the harder it is to find workers.",
         table(
             ["", "leave", "looking", "advertised jobs", "tightness", "share filled"],
@@ -75,7 +82,8 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
     )  # fmt: skip
     section(
         "Products",
-        "Cost and price are money for one unit, without the tax on purchases. Price = cost + the firm's margin.",
+        "Cost and price are money for one unit, without the tax on purchases. Price = cost + margin, which is a share "
+        "of the cost.",
         table(
             ["", "units made in a month", "cost", "margin", "price"],
             [
@@ -99,7 +107,8 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
     )
     section(
         "All households together, money in a month",
-        "Needs must be bought. The rest of the income is spent on extras, so savings stay as they are.",
+        "Needs must be bought. The rest of the income is spent on extras, so savings stay as they are. Both include "
+        "the tax on purchases.",
         table(
             ["income", "needs", "extras"],
             [[f"{n:,.1f}" for n in (start.household_income, start.household_needs, start.household_extras)]],
@@ -143,14 +152,22 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
         + ", ".join(f"work of {p} {start.recipe_scale[p]:.4f}" for p in professions)
         + f", taxes {start.tax_scale:.4f}",
     )
-    chosen = [name for name in settings.chosen if name not in _SETTINGS_USED]
     parts.append(
         "Not used yet\nThis start is calculated with one average household. These fields were read and checked, and "
-        "change nothing here:\n  " + ", ".join(_FIELDS_NOT_USED) + "\nSettings you chose that act only from month to "
-        "month: " + (", ".join(chosen) or "none")
+        "change nothing here:\n  " + ", ".join(_FIELDS_NOT_USED)
     )
+    parts.append("Settings\n" + ("\n".join(map(_setting, settings.chosen.items())) or "  all at the first values"))
     return "\n\n".join(parts) + "\n"
 
 
 def _money(value: float) -> str:
     return f"{0.0 if abs(value) < 0.05 else value:,.1f}"
+
+
+def _setting(chosen: tuple[str, float]) -> str:
+    name, value = chosen
+    if name in _SETTINGS_USED:
+        role = "used"
+    else:
+        role = "only checked at the start" if name in _SETTINGS_ONLY_CHECKED else "acts only from month to month"
+    return f"  {name} {value:g}: {role}"

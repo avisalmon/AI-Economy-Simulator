@@ -1,6 +1,6 @@
 # AI Economy Simulator
 
-A simulator, now being specified, of how a **change** spreads through a stable economy: through jobs, household income, wealth, purchasing power and prices. Artificial intelligence is the use case that started the project; the model itself knows nothing about it, and an earthquake or a change in taste is an equally valid change.
+A simulator, now being built, of how a **change** spreads through a stable economy: through jobs, household income, wealth, purchasing power and prices. Artificial intelligence is the use case that started the project; the model itself knows nothing about it, and an earthquake or a change in taste is an equally valid change.
 
 ## Research question
 
@@ -46,12 +46,14 @@ What exists so far calculates the start of a small, invented economy and prints 
 
 On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line.
 
+Speeds and strengths of the rules are [settings](docs/spec.md#114-settings). To change some, add `--settings examples/core/settings.yaml`.
+
 The tests: `.\env\Scripts\python.exe -m pytest -q`
 
 ## Roadmap
 
-1. Survey existing research (done) and write the spec (now).
-2. Build the abstract model, with no real data.
+1. Survey existing research and write the spec (done for the first epics).
+2. Build the abstract model, with no real data (now).
 3. Fill it with the data of a real economy.
 4. Publish results with uncertainty and limitations.
 

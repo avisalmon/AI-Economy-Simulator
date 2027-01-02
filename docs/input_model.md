@@ -416,6 +416,7 @@ format: 1
 months_before_the_change: 120
 months_after_the_change: 240
 seeds: {population: 30, events: 1}
+settings: {quit_rate: 1.5%}                     # only those that differ from the spec, 1.14
 options: {people_are_replaced: on, outside_world: on}
 choices: [spending_lags, spending_keeps_up]     # always both (REQ-130)
 read_after_years: [3, 10, 20]

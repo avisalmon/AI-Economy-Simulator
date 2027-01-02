@@ -14,8 +14,11 @@ def main(arguments: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     show = commands.add_parser("show-start", help="calculate and print the start of an economy; no month is run")
     show.add_argument("economy", help="the economy file, for example examples/core/economy.yaml")
-    show.add_argument("--settings", help="a file with other values for settings")
+    show.add_argument("--settings", help="a file with other settings, for example examples/core/settings.yaml")
     chosen = parser.parse_args(arguments)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")  # so that names in any letters can go into a file on Windows too
     try:
         economy = read_economy(chosen.economy)
         settings = read_settings(chosen.settings) if chosen.settings else Settings()

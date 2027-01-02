@@ -1,5 +1,6 @@
 """The command, run as a user runs it: as a separate process (REQ-178)."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -28,6 +29,27 @@ def test_shows_the_start(tmp_path):
     for part in ("5.7777", "4.9947", "1,435.10", "302.05", "7.499", "-136,772.8", "105,950.5", "not a forecast"):
         assert part in text
     assert "close_to_the_edge" in text[text.index("Not used yet") :]
+
+
+def test_settings_file_is_used(tmp_path):
+    settings = tmp_path / "my settings.yaml"
+    settings.write_text("format: 1\nsettings: {quit_rate: 1%}\n", encoding="utf-8")
+    result = run("show-start", EXAMPLE, "--settings", settings, folder=tmp_path)
+    assert b"4.750" in result.stdout  # 1% of 475 people leave
+    assert b"7.125" not in result.stdout
+
+
+def test_names_in_other_letters_go_into_a_file(tmp_path):
+    name = "\u05de\u05d5\u05e8\u05d4"
+    world = tmp_path / "world.yaml"
+    world.write_text(EXAMPLE.read_text(encoding="utf-8").replace("A:", f"{name}:"), encoding="utf-8")
+    output = tmp_path / "start.txt"
+    plain = {k: v for k, v in os.environ.items() if k not in ("PYTHONIOENCODING", "PYTHONUTF8")}  # as on a new computer
+    with output.open("wb") as file:
+        command = [sys.executable, "-m", "economy", "show-start", str(world)]
+        result = subprocess.run(command, stdout=file, stderr=subprocess.PIPE, env=plain, timeout=60)
+    assert (result.returncode, result.stderr) == (0, b"")
+    assert name in output.read_text(encoding="utf-8")
 
 
 def test_wrong_file(tmp_path):

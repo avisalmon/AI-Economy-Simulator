@@ -195,6 +195,39 @@ def test_the_start_is_a_resting_point(world, chosen):
         assert sector == pytest.approx(0, abs=1e-6)
 
 
+def test_settings_act_as_their_rules_say():
+    """Each setting away from its first value, and the parts of the start recalculated here by hand."""
+    chosen = {"bank_minimum": 0.1, "bank_target": 0.02, "cash_buffer": 2, "payout": 0.5, "loan_share": 0.05,
+              "spare": 0.2, "machine_wear": 0.008, "wanted_stock": 0.8}  # fmt: skip
+    s, products = start_of(UNEQUAL, **chosen), UNEQUAL["products"]
+    machines = {g: products[g]["machines"] * 1.2 * s.made[g] for g in products}
+    assert s.uses["Y"]["machines"] == pytest.approx(0.008 * sum(machines.values()))
+    assert s.real_things["machines"] == pytest.approx(sum(machines.values()) * s.price["Y"])
+    assert s.real_things["materials in hand"] == pytest.approx(1.2 * s.uses["Y"]["materials"] * s.price["Y"])
+    assert s.real_things["goods in stock"] == pytest.approx(0.8 * sum(s.cost[g] * s.made[g] for g in products))
+    assert s.bank_capital == pytest.approx(0.12 * s.balance["loans"]["bank"])
+    for g, firm in s.firms.items():
+        wages = sum(s.firm_jobs[g][p] * s.average_wage[p] for p in "AB")
+        materials = products[g]["materials"].get("Y", 0) * s.made[g] * s.price["Y"]
+        loans = 0.05 * machines[g] * s.price["Y"]
+        profit = (s.price[g] - s.cost[g]) * s.made[g] + 0.01 / 12 * firm["cash"] - 0.04 / 12 * loans
+        assert firm["loans"] == pytest.approx(loans)
+        assert firm["machines"] == pytest.approx(machines[g] * s.price["Y"])
+        assert firm["goods in stock"] == pytest.approx(0.8 * s.cost[g] * s.made[g])
+        assert firm["materials in hand"] == pytest.approx(1.2 * materials)
+        assert firm["profit"] == pytest.approx(profit)
+        # Cash after the payout: two months of costs, and so much that all the profit after tax is paid out.
+        assert firm["cash"] == pytest.approx(
+            2 * (wages + materials) + (0.5 / 0.1 - 1) * (1 - s.tax_rates["profits"]) * profit
+        )
+    assert s.balance["deposits"]["firms"] == pytest.approx(sum(firm["cash"] for firm in s.firms.values()))
+
+
+def test_interest_on_deposits_is_never_negative():
+    low, zero = (start_of(CORE, base_rate=0.01, deposit_spread=d) for d in (0.03, 0.01))
+    assert low.household_income == pytest.approx(zero.household_income, rel=1e-12)
+
+
 def test_order_in_the_file_changes_nothing():
     def turned(world):
         return {k: turned(v) for k, v in reversed(world.items())} if isinstance(world, dict) else world
@@ -250,9 +283,28 @@ class TestTwoRulesForSavings:
         (changed(CORE, ("government.taxes", {"wages": 0.01, "profits": 0.9, "purchases": 0, "income_from_assets": 0})),
          {}, "tax"),
         (changed(CORE, ("groups.everybody.tendency_to_spend", {"from": 0.94, "to": 0.96})), {}, "debt"),
-        (CORE, {"advert_cap": 2, "quit_rate": 0.02, "start_unemployment": 0.03, "match_chance": 0.5}, "advert"),
+        (CORE, {"advert_cap": 2, "quit_rate": 0.02, "start_unemployment": 0.032, "match_chance": 0.5}, "advert"),
+        (changed(CORE, ("government.taxes.profits", 0.9)), {}, "70%"),
+        (changed(CORE, ("government.taxes", dict.fromkeys(CORE["government"]["taxes"], 0))), {}, "bring in nothing"),
+        (changed(CORE, ("products.X.first_margin", 0.005)), {}, "firm that makes X would lose"),
+        (changed(CORE, ("bank.jobs", {"A": 8, "B": 8})), {}, "bank would lose"),
+        # On the way to this answer the tax rates passed through impossible values, and the reason given was wrong.
+        (changed(CORE, ("products.X.first_margin", 0.07), ("products.Y.first_margin", 0.05),
+                 ("government.taxes", {"wages": 0.01, "profits": 0.22, "purchases": 0.01, "income_from_assets": 0.13}),
+                 ("groups.everybody.tendency_to_spend", {"from": 0.1, "to": 0.6})), {}, "above 70%"),
+        (changed(CORE, ("products.X.first_margin", 0.6), ("products.Y.first_margin", 0.6)),
+         {"payout": 1, "cash_buffer": 0.5}, "no cash"),
+        (changed(CORE, ("groups.everybody.children_in_total", 1950),
+                 ("groups.everybody.tendency_to_spend", {"from": 0, "to": 0.2})),
+         {"income_support_line": 1.1}, "income support"),
+        (changed(CORE, ("products.X.normal", {"adult": 0, "child": 0}),
+                 ("products.Y.normal", {"adult": 0, "child": 0})), {}, "normal amount"),
+        (changed(THREE, ("products.Z.normal", {"adult": 0, "child": 0}), ("products.X.work", {"A": 0.3, "B": 0.1}),
+                 ("government.buys", {"X": 120, "Y": 90})), {}, "profession C: nobody buys"),
     ],
-    ids=["children", "government buys", "machines", "jobs outside firms", "not needed", "tax rate", "debt", "adverts"],
+    ids=["children", "government buys", "machines", "jobs outside firms", "not needed", "tax rate", "debt", "adverts",
+         "tax just above", "no taxes", "a firm loses", "the bank loses", "low taxes", "no cash", "income support",
+         "nothing wanted", "product not bought"],
 )  # fmt: skip
 def test_a_start_that_cannot_exist_is_refused(world, settings, reason):
     world = changed(world, ("start_unemployment", settings.pop("start_unemployment", 0.05)))

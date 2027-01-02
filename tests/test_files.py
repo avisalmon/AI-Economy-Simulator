@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from economy.setup.description import economy_from_dict
+from economy.setup.description import Refused, economy_from_dict
 from economy.setup.reading import BadFile, read_economy, read_settings
-from worlds import CORE
+from worlds import CORE, changed
 
 EXAMPLE = Path(__file__).parents[1] / "examples" / "core" / "economy.yaml"
 TEXT = EXAMPLE.read_text(encoding="utf-8")
@@ -35,6 +35,25 @@ CASES = [
     ("missing", "    necessity: 0.8\n", "", ["products.X.necessity", "missing"]),
     ("text for a number", "children_in_total: 400", "children_in_total: many", ["children_in_total", "many"]),
     ("thousands", "children_in_total: 400", 'children_in_total: "1,000"', ["1,000", "1000"]),
+    ("thousands inside braces", "A: {beginner_wage: 10,", "A: {beginner_wage: 1,000,", ["professions.A.000", "comma inside a number"]),
+    ("decimal comma", "machines: 20", "machines: 1,5", ["products.X.machines", "1.5"]),
+    ("zero in front", "{A: 500, B: 500}", "{A: 0500, B: 500}", ["people.A", "write 500"]),
+    ("old form of time", "beginner_wage: 10", "beginner_wage: 1:30", ["beginner_wage", "1:30"]),
+    ("with an e", "children_in_total: 400", "children_in_total: 4e2", ["write 400"]),
+    ("without end", "machines: 20", "machines: .inf", ["machines", ".inf"]),
+    ("not a number", "machines: 20", "machines: .nan", ["machines", ".nan"]),
+    ("% for a count", "children_in_total: 400", "children_in_total: 40%", ["children_in_total", "40%"]),
+    ("no pay", "beginner_wage: 10", "beginner_wage: 0", ["beginner_wage", "above 0"]),
+    ("no format", "format: 1\n", "", ["format", "missing"]),
+    ("no child", "adult: 1.0, child: 0.5", "adult: 1.0", ["products.X.normal.child", "missing"]),
+    ("no jobs of the bank", "bank:\n  jobs: {A: 1, B: 1}", "bank: {}", ["bank.jobs", "missing"]),
+    ("no tax on assets", ", income_from_assets: 20%", "", ["income_from_assets", "missing"]),
+    ("unemployment outside its range", "start_unemployment: 5%", "start_unemployment: 50%", ["start_unemployment", "0.03 to 0.08"]),
+    ("unknown profession in work", "work: {A: 0.3, B: 0.1}", "work: {A: 0.3, B: 0.1, Q: 5}", ["products.X.work.Q", "profession"]),
+    ("unknown product bought", "buys: {X: 200, Y: 200}", "buys: {X: 200, Q: 200}", ["government.buys.Q", "product"]),
+    ("unknown profession in the bank", "jobs: {A: 1, B: 1}", "jobs: {A: 1, Q: 1}", ["bank.jobs.Q", "profession"]),
+    ("people of no profession", "{A: 500, B: 500}", "{A: 500, B: 500, Q: 9}", ["people.Q", "profession"]),
+    ("a form of the input model that comes later", "{from: 0.3, to: 0.7}", "{average: 0.5, spread: 0.1}", ["tendency_to_spend.average", "not available here"]),
     ("no space after a colon", "people: {A: 500, B: 500}", "people: {A:500, B: 500}", ["space"]),
     ("20 for a share", "first_margin: 12%\n    reaction_to_price: 1\n  Y:", "first_margin: 12\n    reaction_to_price: 1\n  Y:", ["first_margin", "12%"]),
     ("necessity above 1", "necessity: 0.8", "necessity: 8", ["necessity", "0 to 1"]),
@@ -67,9 +86,43 @@ def test_the_line_is_the_right_one(tmp_path):
     assert f"line {line_of(text, 'necessity: 3')}:" in refuse(tmp_path, text)
 
 
-def test_all_problems_are_listed_together(tmp_path):
-    message = refuse(tmp_path, TEXT.replace("necessity: 0.3", "necessity: 3").replace("skill_1: 0.8", "skil_1: 0.8"))
-    assert "necessity" in message and "skil_1" in message
+def lines_in(message):
+    return [int(part.split("line ")[1].split(":")[0]) for part in message.splitlines()]
+
+
+def test_all_problems_are_listed_together_in_order(tmp_path):
+    text = TEXT.replace("necessity: 0.3", "necessity: 3").replace("skill_1: 0.8", "skil_1: 0.8")
+    text = text.replace("jobs: {A: 1, B: 1}", "jobs: {A: 1, Q: 1}").replace("alone: 0%", "alone: 0%\n    alone: 1%")
+    message = refuse(tmp_path, text)
+    for word in ("necessity", "skil_1", "bank.jobs.Q", "twice"):
+        assert word in message
+    assert lines_in(message) == sorted(lines_in(message)) and len(set(lines_in(message))) == 4
+
+
+def test_lines_of_other_problems(tmp_path):
+    # Missing: the line of the part it is missing from.
+    text = TEXT.replace("    necessity: 0.8\n", "")
+    assert f"line {line_of(text, '  X:')}: products.X.necessity" in refuse(tmp_path, text)
+    # Written twice: the message names the second line.
+    text = TEXT.replace("    machines: 20\n", "    machines: 20\n    machines: 30\n", 1)
+    assert f"second time in line {line_of(text, 'machines: 30')}" in refuse(tmp_path, text)
+    # Broken YAML.
+    text = TEXT + "\nx: [1\ny: 2\n"
+    assert f"line {len(text.splitlines())}:" in refuse(tmp_path, text)
+    # A value on the next line: the line of the name.
+    text = TEXT.replace("skills: {skill_1: {}, skill_2: {}}", "skills:\n  7")
+    assert f"line {line_of(text, 'skills:')}: skills:" in refuse(tmp_path, text)
+
+
+def test_not_from_a_file():
+    assert economy_from_dict(changed(CORE, ("products.X.first_margin", "0.5%"))).products["X"].first_margin == 0.005
+    with pytest.raises(Refused, match="not a number"):
+        economy_from_dict(changed(CORE, ("products.X.machines", True)))
+    for endless in (float("nan"), float("inf")):
+        with pytest.raises(Refused, match="products.X.machines"):
+            economy_from_dict(changed(CORE, ("products.X.machines", endless)))
+    with pytest.raises(Refused, match="at least one group"):
+        economy_from_dict(changed(CORE, ("groups", {})))
 
 
 def test_broken_yaml_and_no_file(tmp_path):
@@ -77,6 +130,8 @@ def test_broken_yaml_and_no_file(tmp_path):
     assert "empty" in refuse(tmp_path, "")
     with pytest.raises(BadFile, match="no such file"):
         read_economy(tmp_path / "nothing.yaml")
+    with pytest.raises(BadFile, match="folder"):
+        read_economy(tmp_path)
 
 
 def test_names_that_yaml_would_change(tmp_path):
@@ -114,6 +169,12 @@ def test_settings_file(tmp_path):
         ("format: 1\nsettings: {pension_part: 10%}\n", ["pension_part", "not available yet"]),
         ("format: 1\nsettings: {start_unemployment: 6%}\n", ["start_unemployment", "economy file"]),
         ("settings: {}\n", ["format", "missing"]),
+        ("format: 2\nsettings: {}\n", ["format", "2"]),
+        ("format: 1\nsetings: {quit_rate: 1%}\n", ["setings", "unknown field"]),
+        ("format: 1\nquit_rate: 1%\n", ["quit_rate", "under settings"]),
+        ("format: 1\nsettings: [1]\n", ["settings", "expected"]),
+        ("format: 1\nsettings: {patience: 20}\n", ["patience", "3 to 12"]),
+        ("format: 1\nsettings: {habit: 030}\n", ["habit", "write 30"]),
     ],
 )
 def test_wrong_settings_are_refused(tmp_path, text, words):
@@ -121,3 +182,4 @@ def test_wrong_settings_are_refused(tmp_path, text, words):
         read_settings(settings_file(tmp_path, text))
     for word in words:
         assert word in str(caught.value)
+    assert "20%" not in str(caught.value)  # no hint about percent for a number of months

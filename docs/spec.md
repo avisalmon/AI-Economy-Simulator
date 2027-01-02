@@ -663,7 +663,9 @@ separations and remarriage, regions and commuting, work without pay, working par
 | `markets` | Jobs, goods, loans, homes and shares: who meets whom, and at what price |
 | `changes` | The change, and the list of causes it may touch |
 | `engine` | The order of events in a month |
+| `settings` | Every setting with its unit, value, range and source |
 | `setup` | Reading the files, creating the people, finding the balanced start |
+| `report` | The printed start, in words and tables |
 | `results` and `charts` | Recording, comparing and drawing |
 | `screen` | The Streamlit screen; uses the others, and nothing uses it |
 

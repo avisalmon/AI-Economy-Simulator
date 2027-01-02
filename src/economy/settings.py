@@ -15,6 +15,11 @@ class Setting:
     high: float
     source: str = SPEC_GUESS
 
+    @property
+    def is_share(self) -> bool:
+        """Whether it can be written with %."""
+        return self.unit.startswith(("share", "chance", "points", "per "))
+
 
 SETTINGS: dict[str, Setting] = {
     "habit": Setting("months", 48, 12, 120),
@@ -57,7 +62,7 @@ SETTINGS: dict[str, Setting] = {
     "debt_strength": Setting("number", 0.9, 0.2, 2),
     "tax_speed": Setting("share per month", 0.1, 0.03, 0.3),
     "unemployment_benefit": Setting("share of the last wage", 0.5, 0.2, 0.8),
-    "child_allowance": Setting("share of the child's needs", 0.5, 0, 1),
+    "child_allowance": Setting("share of the child's needs at starting prices", 0.5, 0, 1),
     "income_support_line": Setting("share of the household's needs", 0.7, 0, 1.1),
     "base_rate": Setting("per year", 0.02, 0, 0.05),
     "loan_spread": Setting("per year", 0.02, 0.01, 0.05),
@@ -69,6 +74,7 @@ SETTINGS: dict[str, Setting] = {
 }
 
 _LATER = "is not available yet"
+IN_THE_ECONOMY_FILE = "belongs to the economy file, because it describes the economy"
 NOT_YET: dict[str, str] = {
     "competition": "is part of the two sheets and cannot be set alone yet",
     "tendency": "is written in the economy file, as tendency_to_spend",
@@ -99,6 +105,8 @@ class Settings:
         for name, value in self.chosen.items():
             if name not in SETTINGS:
                 raise KeyError(explain_unknown(name))
+            if name == "start_unemployment":
+                raise ValueError(f"{name} {IN_THE_ECONOMY_FILE}")
             setting = SETTINGS[name]
             if not setting.low <= value <= setting.high:
                 raise ValueError(f"{name}: {value:g} is outside its range, {setting.low:g} to {setting.high:g}")

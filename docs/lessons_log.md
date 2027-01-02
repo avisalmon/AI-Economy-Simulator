@@ -2,6 +2,13 @@
 
 Newest first. One or two lines each: the rule and what caused it. The full rule goes in [methodology.md](methodology.md).
 
+## 2027-01-02, epic 1
+
+- **Test with an example in which nothing is equal.** Cause: in the core example A and B have the same pay and number of people, and X and Y the same margin and machines. A swapped index would have given every printed number.
+- **Break the output too, not only the calculation.** Cause: all tests of the numbers passed while 16 of 16 breaks in the printed report went unnoticed, such as cost and price under each other's title.
+- **A balanced start can be impossible.** Cause: a firm that loses money every month was accepted, because a negative tax and a negative dividend closed the sum. Check the signs, not only the sums.
+- **Small steps are not a small error.** Cause: "stop when nothing moves by more than one part in a billion" left an error of 3 in a million in the result.
+
 ## 2027-01-02
 
 - **Beside each average, count who is on the other side of it.** Cause: "families with both in A gain 5%" hid that about one in seven of them lost by more than 5%. Five designers saw it; we had not.

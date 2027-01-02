@@ -102,7 +102,7 @@ First with averages and without luck, up to the exact check; then with single pe
 
 | Sprint | What one can run at its end | Requirements | Status |
 |---|---|---|---|
-| [E1-S1](sprints/E1-S1.md) Files, and the calculated start | The start of the core example, printed | REQ-178, 180; 190 and 192 in part | WIP |
+| [E1-S1](sprints/E1-S1.md) Files, and the calculated start | The start of the core example, printed | REQ-178, 180; 190 and 192 in part | DONE |
 | E1-S2 One month with averages, and the ledger | The flow table of the core example, section 4 | REQ-181, 182, 184 to 187; 183 in part | TODO |
 | E1-S3 Many months, and both sheets | 240 months in which nothing moves, with the table of months and a first chart | REQ-187, 190, 191; 192 in part | TODO |
 | E1-S4 Small pushes with averages | The economy is pushed and comes back; the first month of section 5 as a built-in test, because it is the only exact check of firms that dismiss | REQ-189 in part | TODO |

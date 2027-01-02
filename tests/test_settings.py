@@ -29,12 +29,16 @@ def test_value_and_range_are_those_of_the_spec(name):
     low, high = (float(part) for part in limits.split("-"))
     setting = SETTINGS[name]
     assert (setting.value, setting.low, setting.high) == (float(value.split()[0]), low, high)
-    assert setting.unit
+    assert setting.unit == table_of_the_spec()[name][0].replace("**", "").strip()
     assert setting.source
 
 
 def test_outside_its_range_or_unknown():
     with pytest.raises(ValueError, match="0.01 to 0.02"):
         Settings({"quit_rate": 0.5})
+    with pytest.raises(ValueError, match="0.01 to 0.02"):
+        Settings({"quit_rate": 0.001})
+    with pytest.raises(ValueError, match="economy file"):
+        Settings({"start_unemployment": 0.06})
     with pytest.raises(KeyError, match="quit_rat"):
         Settings({"quit_rat": 0.015})

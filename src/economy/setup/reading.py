@@ -1,11 +1,12 @@
 """Reading the text files. Every problem is reported with its file and line."""
 
+import re
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from economy.settings import SETTINGS, Settings, explain_unknown
+from economy.settings import IN_THE_ECONOMY_FILE, SETTINGS, Settings, explain_unknown
 from economy.setup.description import Economy, Problem, Refused, dotted, economy_from_dict, number
 
 
@@ -14,23 +15,28 @@ class BadFile(ValueError):
 
 
 def read_economy(path: str | Path) -> Economy:
-    data, lines = _load(Path(path))
+    data, lines, problems = _load(Path(path))
     try:
-        return economy_from_dict(data)
+        economy = economy_from_dict(data)
     except Refused as refused:
-        raise BadFile(_message(Path(path), refused.problems, lines)) from None
+        problems += refused.problems
+    if problems:
+        raise BadFile(_message(Path(path), problems, lines))
+    return economy
 
 
 def read_settings(path: str | Path) -> Settings:
     """A file with `format: 1` and `settings: {quit_rate: 1.5%}`."""
-    data, lines = _load(Path(path))
-    problems: list[Problem] = []
+    data, lines, problems = _load(Path(path))
     chosen: dict[str, float] = {}
     if "format" not in data:
         problems.append((("format",), "is missing"))
     elif data["format"] != 1:
         problems.append((("format",), f"{data['format']!r} is not known; this program reads format 1"))
-    problems += [((name,), "unknown field") for name in data if name not in ("format", "settings")]
+    for name in data:
+        if name not in ("format", "settings"):
+            hint = "; write it under settings:, with two spaces in front" if name in SETTINGS else ""
+            problems.append(((name,), f"unknown field{hint}"))
     written = data.get("settings") or {}
     if not isinstance(written, dict):
         problems.append((("settings",), "a list of names with values is expected here"))
@@ -38,13 +44,13 @@ def read_settings(path: str | Path) -> Settings:
     for name, value in written.items():
         place = ("settings", name)
         if name == "start_unemployment":
-            problems.append((place, "belongs to the economy file, because it describes the economy"))
+            problems.append((place, IN_THE_ECONOMY_FILE))
         elif name not in SETTINGS:
             problems.append((place, explain_unknown(name)))
         else:
             setting = SETTINGS[name]
             try:
-                chosen[name] = number(setting.low, setting.high, share=True).func(value)
+                chosen[name] = number(setting.low, setting.high, share=setting.is_share).func(value)
             except ValueError as error:
                 problems.append((place, str(error)))
     if problems:
@@ -53,9 +59,12 @@ def read_settings(path: str | Path) -> Settings:
 
 
 Lines = dict[tuple, int]
+PLAIN_NUMBER = re.compile(r"[+-]?(0|[1-9]\d*)?(\.\d*)?([eE][+-]?\d+)?")
 
 
-def _load(path: Path) -> tuple[dict, Lines]:
+def _load(path: Path) -> tuple[dict, Lines, list[Problem]]:
+    if path.is_dir():
+        raise BadFile(f"{path}: this is a folder, not a file")
     try:
         text = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
@@ -77,9 +86,7 @@ def _load(path: Path) -> tuple[dict, Lines]:
         raise BadFile(f"{path}: the file is empty")
     if not isinstance(data, dict):
         raise BadFile(f"{path}, line 1: fields such as 'format: 1' are expected")
-    if problems:
-        raise BadFile(_message(path, problems, lines))
-    return data, lines
+    return data, lines, problems
 
 
 def _value(node: yaml.Node, path: tuple, lines: Lines, problems: list[Problem]) -> Any:
@@ -100,8 +107,10 @@ def _value(node: yaml.Node, path: tuple, lines: Lines, problems: list[Problem]) 
     if isinstance(node, yaml.SequenceNode):
         return [_value(item, (*path, i), lines, problems) for i, item in enumerate(node.value)]
     value = yaml.SafeLoader("").construct_object(node)
-    # A name such as `no`, used as a value, also stays a name.
-    return node.value if isinstance(value, bool) else value
+    # A name such as `no` stays a name. And YAML reads 0500 as 320 and 1:30 as 90: such numbers stay text, so that they
+    # are refused with a hint.
+    odd_number = isinstance(value, int | float) and not PLAIN_NUMBER.fullmatch(node.value)
+    return node.value if isinstance(value, bool) or odd_number else value
 
 
 def _message(path: Path, problems: list[Problem], lines: Lines) -> str:

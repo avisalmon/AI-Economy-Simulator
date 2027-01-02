@@ -1,6 +1,7 @@
 """What a user may write in an economy file (docs/input_model.md), as far as it is available now."""
 
 import difflib
+import re
 from collections.abc import Iterator
 from typing import Annotated, Any, Literal
 
@@ -29,7 +30,20 @@ def dotted(path: Path) -> str:
     return ".".join(map(str, path)) or "the file"
 
 
-def number(low: float, high: float | None = None, *, share: bool = False, whole: bool = False) -> BeforeValidator:
+def _written_oddly(text: str) -> str:
+    """Why this text is not a number, and what to write."""
+    if re.fullmatch(r"\d{1,3}(,\d{3})+", text):
+        return f"{text!r} has a comma; write {text.replace(',', '')}"
+    if re.fullmatch(r"\d+,\d+", text):
+        return f"{text!r} has a comma; write a point: {text.replace(',', '.')}"
+    if re.fullmatch(r"\d+(\.\d*)?([eE][+-]?\d+)?|[\d_]+", text):
+        return f"{text!r} is not read as a number here; write {float(text.replace('_', '')):.15g}"
+    return f"{text!r} is not a number"
+
+
+def number(
+    low: float, high: float | None = None, *, share: bool = False, whole: bool = False, above: bool = False
+) -> BeforeValidator:
     limits = f"from {low:g} to {high:g}" if high is not None else f"{low:g} or more"
 
     def read(value: Any) -> float | int:
@@ -40,12 +54,15 @@ def number(low: float, high: float | None = None, *, share: bool = False, whole:
                 value = float(value.strip()[:-1]) / 100
             except ValueError:
                 raise ValueError(f"{value!r} is not a number with %") from None
-        if isinstance(value, str) and value.replace(",", "").isdigit():
-            raise ValueError(f"{value!r} is text; write {value.replace(',', '')}")
+        if isinstance(value, str):
+            raise ValueError(_written_oddly(value.strip()))
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise ValueError("a number is missing" if value is None else f"{value!r} is not a number")
+        if above and value == low:
+            raise ValueError(f"{value:g} is not allowed; it must be above {low:g}")
         if not low <= value <= (float("inf") if high is None else high) or value == float("inf"):
-            hint = f". Did you mean {value:g}%?" if share and 1 < value <= 100 else ""
+            hint = f". Did you mean {value:g}%" if share and 1 < value <= 100 else ""
+            hint += (f" or {value / 10:g}?" if value < 10 else "?") if hint else ""
             raise ValueError(f"{value:g} is not allowed; it must be {limits}{hint}")
         if whole and value != int(value):
             raise ValueError(f"{value:g} must be a whole number")
@@ -69,7 +86,7 @@ class Skill(Part):
 
 
 class Profession(Part):
-    beginner_wage: Amount
+    beginner_wage: Annotated[float, number(0, above=True)]
     education: Amount
     skills: dict[str, Share]
 
@@ -186,17 +203,21 @@ def _in_words(error: Any) -> Problem:
     if kind == "extra_forbidden":
         if name in NOT_YET:
             return path, "is not available yet"
+        if name in _all_fields():
+            return path, "this field is not available here"
         near = difflib.get_close_matches(name, sorted(_all_fields()), n=1)
-        return path, "unknown field" + (f"; did you mean {near[0]}?" if near else "") + _space(name)
+        return path, "unknown field" + (f"; did you mean {near[0]}?" if near else "") + _hint(name)
     if kind == "literal_error":
         return path, f"{found!r} is not known; this program reads format 1"
     if kind in ("dict_type", "model_type", "model_attributes_type"):
         return path, "a list of names with values is expected here, such as {A: 1, B: 2}"
-    return path, error["msg"].removeprefix("Value error, ") + _space(name)
+    return path, error["msg"].removeprefix("Value error, ") + _hint(name)
 
 
-def _space(name: str) -> str:
-    return ". Is a space missing after the colon?" if ":" in name else ""
+def _hint(name: str) -> str:
+    if ":" in name:
+        return ". Is a space missing after the colon?"
+    return ". Is there a comma inside a number? Write 1000 or 1.5" if name.isdigit() else ""
 
 
 def _wrong_names(data: dict) -> Iterator[Problem]:
@@ -240,4 +261,4 @@ def _wrong_names(data: dict) -> Iterator[Problem]:
 def _unknown(name: str, known: dict, what: str) -> str:
     near = difflib.get_close_matches(str(name), [str(k) for k in known], n=1)
     hint = f"; did you mean {near[0]}?" if near else f"; the file describes: {', '.join(map(str, known))}"
-    return f"unknown {what} {str(name)!r}{hint}{_space(str(name))}"
+    return f"unknown {what} {str(name)!r}{hint}{_hint(str(name))}"

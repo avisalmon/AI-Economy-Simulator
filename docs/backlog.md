@@ -21,6 +21,7 @@
 | The screen chapter (spec 1.13): organization, visual language, and all screens drawn | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: forms of the later parts (trade, groups, public services, library) and of a policy | TODO |
+| The look and feel: [12 styles for one screen](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private), to choose from before the external review | WIP: waiting for the owner to choose |
 | The screen chapter: external review, after the owner's | TODO |
 | Try the time slider in Streamlit (Q26) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

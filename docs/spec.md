@@ -787,6 +787,7 @@ table) are in its own file and are not listed here.
 | # | Question | Where |
 |---|---|---|
 | Q6 | The screen chapter, as proposed on 2027-01-02: how the tool is organized, and how the trend of each group is shown. The owner reviews it first, then reviewers from outside | 1.13 |
+| Q27 | The style of the screens: which of the 12 looks, or which mix. The organization and the rules of 1.13 stay | 1.13 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -832,6 +833,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | The style of the screens is open again: the owner wants a look that stands out. 12 styles are drawn for one screen, and he chooses before the external review | Owner |
 | 2027-01-02 | *Proposed, not decided:* the screens for entering data: dials, four tables, one box for every number, files and bringing a table | Owner asked how data is entered, and the drawings showed only one table; he agreed that the rest is drawn before the external review |
 | 2027-01-02 | *Proposed, not decided:* the screen chapter is written again in two levels: one window with six steps, and one visual language. All screens drawn with output of the throwaway program | Owner asked for two levels, everything defined, for his review and then an external one |
 | 2027-01-02 | **The definition of the model is complete enough to continue,** and is updated as we progress. Next: the chapter about the screen | Owner |

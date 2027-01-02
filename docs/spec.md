@@ -180,16 +180,16 @@ A requirement's number is only its name. Numbers never change, so they do not ru
 
 | ID | Requirement |
 |---|---|
-| REQ-10 | Create the people and households from the population description, using the matching table. The number of people in each profession comes out as requested. Each child is linked to its parents, also after leaving home |
+| REQ-10 | Create the people and households from the population description, using the matching table. The number of people in each profession comes out as requested. Each child is linked to its parents, also after leaving home. The user also gives **family statistics** (data model): who lives alone, who lives with whom, and how many children families have. With passing of time on, the two adults of a couple are close in age, and a child was born when its parents were between `<ADULT AGE>` and 45 |
 | REQ-11 | Draw personal numbers (spending, caution, learning ability) from distributions the user gives |
 | REQ-12 | Divide shares in firms between households by one concentration setting, from equal to very concentrated. By default one household in ten starts **close to the edge**: almost no savings, no shares, and an income that hardly covers its needs. Without such families hardship cannot be seen |
 | REQ-13 | **Find the start** by the nine steps of the data model, section 5a. The user gives the starting unemployment, `<START UNEMPLOYMENT>`; the model calculates from it how many open jobs there are. Then the version **without luck** must settle. *Without luck* means: each share becomes an exact number of people, the fraction left over is carried to the next month, and the people are taken in a fixed rotation by their number. The number of people hired is then `V * (1 - exp(-<MATCH CHANCE> * looking / V))` for V advertised jobs, as in the calculated start. **Settled** means the limits of REQ-74 over 120 months. If not settled within 600 months, stop and name what moves. A settled economy is saved and used again for every change |
 | REQ-14 | Give each person a learning ability and an education. By default they are independent of family and wealth; links are settings |
 | REQ-15 | Time passes (can be switched off): people age; at `<ADULT AGE>` a child becomes an adult and chooses a profession whose skills and education it can reach, with a chance in proportion to `exp(<CHOICE SHARPNESS> * value / average value)`, where value is `move` of REQ-33 with nothing to go back to. Entrants choose one after another and the counts are updated, so not everybody runs to the same place |
-| REQ-16 | A new adult stays single with the single share of its profession. Otherwise it waits, and each month people who wait are paired with a chance in proportion to the pair shares of the matching table |
-| REQ-17 | Births: as many as deaths, to households with an adult aged `<ADULT AGE>` to 45, at random. The ages of children at the start are spread evenly, so about as many enter work as retire |
+| REQ-16 | A new adult leaves home and is a household of its own. It stays single for good with the single share of its profession. Otherwise it waits, and each month people who wait, **from different families**, are paired with a chance in proportion to the pair shares of the matching table. The two households become one, with everything they own and owe |
+| REQ-17 | **Births keep the population steady** (owner's decision). Each month: working-age adults at the start / `<WORKING LIFE>` in months, with the fraction carried to the next month. The number of children at the start is this number × `<ADULT AGE>` in months, their ages spread evenly. So as many enter work as retire. **Who gets the child:** each couple, and each single adult, draws once how many children it wants, from the family statistics; a birth goes to a household with an adult aged up to 45, with a chance in proportion to the children it still wants, or to any such household if none wants more. **The shares must fit a steady population:** with many people alone, couples need more than two children on average. So the share of families with `k` children is multiplied by `x^k`, with the one `x` that gives the average needed, and the user sees both his shares and those used. If no `x` can do it, the description is refused. With passing of time off nobody is born, and the user's numbers are used as they are |
 | REQ-18 | Retirement **by age**: at `<ADULT AGE>` + `<WORKING LIFE>`, whatever the profession. Work stops and the pension begins |
-| REQ-19 | Death: none before retirement. After it, the chance each month is `1 / months left until the highest age`, where the highest age is retirement + 2 × `<YEARS AFTER WORK>`. So it grows with age, and the average is `<YEARS AFTER WORK>` years of pension. What is left goes as in the data model, section 7 |
+| REQ-19 | Death: **none before retirement** (owner's decision: it is rare, and happens with and without the change). A change can still remove people of any age, for example an epidemic. After retirement, the chance each month is `1 / months left until the highest age`, where the highest age is retirement + 2 × `<YEARS AFTER WORK>`. So it grows with age, and the average is `<YEARS AFTER WORK>` years of pension. What is left goes as in the data model, section 7 |
 
 ### 1.3 Households
 
@@ -700,6 +700,7 @@ table) are in its own file and are not listed here.
 | 2% | REQ-44 | Missing machines that stop the payout of profit |
 | 5% | REQ-47 | How far stock may be from normal before the price reacts |
 | 1/24 a month | REQ-50, 66 | How fast the normal loan of a firm, and rent, move to their level |
+| 45 years | REQ-10, 17 | The oldest age at which a family gets a child |
 | 1.5 | REQ-37 | Limit on how much more people leave their jobs in very good times |
 | 36 months, 60 months, 1/12 a month, 1.1 and 1.5 times, one half | [New product](extensions.md) | How a new product and its firm grow, and how much investors pay |
 
@@ -749,6 +750,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | Families differ in their number of children, by statistics the user gives; the population stays steady; nobody dies before retirement, except through a change | Owner agreed with Claude's suggestion. The earlier rule, as many births as deaths, was tried in a small program with 400 children at the start: working people became 7% fewer in 10 years and 14% in 20. The new rule kept their number exactly, for 40 years |
 | 2027-01-02 | The user must see the trend of the economy over time, for each group. How to show it is decided later, in the screen chapter | Owner |
 | 2027-01-02 | The whole spec was made consistent with itself: outdated answers, questions and pictures marked, and hidden numbers listed (1.14) | Owner's request, before his own review |
 | 2027-01-02 | Two rules of the approved core corrected: the price of a shortage always fades and is limited (REQ-47), and when a firm that misses machines pays its owners (REQ-44). The earthquakes became milder | Claude, after the review of the additions. **Not confirmed yet by the owner** |

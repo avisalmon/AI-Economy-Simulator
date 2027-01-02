@@ -268,6 +268,22 @@ who is also in A. With `s = 0.5` it is 60%.
 
 Later the table can depend on more than the profession, for example income or experience.
 
+### Family statistics: how many children
+
+The user gives shares, as for the professions (**decided**: families differ, and the population stays steady; the form is *proposed*). Invented example:
+
+| Children in a family, over its whole life | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Couples, as the user gave it (average 2.0) | 10% | 20% | 40% | 20% | 10% |
+| Couples, as the model uses it when 20% of the adults live alone (average 2.4) | 5% | 14% | 38% | 26% | 18% |
+| People living alone | 80% | 15% | 5% | 0% | 0% |
+
+**Why the model moves the shares.** Every adult must be replaced by one child, otherwise the number of workers changes over the years, and we would take that for an effect of the change. People who live alone have few children, so couples need more. Both lines are shown to the user (spec, REQ-17).
+
+In a small test over 40 years the number of workers, retired people and children stayed the same. The families really had somewhat fewer children by the age of 46 than they wanted, so the shares that came out are always shown too.
+
+**When people die** has one number, the average years after work. Nobody dies before retirement (**decided**); a change can still remove people of any age.
+
 ### Profession
 
 Abstract: A, B, C. The model never knows what it stands for. Fields are **proposed**.
@@ -868,14 +884,14 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | Event | What happens | Where the money and the things go |
 |---|---|---|
 | A child becomes an adult | Gets a profession and looks for work | Leaves with nothing, or with a gift from the household; a setting |
-| A new household forms | Two adults, by the matching table, or one alone | They bring what they have |
+| A new household forms | One adult who leaves home; later two such households, from different families, become one by the matching table | They bring what they own and owe |
 | Retirement | Stops working; the pension starts | The pension fund pays the household |
 | Death | The person is removed | To the household; if nobody is left, to their children by the parent link, in equal parts; if none, to the government |
 | An industry grows, or a new product starts | New machines and jobs | Buyers of its shares and the bank put the money in |
 | An industry cannot pay | It closes the part it cannot carry. **What is left of the industry goes on paying the debt,** and the owners get nothing until it is paid | Machines are sold to others who use them, or scrapped. The bank loses only when the whole industry has nothing left; then the old shares are worth nothing |
 | A household cannot repay | The bank takes the home if the purpose of the loan was that home | The bank loses what is not covered |
 | The bank loses too much | It stops lending; if it owes more than it owns, the owners lose their shares, and the government puts money in and becomes the owner | The government borrows from the central bank, not from the failing bank |
-| Birth | A new child, as many as needed to keep the population about constant | Costs begin |
+| Birth | A new child, the same number each month, so that the population stays steady (spec, REQ-17) | Costs begin |
 | Children left with no adult | They join another household, drawn at random | They bring what they inherited, kept in that household |
 | A profession is no longer needed | No firm offers jobs in it | People keep the skills, which still count in the movement table |
 
@@ -911,7 +927,7 @@ One step is **one month** (**decided**). Twenty years are 240 steps. The order b
 | # | Question | Status |
 |---|---|---|
 | M1 | Do children grow up, become adults and enter the labour market during a run? | AGREED by the owner: Yes, with a switch. At a set age a child becomes an adult, picks a profession, and forms a household |
-| M2 | Can households change? | PROVISIONAL: people retire and die, and new households form using the matching table. Births keep the population about constant. No separations. Same switch as M1 |
+| M2 | Can households change? | PROVISIONAL: people retire and die, and new households form using the matching table. Births keep the population steady, and families differ in their number of children (**decided**). No separations. Same switch as M1 |
 | M3 | Who employs people? | ANSWERED: firms, the bank and the government |
 | M4 | What exactly are "assets"? | ANSWERED: home, rental home, shares, pension |
 | M5 | What does a household do first when money runs out? | PROVISIONAL: an order is written and can be rearranged; revisit when building |

@@ -15,6 +15,7 @@ from economy.setup.description import Economy
 AVERAGE_LEVEL = 1.5  # experience is spread evenly, from a beginner (1) to the end of working life (2): REQ-38
 SPARE_CASH_PAID = 0.1  # part of the cash above the buffer that a firm pays out each month: REQ-44
 HIGHEST_TAX = 0.7  # REQ-54
+SMALLEST_PRICE = 1e-9  # as a part of the highest price; below it a price is 0 and the rest is rounding
 CLOSE_ENOUGH = 1e-12  # largest relative change in the last round
 MOST_ROUNDS = 1000
 HIGHEST_ON_THE_WAY = 0.95  # a tax rate while the start is searched for; what ends above HIGHEST_TAX is refused
@@ -189,10 +190,10 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
             break
         before = now
     else:
-        raise StartRefused(f"no start was found in {MOST_ROUNDS} rounds: {_tax_problem(rates) or 'it never rests'}")
+        raise StartRefused(
+            f"the search for a start did not settle in {MOST_ROUNDS} rounds. This does not prove that there is none"
+        )
 
-    if problem := _tax_problem(rates):
-        raise StartRefused(problem)
     if not np.isfinite(now).all():
         raise StartRefused("no start was found: the numbers grow without end")
     for g, profit, left in zip(products, firm_profits, firm_cash, strict=True):
@@ -203,6 +204,8 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
             )
         if left < 0:
             raise StartRefused(f"the firm that makes {g} would have no cash left after paying its owners")
+    if problem := _tax_problem(rates):  # after the firms: a firm without cash can also push the taxes up
+        raise StartRefused(problem)
     if bank_profit < 0:
         raise StartRefused(
             f"the bank would lose {-bank_profit:,.1f} every month: the interest it earns does not pay its people. "
@@ -291,7 +294,7 @@ def _check_it_can_be_made(professions, prices, quantities, work, available, need
         first_prices = prices(np.ones(work.shape[1]))
     except np.linalg.LinAlgError:
         first_prices = np.array([-1.0])
-    if not (first_prices > 0).all():
+    if not (first_prices > SMALLEST_PRICE * first_prices.max()).all():
         raise StartRefused(
             "no positive price exists: making one unit uses up more than one unit of materials and machines, or a "
             "product needs no work at all. Look at machines and materials"

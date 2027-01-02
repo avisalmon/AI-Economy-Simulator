@@ -301,15 +301,30 @@ class TestTwoRulesForSavings:
                  ("products.Y.normal", {"adult": 0, "child": 0})), {}, "normal amount"),
         (changed(THREE, ("products.Z.normal", {"adult": 0, "child": 0}), ("products.X.work", {"A": 0.3, "B": 0.1}),
                  ("government.buys", {"X": 120, "Y": 90})), {}, "profession C: nobody buys"),
+        # A price that is only rounding: in a reviewer's economy 0 came out as 1e-15, and was accepted.
+        (changed(CORE, ("products.X.work", {"A": 1e-13}), ("products.X.machines", 0), ("products.X.materials", {})),
+         {}, "no positive price"),
+        # The firm without cash is the reason. The search also meets impossible taxes, and the tax was blamed.
+        (changed(CORE, ("products.X.first_margin", 0.08), ("products.Y.first_margin", 0.61),
+                 ("government.taxes", {"wages": 0.05, "profits": 0.07, "purchases": 0, "income_from_assets": 0.22}),
+                 ("groups.everybody.tendency_to_spend", {"from": 0.1, "to": 0.76}),
+                 ("groups.everybody.children_in_total", 800), ("government.buys", {"X": 300, "Y": 200})),
+         {"payout": 1, "cash_buffer": 0.5}, "firm that makes Y would have no cash"),
     ],
     ids=["children", "government buys", "machines", "jobs outside firms", "not needed", "tax rate", "debt", "adverts",
          "tax just above", "no taxes", "a firm loses", "the bank loses", "low taxes", "no cash", "income support",
-         "nothing wanted", "product not bought"],
+         "nothing wanted", "product not bought", "price is rounding", "cash before tax"],
 )  # fmt: skip
 def test_a_start_that_cannot_exist_is_refused(world, settings, reason):
     world = changed(world, ("start_unemployment", settings.pop("start_unemployment", 0.05)))
     with pytest.raises(StartRefused, match=reason):
         start_of(world, **settings)
+
+
+def test_a_search_that_does_not_settle_says_only_that(monkeypatch):
+    monkeypatch.setattr("economy.setup.start.MOST_ROUNDS", 3)
+    with pytest.raises(StartRefused, match="did not settle in 3 rounds. This does not prove"):
+        start_of(CORE)
 
 
 def test_too_many_leavers():

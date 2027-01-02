@@ -1,12 +1,16 @@
 """The printed start, cell by cell: the right number under the right title (found missing by the saboteur of E1-S1)."""
 
+from dataclasses import replace
+
 import pytest
 
-from economy.report import start_report
+from economy.engine import SECTORS, open_state, run_month
+from economy.ledger import MONEY
+from economy.report import month_report, start_report
 from economy.settings import Settings
 from economy.setup.description import economy_from_dict
 from economy.setup.start import calculate_start
-from worlds import CORE, UNEQUAL_PURCHASES, changed
+from worlds import CORE, THREE, UNEQUAL_PURCHASES, changed
 
 WORLD = changed(UNEQUAL_PURCHASES, ("start_unemployment", 0.0625))
 
@@ -124,3 +128,42 @@ def test_every_chosen_setting_is_named_with_its_value(report):
     assert "habit 60: acts only from month to month" in end
     assert "advert_cap 4: only checked" in end
     assert "first values" in report_of(CORE)[0]
+
+
+def test_each_cell_of_the_month_stands_under_its_title():
+    economy, settings = economy_from_dict(THREE), Settings({"room": 0.1})
+    month = run_month(open_state(economy, settings, calculate_start(economy, settings)))
+    text = month_report(settings, month)
+    tables = [part.splitlines() for part in text.split("\n\n")]
+
+    def cells(line):
+        return [c.strip() for c in line.strip().split("  ") if c.strip()]
+
+    flows = next(t for t in tables if t[0].split() == [*SECTORS, "sum"])
+    for reason, row in month.flows.items():
+        if reason in ("materials", "machines"):
+            continue
+        line = next(line for line in flows if line.strip().startswith(reason))
+        for sector in SECTORS:
+            end = flows[0].index(sector) + len(sector)
+            shown = line[:end].split("  ")[-1].strip()
+            assert shown == (f"{row[sector] / MONEY:,.1f}" if row[sector] else ""), (reason, sector)
+        assert cells(line)[-1] == "0.0"
+    assert cells(flows[-1]) == ["change in money", "0.0", "0.0", "0.0", "0.0", "0.0"]
+    firms = next(t for t in tables if "paid by the firm of" in t[0])
+    between = {key: n for key, n in month.payments.items() if key[0] in ("materials", "machines")}
+    wanted = [[*key, f"{n / MONEY:,.1f}"] for key, n in between.items()]
+    assert [cells(line) for line in firms[2:]] == wanted
+    assert "room 0.1: acts only from month to month" in text
+    amount, where = month.largest_move
+    assert f"{amount / MONEY:.4f} ({where}). Up to {month.limit / MONEY:.4f} is rounding" in text
+
+
+def test_a_month_that_moves_says_so():
+    economy, settings = economy_from_dict(THREE), Settings()
+    month = run_month(open_state(economy, settings, calculate_start(economy, settings)))
+    assert "Nothing moved." in month_report(settings, month)
+    moved = replace(month, moves=month.moves | {"loan of firm Y": -50_000}, things_moved={"stock of X, firm X": -7000})
+    text = month_report(settings, moved)
+    assert "SOMETHING MOVED" in text and "5.0000 (loan of firm Y)" in text
+    assert "7.000 units (stock of X, firm X)" in text

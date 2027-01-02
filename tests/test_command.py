@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from economy.engine import MonthStopped
 from economy.report import not_used_yet, numbers_of, start_report
 from economy.settings import SETTINGS, Settings
 from economy.setup.description import economy_from_dict
@@ -37,6 +38,29 @@ def test_settings_file_is_used(tmp_path):
     result = run("show-start", EXAMPLE, "--settings", settings, folder=tmp_path)
     assert b"4.750" in result.stdout  # 1% of 475 people leave
     assert b"7.125" not in result.stdout
+
+
+def test_shows_one_month(tmp_path):
+    result = run("show-month", EXAMPLE, folder=tmp_path)
+    assert result.returncode == 0, result.stderr
+    text = result.stdout.decode("ascii")
+    for part in ("-12,750.0", "2,822.9", "-1,296.2", "962.8", "not a forecast", "Nothing moved"):
+        assert part in text
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("format: 1\n", encoding="utf-8")
+    assert run("show-month", bad, folder=tmp_path).returncode == 2
+
+
+def test_a_stop_is_not_a_bad_file(monkeypatch, capsys):
+    from economy import __main__ as command
+
+    def broken(state):
+        raise MonthStopped("STOPPED in month 1, step 8")
+
+    monkeypatch.setattr(command, "run_month", broken)
+    assert command.main(["show-month", str(EXAMPLE)]) == 3
+    seen = capsys.readouterr()
+    assert seen.out == "" and "STOPPED in month 1, step 8" in seen.err
 
 
 def test_names_in_other_letters_go_into_a_file(tmp_path):
@@ -131,6 +155,7 @@ def test_no_field_is_silently_ignored(place):
 @pytest.mark.parametrize("name", sorted(set(SETTINGS) - {"start_unemployment"}))
 def test_no_setting_is_silently_ignored(name):
     setting = SETTINGS[name]
-    other = (setting.value + (setting.high if setting.high > setting.value else setting.low)) / 2
+    up = setting.high > setting.value and name not in ("payout", "machine_wear")  # higher, firms would borrow
+    other = (setting.value + (setting.high if up else setting.low)) / 2
     moved = numbers(CORE, {name: other}) != pytest.approx(numbers(CORE), rel=1e-9)
     assert moved != (name in not_used_yet()), "it must move a number or be listed, and not both"

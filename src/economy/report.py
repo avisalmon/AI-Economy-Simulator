@@ -3,6 +3,8 @@
 from dataclasses import asdict
 from typing import Any
 
+from economy.engine import SECTORS, Month
+from economy.ledger import MONEY, THINGS
 from economy.settings import SETTINGS, Settings
 from economy.setup.description import Economy
 from economy.setup.start import Start
@@ -18,7 +20,7 @@ _SETTINGS_USED = {
 }  # fmt: skip
 
 
-_SETTINGS_ONLY_CHECKED = {"advert_cap", "income_support_line"}
+_SETTINGS_ONLY_CHECKED = {"advert_cap", "income_support_line", "lowest_margin", "wage_floor"}
 
 
 def not_used_yet() -> set[str]:
@@ -156,8 +158,61 @@ def start_report(economy: Economy, settings: Settings, start: Start) -> str:
         "Not used yet\nThis start is calculated with one average household. These fields were read and checked, and "
         "change nothing here:\n  " + ", ".join(_FIELDS_NOT_USED)
     )
-    parts.append("Settings\n" + ("\n".join(map(_setting, settings.chosen.items())) or "  all at the first values"))
+    parts.append("Settings\n" + _settings(settings))
     return "\n\n".join(parts) + "\n"
+
+
+_ROWS = {  # the titles of the flow table; the reasons are those of the ledger
+    "wages": "wages, before tax",
+    "dividends": "dividends: profit paid to owners",
+}
+BETWEEN_FIRMS = ("materials", "machines")
+
+
+def month_report(settings: Settings, month: Month) -> str:
+    parts = [f"ONE MONTH OF AN INVENTED ECONOMY: month {month.number}, no change. This is not a forecast."]
+    rows = [
+        [_ROWS.get(reason, reason), *(_money(n / MONEY) if n else "" for n in (row[s] for s in SECTORS)),
+         _money(sum(row.values()) / MONEY)]
+        for reason, row in month.flows.items() if reason not in BETWEEN_FIRMS
+    ]  # fmt: skip
+    totals = [sum(row[s] for row in month.flows.values()) for s in SECTORS]
+    rows.append(["change in money", *(_money(n / MONEY) for n in totals), _money(sum(totals) / MONEY)])
+    parts.append(
+        "What each group received (+) and paid (-), money\n"
+        "Each row comes to 0: what one pays, another receives. Small differences are only rounding.\n"
+        "The last row is 0 only because this is a month at rest. After a change it will not be.\n\n"
+        + table(["", *SECTORS, "sum"], rows)
+    )
+    pairs = [(why, by, to, n) for (why, by, to), n in month.payments.items() if why in BETWEEN_FIRMS]
+    parts.append(
+        "Between firms, money\n"
+        "Inside the column of the firms, so not seen above. The firm that makes machines also buys from itself.\n\n"
+        + table(
+            ["what", "paid by the firm of", "to the firm of", "money"],
+            [[why, by, to, _money(n / MONEY)] for why, by, to, n in pairs],
+        )
+    )
+    most, where = month.largest_move
+    thing, name = max((abs(n), what) for what, n in month.things_moved.items())
+    verdict = "Nothing moved" if most <= month.limit else "SOMETHING MOVED"
+    parts.append(
+        "What moved since the start\n"
+        f"  {verdict}. Compared: {len(month.moves)} amounts of money and debt, and {len(month.things_moved)} amounts "
+        "of goods, materials and machines.\n"
+        f"  Largest difference in money: {most / MONEY:.4f} ({where}). Up to {month.limit / MONEY:.4f} is rounding.\n"
+        f"  Largest difference in things: {thing / THINGS:.3f} units ({name})."
+    )
+    parts.append(
+        "Held still for now\n  Jobs, pay, prices, plans and what is bought are those of the start. "
+        "The rules that move them come next."
+    )
+    parts.append("Settings\n" + _settings(settings))
+    return "\n\n".join(parts) + "\n"
+
+
+def _settings(settings: Settings) -> str:
+    return "\n".join(map(_setting, settings.chosen.items())) or "  all at the first values"
 
 
 def _money(value: float) -> str:

@@ -8,14 +8,14 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from economy.behaviour import extras_when_savings_follow_surplus
+from economy.behaviour import SPARE_PAID, extras_when_savings_follow_surplus
 from economy.settings import Settings
 from economy.setup.description import Economy
 
 AVERAGE_LEVEL = 1.5  # experience is spread evenly, from a beginner (1) to the end of working life (2): REQ-38
-SPARE_CASH_PAID = 0.1  # part of the cash above the buffer that a firm pays out each month: REQ-44
 HIGHEST_TAX = 0.7  # REQ-54
 SMALLEST_PRICE = 1e-9  # as a part of the highest price; below it a price is 0 and the rest is rounding
+ROUNDING = 1e-9
 CLOSE_ENOUGH = 1e-12  # largest relative change in the last round
 MOST_ROUNDS = 1000
 HIGHEST_ON_THE_WAY = 0.95  # a tax rate while the start is searched for; what ends above HIGHEST_TAX is refused
@@ -118,6 +118,7 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
     user_rates = government.taxes.model_dump()
     if not any(user_rates.values()):
         raise StartRefused("the tax rates bring in nothing, so the government cannot pay what it spends")
+    _check_that_pay_and_margins_rest(economy, settings, going_wage, employed)
     highest_scale = HIGHEST_ON_THE_WAY / max(user_rates.values())
     benefit = settings["unemployment_benefit"] * float(wage @ (people - employed))
     all_wages, public_wages, bank_wages = (float(wage @ jobs) for jobs in (employed, public_jobs, bank_jobs))
@@ -158,7 +159,7 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
         firm_loans = settings["loan_share"] * machine_value
         firm_costs = made * (work @ (recipe_scale * going_wage) + materials @ price)
         buffer = settings["cash_buffer"] * firm_costs
-        kept = ((1 - settings["payout"]) / SPARE_CASH_PAID - 1) * (1 - rates["profits"])
+        kept = ((1 - settings["payout"]) / SPARE_PAID - 1) * (1 - rates["profits"])
         margin_earned = (price - cost) * made
         firm_profits = (margin_earned - on_loans * firm_loans + on_deposits * buffer) / (1 - on_deposits * kept)
         firm_cash = buffer + kept * firm_profits
@@ -221,6 +222,15 @@ def calculate_start(economy: Economy, settings: Settings) -> Start:
             f"the government would have no debt ({debt:,.0f}), because people save too little. The rule for taxes "
             "needs a debt above 0. A lower tendency_to_spend gives more savings, and may help"
         )
+
+    # Last, because it is the smallest problem: such a start exists, but the first month moves it (REQ-50).
+    for g, has, costs, new in zip(products, firm_cash, firm_costs, wear * made * price[maker], strict=True):
+        if has < (costs + new) * (1 - ROUNDING):
+            raise StartRefused(
+                f"the firm that makes {g} has {has:,.0f} in cash and needs {costs + new:,.0f} for a month of wages, "
+                "materials and machines, so it would borrow every month. A lower payout, a higher cash_buffer or a "
+                "lower machine_wear in the settings would help"
+            )
 
     firm_jobs = made[:, None] * work * recipe_scale / AVERAGE_LEVEL
     openings = [_openings(p, people[i], employed[i], settings) for i, p in enumerate(professions)]
@@ -313,6 +323,23 @@ def _check_it_can_be_made(professions, prices, quantities, work, available, need
             f"{available.sum() - work_left:,.0f} beginner months, and firms have {available.sum():,.0f}. "
             "Fewer children, smaller purchases, or less work, fewer machines or materials for one unit would help"
         )
+
+
+def _check_that_pay_and_margins_rest(economy: Economy, settings: Settings, going_wage, employed) -> None:
+    """Refuse what the rules for prices and pay would move in the first month."""
+    for g, product in economy.products.items():
+        if product.first_margin < settings["lowest_margin"]:
+            raise StartRefused(
+                f"product {g}: first_margin {product.first_margin:g} is below lowest_margin, "
+                f"{settings['lowest_margin']:g}, so its price would rise at once"
+            )
+    floor = settings["wage_floor"] * float(going_wage @ employed) / float(employed.sum())
+    for p, pay in zip(economy.professions, going_wage, strict=True):
+        if pay < floor:
+            raise StartRefused(
+                f"profession {p}: the pay of a beginner, {pay:.2f}, is below wage_floor, which is "
+                f"{settings['wage_floor']:g} of the average and comes to {floor:.2f}, so it would rise at once"
+            )
 
 
 def _tax_problem(rates: dict[str, float]) -> str | None:

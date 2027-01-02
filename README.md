@@ -38,10 +38,11 @@ On Windows: `python -m venv env`, then `.\env\Scripts\python.exe -m pip install 
 
 ## Try it
 
-What exists so far calculates the start of a small, invented economy and prints it. No month is run yet. On Windows:
+What exists so far calculates the start of a small, invented economy and prints it. It also runs one month in which nothing changes, and shows what each group receives and pays. On Windows:
 
 ```powershell
 .\env\Scripts\python.exe -m economy show-start examples/core/economy.yaml
+.\env\Scripts\python.exe -m economy show-month examples/core/economy.yaml
 ```
 
 On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line.

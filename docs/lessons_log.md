@@ -4,6 +4,7 @@ Newest first. One or two lines each: the rule and what caused it. The full rule 
 
 ## 2027-01-02
 
+- **When a result is surprisingly good, look inside one run first.** Cause: idle people counted as a success.
 - **Let somebody rebuild it from the text.** Cause: about a dozen hidden guesses, found only this way.
 - **Check that more gives more.** Cause: hardship counted only missing money.
 

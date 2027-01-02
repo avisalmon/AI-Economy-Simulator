@@ -1,0 +1,156 @@
+"""The start in words and tables, for somebody who knows no economics. Plain letters only."""
+
+from dataclasses import asdict
+from typing import Any
+
+from economy.settings import SETTINGS, Settings
+from economy.setup.description import Economy
+from economy.setup.start import Start
+
+_FIELDS_NOT_USED = (
+    "education", "skills", "learning_ability", "alone", "sorting", "close_to_the_edge", "reaction_to_price",
+    "concentration",
+)  # fmt: skip
+_SETTINGS_USED = {
+    "start_unemployment", "match_chance", "quit_rate", "wanted_stock", "machine_wear", "spare", "payout",
+    "cash_buffer", "use_of_savings", "bank_minimum", "bank_target", "loan_share", "unemployment_benefit",
+    "child_allowance", "base_rate", "loan_spread", "deposit_spread",
+}  # fmt: skip
+
+
+def not_used_yet() -> set[str]:
+    """Fields and settings that are read and checked, and change no number of the start."""
+    return set(_FIELDS_NOT_USED) | (set(SETTINGS) - _SETTINGS_USED)
+
+
+def numbers_of(start: Start) -> list[float]:
+    def flat(value: Any) -> list[float]:
+        return [n for v in value.values() for n in flat(v)] if isinstance(value, dict) else [float(value)]
+
+    return flat(asdict(start))
+
+
+def table(head: list[str], rows: list[list[str]]) -> str:
+    widths = [max(len(row[i]) for row in [head, *rows]) for i in range(len(head))]
+    lines = []
+    for row in [head, ["-" * w for w in widths], *rows]:
+        cells = [cell.rjust(w) for cell, w in zip(row, widths, strict=True)]
+        lines.append("  ".join([row[0].ljust(widths[0]), *cells[1:]]))
+    return "\n".join("  " + line.rstrip() for line in lines)
+
+
+def start_report(economy: Economy, settings: Settings, start: Start) -> str:
+    professions, products = list(economy.professions), list(economy.products)
+    people = economy.everybody.people
+    parts = ["THE START OF AN INVENTED ECONOMY. This is not a forecast."]
+
+    def section(title: str, sentence: str, body: str) -> None:
+        parts.append(f"{title}\n{sentence}\n\n{body}")
+
+    section(
+        "People and work",
+        f"{economy.start_unemployment:.1%} of the people in each profession have no job. Pay is money for one month; "
+        f"the average person earns {start.average_level:g} times the pay of a beginner.",
+        table(
+            ["", "people", "with a job", "pay of a beginner", "average pay", *(f"jobs in {g}" for g in products)],
+            [
+                [p, f"{people[p]:,}", f"{start.employed[p]:,.2f}", f"{economy.professions[p].beginner_wage:,.2f}",
+                 f"{start.average_wage[p]:,.2f}", *(f"{start.firm_jobs[g][p]:,.2f}" for g in products)]
+                for p in professions
+            ],
+        ),
+    )  # fmt: skip
+    section(
+        "Leaving and finding a job, in one month",
+        "As many people are hired as leave. Firms advertise a few more jobs than they need, because some stay empty.\n"
+        "Tightness = open jobs / (open jobs + people looking): the higher, the harder it is to find workers.",
+        table(
+            ["", "leave", "looking", "advertised jobs", "tightness", "share filled"],
+            [
+                [p, f"{start.leavers[p]:.3f}", f"{start.looking[p]:.3f}", f"{start.advertised[p]:.3f}",
+                 f"{start.tightness[p]:.4f}", f"{start.share_filled[p]:.4f}"]
+                for p in professions
+            ],
+        ),
+    )  # fmt: skip
+    section(
+        "Products",
+        "Cost and price are money for one unit, without the tax on purchases. Price = cost + the firm's margin.",
+        table(
+            ["", "units made in a month", "cost", "margin", "price"],
+            [
+                [g, f"{start.made[g]:,.2f}", f"{start.cost[g]:.4f}", f"{economy.products[g].first_margin:.1%}",
+                 f"{start.price[g]:.4f}"]
+                for g in products
+            ],
+        ),
+    )  # fmt: skip
+    uses = ["households", "materials", "machines", "government"]
+    section(
+        "Who uses what is made, units in a month",
+        "Materials and machines are bought by firms. Machines only replace worn ones.",
+        table(
+            ["", *uses, "together"],
+            [
+                [g, *(f"{start.uses[g][u]:,.2f}" for u in uses), f"{sum(start.uses[g].values()):,.2f}"]
+                for g in products
+            ],
+        ),
+    )
+    section(
+        "All households together, money in a month",
+        "Needs must be bought. The rest of the income is spent on extras, so savings stay as they are.",
+        table(
+            ["income", "needs", "extras"],
+            [[f"{n:,.1f}" for n in (start.household_income, start.household_needs, start.household_extras)]],
+        ),
+    )
+    sectors = ["households", "firms", "bank", "government"]
+    section(
+        "Who owns (+) and who owes (-), money",
+        "Each row comes to 0, because every debt belongs to somebody. Small differences are only rounding.",
+        table(
+            ["", *sectors, "sum"],
+            [
+                [name.replace("_", " "), *(_money(row[s]) for s in sectors), _money(sum(row.values()))]
+                for name, row in start.balance.items()
+            ],
+        )
+        + "\n\n"
+        + table(
+            ["also there", "value"],
+            [["the bank's own capital", _money(start.bank_capital)]]
+            + [[f"{name}, of firms", _money(value)] for name, value in start.real_things.items()],
+        ),
+    )
+    section(
+        "What the program changed, and why",
+        "Your recipes are multiplied so that each profession has the same unemployment; together they need as much "
+        "work as you wrote.\nYour tax rates are multiplied so that the government receives what it spends.",
+        table(
+            ["", "you wrote", "used"],
+            [
+                [f"work of {p} in one unit of {g}", f"{w:.4f}", f"{w * start.recipe_scale[p]:.4f}"]
+                for g in products
+                for p, w in economy.products[g].work.items()
+            ]
+            + [
+                [f"tax on {name.replace('_', ' ')}", f"{rate:.2%}", f"{start.tax_rates[name]:.2%}"]
+                for name, rate in economy.government.taxes.model_dump().items()
+            ],
+        )
+        + "\n\n  multiplied by: "
+        + ", ".join(f"work of {p} {start.recipe_scale[p]:.4f}" for p in professions)
+        + f", taxes {start.tax_scale:.4f}",
+    )
+    chosen = [name for name in settings.chosen if name not in _SETTINGS_USED]
+    parts.append(
+        "Not used yet\nThis start is calculated with one average household. These fields were read and checked, and "
+        "change nothing here:\n  " + ", ".join(_FIELDS_NOT_USED) + "\nSettings you chose that act only from month to "
+        "month: " + (", ".join(chosen) or "none")
+    )
+    return "\n\n".join(parts) + "\n"
+
+
+def _money(value: float) -> str:
+    return f"{0.0 if abs(value) < 0.05 else value:,.1f}"

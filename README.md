@@ -36,6 +36,18 @@ env/bin/python -m pip install -r requirements-dev.txt
 
 On Windows: `python -m venv env`, then `.\env\Scripts\python.exe -m pip install -r requirements-dev.txt`.
 
+## Try it
+
+What exists so far calculates the start of a small, invented economy and prints it. No month is run yet. On Windows:
+
+```powershell
+.\env\Scripts\python.exe -m economy show-start examples/core/economy.yaml
+```
+
+On Linux or macOS use `env/bin/python`. Copy the example file, change a number and run it again. A wrong file is refused, with the line.
+
+The tests: `.\env\Scripts\python.exe -m pytest -q`
+
 ## Roadmap
 
 1. Survey existing research (done) and write the spec (now).

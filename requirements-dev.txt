@@ -1,4 +1,5 @@
-# Everything for development: the runtime packages plus tests and linting.
+# Everything for development: the simulator itself (editable), its packages, tests and linting.
 -r requirements.txt
+-e .
 pytest>=8,<9
 ruff>=0.4,<1

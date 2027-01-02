@@ -1,2 +1,4 @@
 # What the simulator needs to run. Add a package here first, then install from the file.
-# Empty on purpose: no simulator code yet (spec phase).
+pydantic>=2.7,<3
+PyYAML>=6,<7
+numpy>=2,<3

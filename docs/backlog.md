@@ -20,14 +20,14 @@
 | The model, with the input model, good enough to continue | DONE (owner, 2027-01-02); updated as we progress |
 | The screen chapter (spec 1.13): organization, visual language, and all screens drawn | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE as a proposal, waiting for the owner's review |
-| The screen chapter: forms of the later parts (trade, groups, public services, library) and of a policy | TODO |
+| The screen chapter: forms of the later parts (trade, groups, public services, library) | TODO |
 | UX chapter completed (1.13), and a chapter for look and feel (1.13a) | DONE as a proposal |
 | Five designers criticize the designs and add two each ([reviews](reviews.md)) | DONE |
 | Put the designers' points into 1.13 | DONE, the owner reviews it |
 | The owner chooses the style | DONE: 15, two sheets |
 | All screens drawn in the chosen style; the sheet really rolls | DONE, the owner reviews it |
 | Entering data by a program (REQ-159 to 165), and the form of a record ([input model](input_model.md), section 11) | DONE as a description, not tried |
-| The screen for supervising researched numbers: missing, weak, contradicting, and which ones matter | TODO |
+| The screen for supervising researched numbers, and the form for building a help | DONE as drawings, not reviewed |
 | Choose and try a method for making numbers fit (Q34) | TODO |
 | Ten professions and right to left, drawn in this style | TODO, before the screen is built |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |

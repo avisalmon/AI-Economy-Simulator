@@ -667,7 +667,7 @@ The source stays with every number. The files stay on the user's computer.
 - Each number shows its unit, its allowed range, and whether it is *data*, a *guess* or a *choice*. What is refused is listed in the input model, section 8; the message stands beside the field, and in a file at its line.
 - Undo and "back to the original" are always there. After any edit the answer to "is it stable?" becomes *not checked yet*, and the check runs before the change does.
 - **What nobody can type is a result:** there is no field for how many people lose a job. Savings have no field either, because they follow from how people spend.
-- **Not drawn yet:** the forms of parts that join later (trade with other countries, population groups, public services, the library) and the form of a policy. They use the same tables and the same box.
+- **Not drawn yet:** the forms of parts that join later (trade with other countries, population groups, public services, the library). They use the same tables and the same box.
 
 **The change** is a sentence for a simple change, and a table for a driver that reaches each industry in its own way. Before running, the user writes what he expects, so that a surprise can be recognised.
 
@@ -695,6 +695,10 @@ The source stays with every number. The files stay on the user's computer.
 - **Nothing waits, but nothing is hidden.** A number whose sources disagree, that jumped since the last time, or that changes the answer is used and marked, and the result says so *(proposed)*.
 - **JSON files are the form of exchange.** A database can store the records when there are many. The engine knows neither: it receives a finished description.
 - **The screen gets another job.** With hundreds of professions one does not type but supervises: what is missing, what is weak, where sources disagree, and above all which of these numbers moves the answer, so that research goes there first.
+
+![Numbers from research: what is doubtful, what was adjusted, and what stops the run](images/screen-1-research.png)
+
+*All numbers in this picture are invented.*
 
 #### Level 2: how the information is shown
 
@@ -732,6 +736,19 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 **Compare.** A row for each measure, a column for each option, both sheets one under the other. No option is marked as the best: the tool shows who gains and what it costs, and the user decides.
 
 ![Doing nothing, reskilling, and the same money to people](images/screen-6-compare.png)
+
+**Building a help.** A help is a sentence with blanks, like a change (owner). One starts from a ready sentence and taps what should be different. The same help can be written by a program.
+
+![A help as a sentence with blanks, and the same as JSON](images/screen-6-policy.png)
+
+| Ready sentence | In the model |
+|---|---|
+| Learn a new profession | REQ-116; tried |
+| A higher or longer benefit | REQ-116, a next policy; only the higher one was tried |
+| More for the poorest; a lower tax; work for the government | REQ-116, next policies; **not tried** |
+
+- Each help stands beside doing nothing, beside the same money given to people, and beside the same help paid by taxes at once (REQ-115, 117).
+- The screen says whether a help was ever tried. What it costs in total and whom it helps are results and have no blank.
 
 **One click away from Trends, not drawn yet:** moves between professions (who left, where they arrived, who got stuck), and a map of where the money goes between families, firms, bank and government in a chosen month. They answer "why", so they belong to that screen.
 
@@ -781,6 +798,7 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-163 | A delivered number that passes the checks is used without approval. Approval by a person is an option that is off at the start (owner) |
 | REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so *(proposed)* |
 | REQ-165 | When numbers contradict each other, the weakest moves, and only between its low and high. A number set by hand and an official total never move. What cannot be made to fit is named and not forced (owner) |
+| REQ-166 | A policy is written as a sentence with blanks, from ready sentences; a program can write the same. Only policies that the model can calculate are offered, and one that was never tried says so (owner: the sentence) |
 | REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
@@ -1035,6 +1053,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | **A help is a sentence with blanks, with ready sentences to start from** | Owner agreed with Claude's suggestion |
 | 2027-01-02 | **The weakest number gives way; numbers set by hand are never moved** | Owner |
 | 2027-01-02 | **Researched numbers enter by themselves; by hand is an option** | Owner |
 | 2027-01-02 | **Two ways in, by hand and by a program,** because later automatic research fills the numbers of a real economy (REQ-159). The form of it is a proposal | Owner; the form: Claude |

@@ -467,3 +467,38 @@ What it says, for this invented economy:
 | I2 | A start for an economy whose population already grows |
 | I4 | What was not tried in section 9 |
 | I5 | Lawyers without trainees: the model has no separate juniors (owner's decision), so a trainee is a profession of its own. A result about lawyers says so |
+
+## 11. Numbers from a program *(later, with real data)*
+
+**Owner:** both ways in, by hand and by a program; researched numbers enter by themselves; the weakest number gives way, and a number set by hand is never moved. *The form below is Claude's proposal. It was not tried.*
+
+A program delivers **records**, one for each number:
+
+```json
+{
+  "form": 1,
+  "about": "professions.teacher.education",
+  "kind": "cause",
+  "value": 15, "low": 14, "high": 16,
+  "unit": "years",
+  "place": "Israel", "year": 2026,
+  "source": "INVENTED, to show the form",
+  "strength": "guess",
+  "found_by": "research agent, run 12",
+  "found_on": "2027-01-02"
+}
+```
+
+- **`about`** is the place in the description, the same path as in the files of section 6.
+- **`kind`** is `cause` or `measured`. A cause goes into the description. A *measured result*, such as how much bread was sold or how many are unemployed, is never entered (section 7). It is kept to compare it with what comes out, and to make the start fit.
+- **`strength`**, from strong to weak: `by hand`, `official total`, `statistics`, `study`, `guess`. Without a source it is a `guess`.
+- When several records speak about the same place and year, the strongest is used, and among equals the newest. The others stay visible.
+
+**Making the numbers fit.** Researched one by one, they contradict each other: people bought 100, the bakeries sold 80.
+
+1. Numbers set by hand and official totals stay.
+2. The others move as little as possible, the weaker ones more, and none leaves its low and high.
+3. If that is not enough, nothing is forced. The tool names the numbers that contradict each other, so that research returns to them, and the run does not start. The same when two numbers that may not move contradict each other.
+4. The original stands beside the adjusted number, always.
+
+Statistics offices do this with their own surveys and call it *balancing*. Which method does step 2 is not chosen (Q34).

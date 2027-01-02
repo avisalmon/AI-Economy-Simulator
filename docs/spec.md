@@ -679,7 +679,7 @@ The source stays with every number. The files stay on the user's computer.
 
 **Owner, 2027-01-02:** later the tool analyzes a real economy. Then nobody types product after product. Automatic deep research on every field, product and profession finds the numbers, and a tool puts them in. So there are always two ways in, by hand and by a program, to **the same description**.
 
-*Everything below is Claude's proposal and is being discussed.*
+*The steps below are Claude's proposal; what the owner decided is marked. The form of a record: [input model](input_model.md), section 11.*
 
 | Step | What happens |
 |---|---|
@@ -687,7 +687,7 @@ The source stays with every number. The files stay on the user's computer.
 | 2. Research | A program outside the simulator, for example one research agent for each product, looks for the numbers |
 | 3. Deliver | It hands over JSON records through a command or a Python function. A record is not only a number: what it is about, value, low and high, unit, year and country, source, who found it, when |
 | 4. Check | The same checks as for a number typed by hand. A record without a source is accepted only as a *guess*. A record with an error is refused alone, with a reason that a program can read |
-| 5. Make it fit | Numbers that were researched one by one do not add up: sales are not what was bought, jobs are not people. The tool shows each gap, and how much it moved each number to close it |
+| 5. Make it fit | Numbers that were researched one by one do not add up: sales are not what was bought, jobs are not people. The weakest number gives way, inside its low and high (owner). If that is not enough, the tool names the contradiction and does not force it. The original stays beside the adjusted number |
 | 6. Use | The description is built from the records, and a run remembers exactly which records it used |
 
 - **All records are kept,** also when two sources disagree and when a newer one arrives. One is in use, and the others are visible. A number set by hand is in use until the user lets it go; a program never overwrites it.
@@ -780,6 +780,7 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-162 | The tool can list what is missing or weak, in a form a program can read, ordered by how much it moves the answer *(proposed)* |
 | REQ-163 | A delivered number that passes the checks is used without approval. Approval by a person is an option that is off at the start (owner) |
 | REQ-164 | Numbers that entered by themselves and are doubtful are marked, and a result that depends on them says so *(proposed)* |
+| REQ-165 | When numbers contradict each other, the weakest moves, and only between its low and high. A number set by hand and an official total never move. What cannot be made to fit is named and not forced (owner) |
 | REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
@@ -999,7 +1000,7 @@ table) are in its own file and are not listed here.
 | Q18 | Sources for the facts of REQ-78 and REQ-131 | |
 | Q24 | The start of an economy whose population already grows | REQ-128 |
 | Q25 | Try the rest of the input model: groups, public services, new skills, wants that move, several drivers | [Input model](input_model.md), section 9 |
-| Q34 | How to make researched numbers fit together without hiding what was changed; the method is not chosen | 1.13, entering data by a program |
+| Q34 | The method for making researched numbers fit together. The rule is decided (REQ-165), the calculation is not chosen and not tried | [Input model](input_model.md), section 11 |
 | Q28 | Is the time slider quick enough in Streamlit, or do the result screens need one small page inside it? To be tried before the screen is built | 1.13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
@@ -1034,6 +1035,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | **The weakest number gives way; numbers set by hand are never moved** | Owner |
 | 2027-01-02 | **Researched numbers enter by themselves; by hand is an option** | Owner |
 | 2027-01-02 | **Two ways in, by hand and by a program,** because later automatic research fills the numbers of a real economy (REQ-159). The form of it is a proposal | Owner; the form: Claude |
 | 2027-01-02 | **The sheet rolls upward** | Owner |

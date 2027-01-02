@@ -26,7 +26,9 @@
 | Put the designers' points into 1.13 | DONE, the owner reviews it |
 | The owner chooses the style | DONE: 15, two sheets |
 | All screens drawn in the chosen style; the sheet really rolls | DONE, the owner reviews it |
-| Entering data by a program (REQ-159 to 164): discuss, then add the record to the input model, then draw the screen for supervising | WIP |
+| Entering data by a program (REQ-159 to 165), and the form of a record ([input model](input_model.md), section 11) | DONE as a description, not tried |
+| The screen for supervising researched numbers: missing, weak, contradicting, and which ones matter | TODO |
+| Choose and try a method for making numbers fit (Q34) | TODO |
 | Ten professions and right to left, drawn in this style | TODO, before the screen is built |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |

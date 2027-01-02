@@ -510,7 +510,87 @@ and a thin screen sits on top of it, built with **Streamlit** (Python, opens in 
 All screens can be seen in one place, and some of them react: [the whole tool on screens](https://claude.ai/artifact/JBWsgcLbimFFGNKDu2wa2T) (private to the owner until he shares it). The pictures below are the same screens.
 **Where their numbers come from:** the throwaway program, with an invented economy, where people are replaced (REQ-129). They are not results to rely on. The screen with five industries is an example of a form and was never run.
 
-The chapter has two levels: how the tool is **organized**, and how information is **shown**.
+The chapter starts with the experience itself. Then come two levels: how the tool is **organized**, and how information is **shown**. What it looks like is in [1.13a](#113a-look-and-feel).
+
+#### The experience in one page
+
+**For whom.** Anyone can use it (owner). Three people are kept in mind, and each screen must work for all three:
+
+| Person | Comes with | Must leave with |
+|---|---|---|
+| **The curious one** | A question: "will AI take jobs?" No knowledge of economics | An honest answer in a few sentences, and a feeling for who is hurt first |
+| **The one who decides** | Two or three ideas for help, for example reskilling | What each one changes, for whom, what it costs, and what is not known |
+| **The builder** | An economy of his own, later with real data | Exact numbers, files, and a way to repeat everything |
+
+**The promise:** *you ask a question about an economy, see what happens to people, and know how far to believe it.* It is never "the tool tells you the future".
+
+**The path of feelings.** A run that only shows charts is forgotten. So the experience is built as a small investigation:
+
+| Moment | What the user feels | What the tool does |
+|---|---|---|
+| 1. A question | "I wonder what happens if…" | Home offers questions, not settings |
+| 2. A guess | "I think families in A lose" | Asks for the guess before the run, and keeps it (REQ-141) |
+| 3. Waiting | "Is it working?" | Shows the first repeat at once, and fills in the rest |
+| 4. The finding | "Oh. That is not what I thought" | One sentence, beside the user's guess |
+| 5. Why | "How can that be?" | A chain of events, one leading to the next |
+| 6. Faces | "These are people" | Every family is visible, and one can be followed |
+| 7. Doubt | "Is it always like this?" | Shows which guess changes the answer |
+| 8. A choice | "So what would help?" | Help beside help, and beside the same money |
+
+Doubt comes before choice on purpose: nobody should choose a policy from a result he has not doubted.
+
+#### The first ten minutes
+
+The target below is an `ASSUMPTION` until real people try it.
+
+| Minute | What happens |
+|---|---|
+| 0 | Home asks "What do you want to find out?" and shows three finished experiments. Nothing has to be installed, read or filled in first |
+| 1 | The user opens one and sees a finding, not a chart. He pulls the years once, and everything moves |
+| 3 | He presses "change one thing": the sentence of the change, with its blanks. He picks 20% instead of 40% |
+| 4 | He writes what he expects, and runs |
+| 5 | The finding appears beside his guess |
+| 7 | He opens one family and reads its story |
+| 10 | He can say in his own words: who was hurt, when, and on what it depends |
+
+There is no tour and no help page to read first. The finished experiments teach by example, and a word that needs explaining is explained where it stands.
+
+#### How it behaves
+
+| Principle | In practice |
+|---|---|
+| **The answer first, the numbers one step behind** | Each screen has one sentence, one picture, and a way to the exact numbers. Never the other way round |
+| **Touch the thing itself** | The years, a number in a sentence, a family: what can be changed is changed where it is seen, not in a separate form |
+| **Every move can be undone** | Undo, "back to the original", and a copy of the experiment before a big change. Nothing is lost by trying |
+| **Say what is not known, in the same size as what is known** | "Undetermined" is an answer with its own place and its own look, not an error and not small print |
+| **No dead ends** | Each screen offers one natural next question |
+| **Same place, same meaning** | Steps, years, sets and "no change" do not move or change between screens |
+| **Respect** | People who lose work are shown as families with a story, never as a red number, and never as a joke |
+
+**What the user sees when there is nothing to show, or something is wrong:**
+
+| State | What is shown |
+|---|---|
+| First visit | Three finished experiments and one button |
+| Nothing run yet | The empty chart with "no change" already drawn, and "Run" |
+| Running | What was asked, the first repeat marked *one run*, and a button to stop. Remaining time only after it was measured |
+| Edited after a run | The old result stays, marked *from before your edit*, with "Run again" |
+| The economy is not stable | No results. What drifts, since when, and the two settings to look at first |
+| The sets disagree | *Undetermined*, and on what it depends |
+| A file is wrong | The line, in words, and the last version that worked |
+| The check of money fails | A full stop: no result is shown, and the run is saved for finding the fault |
+
+**Sharing.** The user can save one page: the finding, the picture, the change, on what it turns, and "Invented economy, not a forecast". It is one piece, so the finding cannot be passed on without its conditions. *(Proposed.)*
+
+**How we will know that it works** *(proposed, before the screen is called finished)*. Five people who have not seen it, one at a time, 20 minutes, thinking aloud:
+
+| Task | Passes when |
+|---|---|
+| "What did the change do?" | 4 of 5 say the finding in their own words, without help |
+| "Who was hurt first?" | 5 of 5 |
+| "Will there be fewer jobs in year 10?" | 4 of 5 say that it is not known, and why |
+| "What will happen in the real world?" | Nobody says that the tool predicts it |
+| "Try a smaller change" | 4 of 5 do it in two minutes |
 
 #### Level 1: how the tool is organized
 
@@ -624,24 +704,9 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 
 **One click away from Trends, not drawn yet:** moves between professions (who left, where they arrived, who got stuck), and a map of where the money goes between families, firms, bank and government in a chosen month. They answer "why", so they belong to that screen.
 
-#### The visual language
+**Two more rules:**
 
-![Lines, marks, tags and words that mean one thing everywhere](images/screen-language.png)
-
-| Thing | Always looks like |
-|---|---|
-| A group | One color **and** one kind of line, on all screens: A orange and solid, B blue and dashed, families with both green and dotted. Many groups: the user picks up to four, and the others are gray |
-| The whole economy, and products | Dark and solid |
-| No change | Thin, dashed, gray |
-| The range over many runs | A shade around the line: 8 of 10 runs fall inside |
-| The state of a family | The shape: a dot, a half-filled circle, a square. The worst state wins |
-| Where a number comes from | A tag: *data*, *guess*, *choice* |
-
-- **Words that mean one thing.** *Holds:* the same in both sets, and in at least 80% of the settings. *Undetermined:* it depends on a choice, and the screen says on which.
-- **What we do not do:** two scales in one chart; green for good and red for bad, because what is good for one family is bad for another; a number without "no change" beside it; more than four charts before somebody asks.
-- **Nothing is told by color alone.** Everything works with the keyboard, and each chart has a table behind it that can be saved.
 - **A run starts when the user asks,** not at every movement of a slider. Progress is shown, and a run can be stopped. The first repeat is shown at once, marked "one run".
-- **Economic terms are explained** where they appear, in one sentence.
 - **A phone is for reading,** not for building: the same screens in one column.
 
 #### Three ways to use the same engine
@@ -653,7 +718,7 @@ in the real world**. Guesses moved together can turn the answer earlier, and the
 | Notebook | Digging into one run with one's own analysis; optional |
 
 **A risk in the chosen technology.** Streamlit runs its program again after each movement of a control. A slider that moves four charts and 500 marks together, or plays by itself, may be slow there *(not tried)*. The proposal: keep Streamlit for World, Change and Compare, and draw the
-results in one small page inside it that receives all months at once. This is open question Q26, and is tried before the screen is built.
+results in one small page inside it that receives all months at once. This is open question Q28, and is tried before the screen is built.
 
 | ID | Requirement |
 |---|---|
@@ -679,6 +744,113 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-144 | Any number is entered in one box with four forms: one value, a guess, a trend, a table over time. It keeps its source |
 | REQ-145 | A table (CSV, or pasted) is brought in by saying what each column is. Nothing is taken over before the user has seen the rows and the warnings |
 | REQ-146 | After an edit, the earlier answer about stability is no longer shown as valid. The check runs before the change |
+
+### 1.13a Look and feel
+
+**Status: proposed on 2027-01-02. The style is an open question (Q29).** Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
+
+#### The character
+
+The owner wants a look that is **more than the standard, and stands out**. Most tools of this kind are a white page with sliders on one side and lines on the other. That is clear, and nobody remembers it. What is special here is that **behind each number there are families**, so the look should make people think of people.
+
+| It is | It is not |
+|---|---|
+| Warm and curious, like a good museum for grown-ups | Cute, or a game about people who lose their jobs |
+| Serious about numbers | Official, like a bank or a ministry |
+| Calm: one thing moves at a time | A control room full of blinking lights |
+| Honest about what is not known | Mysterious |
+
+#### What stays the same in every style
+
+A style may change colors, letters, pictures and movement. It may not change this:
+
+![Lines, marks, tags and words that mean one thing everywhere](images/screen-language.png)
+
+| Thing | Always looks like |
+|---|---|
+| A group | One color **and** one kind of line, on all screens: A orange and solid, B blue and dashed, families with both green and dotted. Many groups: the user picks up to four, and the others are gray |
+| The whole economy, and products | Dark and solid |
+| No change | Thin, dashed, gray |
+| The range over many runs | A shade around the line: 8 of 10 runs fall inside |
+| The state of a family | The shape: a dot, a half-filled circle, a square. The worst state wins |
+| Where a number comes from | A tag: *data*, *guess*, *choice* |
+
+- **Words that mean one thing.** *Holds:* the same in both sets, and in at least 80% of the settings. *Undetermined:* it depends on a choice, and the screen says on which.
+- **What we do not do:** two scales in one chart; green for good and red for bad, because what is good for one family is bad for another; a number without "no change" beside it; more than four charts before somebody asks.
+- **Nothing is told by color alone.** Everything works with the keyboard, and each chart has a table behind it that can be saved.
+- **Economic terms are explained** where they appear, in one sentence.
+
+**Rules for a style that uses a picture from life** (a town, water, a garden):
+
+1. **The picture says what the numbers say.** The size of a thing grows evenly with its number, and the scale is written. If the picture suggests something the model does not have, it is not used. For example no weather, because weather means a forecast.
+2. **The exact number is one tap away,** and the plain lines over time are always reachable.
+3. **"No change" and "undetermined" have a form in it.** A style that has no honest way to show them is rejected, however beautiful.
+4. **It holds with more than two professions and three kinds of family.** What happens with ten groups is drawn before a style is chosen.
+5. **It works without color and without movement.** With "less motion" switched on, the picture jumps to its end.
+
+#### The collection
+
+One screen, the same run, at year 5, in 12 styles: [12 looks for one screen](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private to the owner). The first one works; the others are pictures.
+
+![Twelve styles of the same screen](images/looks-1-12.jpg)
+
+*Left to right, top to bottom: 1 to 12.*
+
+| # | Style | What it shows best | Weak at |
+|---|---|---|---|
+| 1 | The living sentence | The finding, for everybody | Many measures at once |
+| 2 | The water machine | That things hang together. After the real machine of 1949 | Water suggests that one's gain is another's loss, which is not always so |
+| 3 | The town at night | That these are families, and where trouble is | Exact trends |
+| 4 | The stone in the pond | That a change spreads, and then settles | Reading a value |
+| 5 | Picture statistics | How many people moved, in whole people | Small changes: one figure is ten people |
+| 6 | The instrument | Setting things, and trying again | Takes much room; a needle has no history |
+| 7 | The trail map | Three groups that part and meet again | The hills around it mean nothing |
+| 8 | The metro map | What led to what | Sizes. And it is drawn by hand for one story, so a program must learn to lay it out |
+| 9 | Cut paper | Mood, for an opening page | Layers that cover each other are hard to compare |
+| 10 | The garden | Growth of each group, year by year | Flowers are a light tone for a hard subject |
+| 11 | The waveform viewer | Exact comparison of many measures; "undetermined" as an X | Strangers to electronics |
+| 12 | The board game | That one has a move to make | Feels like play with people's lives |
+
+#### The proposal: a mix, each style where it is strongest
+
+| Where | Style | Why |
+|---|---|---|
+| The frame, Home and People | **The town at night** | It is about people, and it is remembered |
+| The finding, at the top of each result | **The living sentence** | It is the answer, and it can be touched |
+| Trends | Plain lines on the night ground, over the town | The owner asked to see the trend of each group |
+| Why did this happen? | **The metro map** | It is the only one that shows order |
+| For the builder | **The waveform viewer**, as another view of Trends | All measures, exactly |
+
+*This is Claude's proposal, not a decision.* The risks: four styles can look like four tools, so letters, colors of groups and the way things move are shared by all; and a dark screen is hard to read in a bright room and in print, so there is also a light version, *the town by day*.
+
+#### Details of the proposal
+
+| | Value | Note |
+|---|---|---|
+| Ground | `#0E1338` to `#3A2F6B`; by day `#F4F6F8` | |
+| Text | `#FFFFFF` and `#D8DAF7` | Contrast 8.5 or more everywhere on the night ground (calculated) |
+| Both in A / A and B / both in B | `#F49A66` solid / `#67CDB8` dotted / `#8AB1F7` dashed; by day `#C2500A`, `#0B7A6B`, `#1F5FBF` | Contrast 5.4 or more on the night ground |
+| A lit window | `#FFD466` | Yellow is used for nothing else |
+| Letters | Nunito for everything; numbers in columns have equal width | One family, so the styles feel like one tool. Free. It has Hebrew letters *(unverified)* |
+| Sizes | Finding 34 to 54, titles 20, text 16, never below 14 | |
+| Movement | The years pull the picture, and the picture answers within a tenth of a second. Lights fade in half a second. Nothing moves when nobody touched it | |
+| Sound | None | |
+
+#### How the style is chosen
+
+1. The owner looks at the collection, and designers from outside criticize it and add to it (*in work*).
+2. Two or three candidates are drawn on three screens: Trends, People and Change, and once with ten groups.
+3. Each candidate passes the five rules above, and the first three tasks of the test in 1.13 with a few people.
+4. The owner decides.
+
+| ID | Requirement |
+|---|---|
+| REQ-147 | A finding is saved or shared only as one page together with the change, the set of choices, on what it turns, and the words "invented economy, not a forecast" while that is so |
+| REQ-148 | Every state of the table in 1.13 (first visit, nothing run, running, edited, not stable, sets disagree, wrong file, failed check) has its own screen |
+| REQ-149 | Before the screen is called finished, five people who have not seen it do the tasks of 1.13, and the result is written down, also when it fails |
+| REQ-150 | The style is separate from what is shown: colors, letters and the drawing of marks are in one place, and changing them changes no number, word or order |
+| REQ-151 | Each picture from life has a written scale, a form for "no change" and for "undetermined", and a way to the exact numbers in one step |
+| REQ-152 | The screen works with the keyboard, in gray, with "less motion", and in a dark and a light version |
 
 ### 1.14 Settings
 
@@ -787,7 +959,7 @@ table) are in its own file and are not listed here.
 | # | Question | Where |
 |---|---|---|
 | Q6 | The screen chapter, as proposed on 2027-01-02: how the tool is organized, and how the trend of each group is shown. The owner reviews it first, then reviewers from outside | 1.13 |
-| Q27 | The style of the screens: which of the 12 looks, or which mix. The organization and the rules of 1.13 stay | 1.13 |
+| Q29 | The style of the screens: which of the looks, or which mix. The organization and the rules stay | 1.13a |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -800,7 +972,7 @@ table) are in its own file and are not listed here.
 | Q18 | Sources for the facts of REQ-78 and REQ-131 | |
 | Q24 | The start of an economy whose population already grows | REQ-128 |
 | Q25 | Try the rest of the input model: groups, public services, new skills, wants that move, several drivers | [Input model](input_model.md), section 9 |
-| Q26 | Is the time slider quick enough in Streamlit, or do the result screens need one small page inside it? To be tried before the screen is built | 1.13 |
+| Q28 | Is the time slider quick enough in Streamlit, or do the result screens need one small page inside it? To be tried before the screen is built | 1.13 |
 
 Smaller points marked *proposed* or *provisional* are in the data model, section 10.
 
@@ -833,6 +1005,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | *Proposed, not decided:* the chapter about the user experience is completed (for whom, the path, the first ten minutes, all states, how it is tested), and look and feel has its own chapter, 1.13a, with the 12 styles and a proposed mix | Owner asked for both chapters, and for five designers to criticize them and add two designs each |
 | 2027-01-02 | The style of the screens is open again: the owner wants a look that stands out. 12 styles are drawn for one screen, and he chooses before the external review | Owner |
 | 2027-01-02 | *Proposed, not decided:* the screens for entering data: dials, four tables, one box for every number, files and bringing a table | Owner asked how data is entered, and the drawings showed only one table; he agreed that the rest is drawn before the external review |
 | 2027-01-02 | *Proposed, not decided:* the screen chapter is written again in two levels: one window with six steps, and one visual language. All screens drawn with output of the throwaway program | Owner asked for two levels, everything defined, for his review and then an external one |

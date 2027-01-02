@@ -21,9 +21,11 @@
 | The screen chapter (spec 1.13): organization, visual language, and all screens drawn | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: forms of the later parts (trade, groups, public services, library) and of a policy | TODO |
-| The look and feel: [12 styles for one screen](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private), to choose from before the external review | WIP: waiting for the owner to choose |
+| UX chapter completed (1.13), and a chapter for look and feel (1.13a) | DONE as a proposal |
+| Five designers criticize the designs and add two each | WIP |
+| The owner chooses the style, from the [looks](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private) | TODO |
 | The screen chapter: external review, after the owner's | TODO |
-| Try the time slider in Streamlit (Q26) | TODO, not before code is allowed |
+| Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |
 | Thin spec (spec section 0), approved | DONE |
 | Data model: complete first draft | DONE |

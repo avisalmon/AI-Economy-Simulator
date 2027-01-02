@@ -29,7 +29,8 @@
 | Entering data by a program (REQ-159 to 165), and the form of a record ([input model](input_model.md), section 11) | DONE as a description, not tried |
 | The screen for supervising researched numbers, and the form for building a help | DONE as drawings, not reviewed |
 | Choose and try a method for making numbers fit (Q34) | TODO |
-| Ten professions and right to left, drawn in this style | TODO, before the screen is built |
+| Ten professions, drawn in this style with invented numbers | DONE, the owner reviews it |
+| Right to left (Hebrew), drawn in this style | TODO, before the screen is built |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
 | The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
 | People and How sure on a phone; sheet 2 on Why and One family; chance on Compare, and the debt there | TODO |

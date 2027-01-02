@@ -836,7 +836,7 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 | **Sheet 2,** spending keeps up | Dark paper, light ink. It lies below |
 | **Between them,** undetermined | Stripes |
 | **What can be changed** | Yellow: a number, the year, the edge of the sheet. Nothing else is yellow, and a result never is |
-| A group | One color **and** one kind of line: A orange and solid, B blue and dashed, families with both green and dotted. On the dark sheet the same colors, lighter. Many groups: up to four have a color, the others are gray. The tool first picks those that moved most, and says how many are gray |
+| A group | One color **and** one kind of line: A orange and solid, B blue and dashed, families with both green and dotted. On the dark sheet the same colors, lighter. Many groups: up to four have a color, the others are gray. The tool first picks those that fell most, and the user changes it with one tap |
 | The whole economy, and products | The ink of the sheet, solid |
 | No change | Thin and dashed |
 | The range over many runs | A shade around the line: 8 of 10 runs fall inside |
@@ -870,19 +870,35 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 | Light sheet, dark sheet | `#FBF5E9`, `#3B1644` | Contrast of the ink: 15.8 and 15.2. **The dark purple is used for sheet 2 and for nothing else** |
 | The table on which the sheets lie, and the list of steps | `#F1E7D3`, `#E2D2B4` | Darker than the sheet, so that one sees paper. Buttons are ink |
 | Ink, quiet text | `#2A1230`, `#5A4655`; on dark `#FFFFFF`, `#EBDCF0` | |
-| Groups on light | `#B34700`, `#0B6F62`, `#1F55B5` | Contrast 5.1 or more |
-| Groups on dark | `#FFA877`, `#74DBC6`, `#9CC0FF` | Contrast 8.0 or more |
+| Groups on light | `#B34700`, `#00806A`, `#1F55B5`, and a fourth `#D6409F` | Contrast 3.8 or more; names are always written in ink. Checked by calculation: also color-blind readers can tell all four apart |
+| Groups on dark | `#E87A35`, `#2BB08F`, `#5F8BFF`, `#C957C9` | Contrast 4.1 or more. Same check |
 | Can be changed | `#FFD447`, in fields `#FFE58A` | Contrast of the ink 12 or more |
 | Letters | Titles Bitter, everything else Source Sans 3 | Free. Hebrew needs another pair *(whether these two have Hebrew letters was not checked)* |
 | Sizes | Finding 31, titles 19, text 16, small labels 13 or more **as seen on the screen** | Letters inside a picture shrink with it. The drawings still break this on narrow windows |
 | Movement | The sheet follows the finger. Nothing moves when nobody touched it, except *Play* | |
+
+**With ten professions**
+
+Drawn with **invented numbers**, because the test program knows only two professions. The style holds, with these rules:
+
+| Screen | What changes with many groups |
+|---|---|
+| Trends | Lines of at most four groups have a color and their name at the end; the rest are thin and gray. The table below holds all of them, the worst first, and a tap on a name gives or takes a color |
+| People | The marks have one color, and the name stands above each group. The sheet never stops halfway: groups in the upper rows would be compared with groups of the other sheet below (REQ-156). A picture of dots compares all groups on both sheets |
+| World | A table with a search. Who can become what is a table of months, darker for longer. With hundreds one chooses a profession and sees the ten nearest |
+| Everywhere | A family has one place: with the profession that earned most when the change began. So nobody is counted twice, and the place does not depend on the result |
+
+![Trends with ten professions, invented numbers](images/screen-ten-trends.png)
+
+![People with ten professions, invented numbers](images/screen-ten-people.png)
+
+![Months of training between ten professions, invented numbers](images/screen-ten-world.png)
 
 **Known weak points**
 
 | What | What is done |
 |---|---|
 | In gray, orange and blue are nearly the same (contrast 1.3 and 1.0) | The kind of line carries the difference. Where there is no line, as in the crowd, the name of the group stands above it |
-| Ten professions are not drawn yet | To be drawn before the screen is built |
 | A version for right to left is not drawn yet | The same |
 | The drawing of People and How sure on a phone is missing; only Trends has one | To be drawn before the screen is built |
 | On *Why* and *One family*, sheet 2 is not calculated | The same |
@@ -897,6 +913,8 @@ Why this fits the tool: its most important message is also the hardest one, "thi
 | REQ-150 | The style is separate from what is shown: colors, letters and the drawing of marks are in one place, and changing them changes no number, word or order |
 | REQ-151 | "No change", "undetermined" and the exact numbers are on the screen wherever the roll stands |
 | REQ-152 | The screen works with the keyboard, in gray, on a phone, and with "less motion" |
+| REQ-167 | With more groups than colors, at most four are colored, all are in the table, and the user chooses which |
+| REQ-168 | With more than three groups a family belongs to the profession in the home that earned most when the change began *(proposed)* |
 | REQ-153 | Yellow means "you can change this", on all screens, and is used for nothing else |
 
 ### 1.14 Settings
@@ -1053,6 +1071,7 @@ Newest day first. A decision that was changed later says so.
 | Date | Decision | Why |
 |---|---|---|
 | 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | The style was tested with ten professions, in invented numbers, and holds with REQ-167 and 168. New group colors that pass a check for color-blind readers | Claude, for the owner's review |
 | 2027-01-02 | **A help is a sentence with blanks, with ready sentences to start from** | Owner agreed with Claude's suggestion |
 | 2027-01-02 | **The weakest number gives way; numbers set by hand are never moved** | Owner |
 | 2027-01-02 | **Researched numbers enter by themselves; by hand is an option** | Owner |

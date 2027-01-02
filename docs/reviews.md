@@ -264,6 +264,32 @@ Average of the five, 0 to 10.
 | 4 Stone in the pond | 2.8 | 3.2 | 6.6 | 4.2 |
 | 9 Cut paper | 4.0 | 2.0 | 6.0 | 4.0 |
 
+### The first 12 styles, and the first proposal
+
+One screen, the same run, at year 5: [22 looks for one screen](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private to the owner).
+
+![Twelve styles of the same screen](images/looks-1-12.jpg)
+
+*Left to right, top to bottom: 1 to 12.* What Claude thought of them before the designers read it:
+
+| # | Style | What it shows best | Weak at |
+|---|---|---|---|
+| 1 | The living sentence | The finding, for everybody | Many measures at once |
+| 2 | The water machine | That things hang together. After the real machine of 1949 | Water suggests that one's gain is another's loss, which is not always so |
+| 3 | The town at night | That these are families, and where trouble is | Exact trends |
+| 4 | The stone in the pond | That a change spreads, and then settles | Reading a value |
+| 5 | Picture statistics | How many people moved, in whole people | Small changes: one figure is ten people |
+| 6 | The instrument | Setting things, and trying again | Takes much room; a needle has no history |
+| 7 | The trail map | Three groups that part and meet again | The hills around it mean nothing |
+| 8 | The metro map | What led to what | Sizes. And it is drawn by hand for one story, so a program must learn to lay it out |
+| 9 | Cut paper | Mood, for an opening page | Layers that cover each other are hard to compare |
+| 10 | The garden | Growth of each group, year by year | Flowers are a light tone for a hard subject |
+| 11 | The waveform viewer | Exact comparison of many measures; "undetermined" as an X | Strangers to electronics |
+| 12 | The board game | That one has a move to make | Feels like play with people's lives |
+
+Claude proposed a mix: town at night as the frame, living sentence on top, metro map for "why", waveform viewer for the builder. All five designers were against it. Claude then proposed 21, the quilt, for the whole tool, with 15 for Trends.
+**The owner chose 15, two sheets, for everything.**
+
 ### The ten new designs
 
 ![Ten new styles of the same screen](images/looks-13-22.jpg)

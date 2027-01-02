@@ -23,8 +23,10 @@
 | The screen chapter: forms of the later parts (trade, groups, public services, library) and of a policy | TODO |
 | UX chapter completed (1.13), and a chapter for look and feel (1.13a) | DONE as a proposal |
 | Five designers criticize the designs and add two each ([reviews](reviews.md)) | DONE |
-| Put the designers' points about 1.13 into the chapter (Q30) | TODO, after the owner agrees |
-| The owner chooses the style, from the [looks](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private) | TODO |
+| Put the designers' points into 1.13 | DONE, the owner reviews it |
+| The owner chooses the style | DONE: 15, two sheets |
+| All screens drawn in the chosen style; the sheet really rolls | DONE, the owner reviews it |
+| Ten professions and right to left, drawn in this style | TODO, before the screen is built |
 | The screen chapter: external review, after the owner's | TODO |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

@@ -529,7 +529,7 @@ The chapter starts with the experience itself. Then come two levels: how the too
 | Moment | What the user feels | What the tool does |
 |---|---|---|
 | 1. A question | "I wonder what happens if…" | Home offers questions, not settings |
-| 2. A guess | "I think families in A lose" | Asks for the guess before the run, and keeps it (REQ-141) |
+| 2. A guess | "I think families in A lose" | Asks for a guess by choosing, before the answer, and keeps it (REQ-141) |
 | 3. Waiting | "Is it working?" | Shows the first repeat at once, and fills in the rest |
 | 4. The finding | "Oh. That is not what I thought" | One sentence, beside the user's guess |
 | 5. Why | "How can that be?" | A chain of events, one leading to the next |
@@ -576,7 +576,7 @@ There is no tour and no help page to read first. The finished experiments teach 
 | Running | What was asked, the first repeat marked *one run*, and a button to stop. Remaining time only after it was measured |
 | Edited after a run | The old result stays, marked *from before your edit*, with "Run again" |
 | The economy is not stable | No results. What drifts, since when, and the two settings to look at first |
-| The sets disagree | *Undetermined*, and on what it depends |
+| The sheets disagree | *Undetermined*, and on what it depends |
 | A file is wrong | The line, in words, and the last version that worked |
 | The check of money fails | A full stop: no result is shown, and the run is saved for finding the fault |
 
@@ -587,6 +587,7 @@ There is no tour and no help page to read first. The finished experiments teach 
 | Task | Passes when |
 |---|---|
 | "What did the change do?" | 4 of 5 say the finding in their own words, without help |
+| "What is the dark sheet?" (after rolling it) | 4 of 5 say "the same change under other rules", and nobody says "later" |
 | "Who was hurt first?" | 5 of 5 |
 | "Will there be fewer jobs in year 10?" | 4 of 5 say that it is not known, and why |
 | "What will happen in the real world?" | Nobody says that the tool predicts it |
@@ -600,14 +601,17 @@ There is no tour and no help page to read first. The finished experiments teach 
 
 | Step | The question it answers | What is on it | The user leaves with |
 |---|---|---|---|
-| Home | What do I want to find out? | Earlier experiments, each with its finding in one line. Ready economies to start from | One experiment |
+| Home | What do I want to find out? | Questions of ordinary people, each a finished experiment. Beside them: build your own, or open files | One question |
+| A guess | What do I think? | Two questions, answered by choosing. May be skipped | His own guess |
 | 1. World | What world is this, and is it stable? | Dials, four tables (professions, people and families, products, money and rules) and files. Beside them the run with no change | A stable economy |
-| 2. Change | What happens to it? | A sentence with blanks, or a table with a row for each effect of a driver, for example AI. A curve of what was asked | A change, and what the user expects |
-| 3. Trends | What happened, and why? | The main screen: the finding, four lines over time, the time slider. Behind a button: the chain of causes | The finding |
-| 4. People | Who was hurt? | Every family as one mark, by group. One click opens one family | Faces behind the finding |
-| 5. Compare | What helps? | Doing nothing, a policy, and the same money given to people (REQ-115 to 117) | A choice, and what it costs |
-| 6. How sure | Can I believe it? | Which guess moves the answer, where it turns, and what holds | What to check in the real world |
+| 2. Change | What happens to it? | A sentence with blanks, or a table with a row for each effect of a driver, for example AI. A curve of what was asked | A change |
+| 3. Trends | What happened, and why? | The main screen: the finding, the two sheets, the years, and a table with both. Behind a button: the chain of events | The finding |
+| 4. People | Who was hurt? | Every family as one mark, by group, on both sheets. One click opens one family | Faces behind the finding |
+| 5. How sure | Can I believe it? | Which guess moves the answer, where it turns, and what holds | What to check in the real world |
+| 6. Compare | What helps? | Doing nothing, a policy, and the same money given to people (REQ-115 to 117) | A choice, and what it costs |
 
+- **How sure stands before Compare,** because nobody should choose a help from a result he has not doubted.
+- **A finished experiment opens at the guess and then at Trends,** in the year that the finding speaks of. World and Change are for those who want to change something.
 - **An experiment** is one economy, one change, and its runs. It is the thing that is saved, opened, copied and compared. In files it is the scenario and the runs of the [input model](input_model.md).
 - **Steps can be visited in any order.** A step that has nothing to show yet says what is missing and links to it. After an edit in World or Change, the results stay on the screen, marked "from before your edit", until the next run.
 - **The number of steps is fixed.** New parts of the model (trade, groups, new products) get a tab in World, a row in Change or a chart in Trends, not a new step.
@@ -615,11 +619,15 @@ There is no tour and no help page to read first. The finished experiments teach 
 **Four things are the same on every result screen:**
 
 1. **One time slider.** It moves all charts and the crowd together, and its position is kept when moving between steps. *Play* moves it by itself.
-2. **The switch between the two sets of choices** (REQ-130). Above it one line for each test: the same in both sets, or *undetermined*.
-3. **The line at the top:** which change, which set, and "Invented economy, not a forecast" until real data is loaded.
+2. **The two sheets** (REQ-130): both sets of choices, one on the other. Where they disagree it says *undetermined*, and on what it turns.
+3. **The line at the top:** which change, and "Invented economy, not a forecast" until real data is loaded.
 4. **"No change"** beside every number.
 
-![Home: experiments with their findings, and ready economies](images/screen-0-home.png)
+![Home: three questions, and beside them the door to your own economy](images/screen-0-home.png)
+
+Home also says: "This is an invented economy. It cannot tell you about your own job." Somebody who has just lost a job may open this tool, and it must not seem to speak about him.
+
+![The guess, before the answer](images/screen-3-guess.png)
 
 #### Entering data
 
@@ -671,36 +679,38 @@ The source stays with every number. The files stay on the user's computer.
 
 **The path of a result: finding, trend, cause, people, family.** Each screen answers one question and raises the next one.
 
-**Trends, the main screen.** The title **is** the finding, in plain words, and says on what it turns (REQ-132). Below it are four lines over time: people with a job, pay of each profession, prices, and what each kind of family can buy. This answers the owner's request
+**Trends, the main screen.** The title **is** the finding, in plain words (REQ-132). Below it stands the user's guess. Then come the two sheets, with what each kind of family can buy and the adults who have a job; one button shows pay and prices instead. This answers the owner's request
 (question 6 of the interview): the trend of the economy is visible, and for each group separately.
 
-![Trends: the finding, the switch between the two sets, four charts and the time slider](images/screen-3-trends.png)
+![Trends: the finding, the guess, two sheets, the years, and both sheets in a table](images/screen-3-trends.png)
 
-- The four are the default. Any measure of REQ-79 to 84 can replace one of them, and any chart can be split by profession, kind of family, age or wealth.
-- The verdict of REQ-86 is one line for each test: what people are short of, jobs, what the poorest can buy. *The drawing shows who is hurt first, jobs and needs; the poorest fifth was not calculated for it.*
-- If the chosen set failed the history test at the speed of the change (REQ-131), the chart of jobs says so.
+- **Beside each average stands how many are on the other side of it.** In year 5, families with both in A can buy 5% more on average on sheet 1, and 15 of 100 of them can buy clearly less. Without the second number the first one misleads.
+- A group is made of the families as they were when the change began. Some leave A later, and the screen says so.
+- Any measure of REQ-79 to 84 can take the place of a chart, and any chart can be split by profession, kind of family, age, wealth, or **by what the family owns**: a part of the saved work becomes profit, and the screen must be able to show who receives it. *Not drawn yet.*
+- The verdict of REQ-86 is one line for each test: what people are short of, jobs, what the poorest can buy. *Only jobs are drawn so far.*
+- If a sheet failed the history test at the speed of the change (REQ-131), the chart of jobs says so.
 
 **Why did this happen?** The chain of causes, in the order in which it happened: one sentence and one small line for each link. The order comes from when each measure left its "no change" line. **An order in time does not prove a cause.** So each link can be
 switched off, and the run repeated without it.
 
 ![Six links from less work in A to cheaper goods for all](images/screen-3-why.png)
 
-**People.** One mark is one family, so one sees both levels of the model at once: each family, and what they add up to. The families stand in groups by the professions in the home. Beside it stands the simple guess (REQ-133).
+**People.** One mark is one family, so one sees both levels of the model at once: each family, and what they add up to. The families stand in groups by the professions in the home, on both sheets. Beside it stands the simple guess (REQ-133).
 
-![500 families as marks in three groups, year 3](images/screen-4-people.png)
+![500 families as marks in three groups, year 5, on two sheets](images/screen-4-people.png)
 
 **One family.** Income against needs, month by month; below, what each adult was doing; below that, the events in words. An average has become a story. It is one family from one run, and the screen says so.
 
 ![One family over ten years: both lose their jobs, savings carry them, one moves to the other profession](images/screen-4-family.png)
 
-**Compare.** A row for each measure, a column for each option, both sets one under the other. No option is marked as the best: the tool shows who gains and what it costs, and the user decides.
-
-![Doing nothing, reskilling, and the same money to people](images/screen-5-compare.png)
-
-**How sure.** Each guess is moved alone from its low to its high value. A long line is a guess that matters. The blue area is where the test passes, so a line that enters it is a guess that can change the answer. This tells the user **which fact to look for
+**How sure.** Each guess is moved alone from its low to its high value. A long line is a guess that matters. The lilac area is where the test passes, so a line that enters it is a guess that can change the answer. This tells the user **which fact to look for
 in the real world**. Guesses moved together can turn the answer earlier, and the screen says that too.
 
-![Which guess moves the number of jobs in year 10](images/screen-6-how-sure.png)
+![Which guess moves the number of jobs in year 10](images/screen-5-how-sure.png)
+
+**Compare.** A row for each measure, a column for each option, both sheets one under the other. No option is marked as the best: the tool shows who gains and what it costs, and the user decides.
+
+![Doing nothing, reskilling, and the same money to people](images/screen-6-compare.png)
 
 **One click away from Trends, not drawn yet:** moves between professions (who left, where they arrived, who got stuck), and a map of where the money goes between families, firms, bank and government in a chosen month. They answer "why", so they belong to that screen.
 
@@ -734,11 +744,13 @@ results in one small page inside it that receives all months at once. This is op
 | REQ-109 | The crowd view shows every household in any month, and a click opens its story |
 | REQ-135 | One window with a home and six steps. New parts of the model do not add steps |
 | REQ-136 | One time slider for all result screens, which keeps its position between them and can play by itself |
-| REQ-137 | The switch between the two sets of choices is on every result screen, with one line for each test that says whether the sets agree |
+| REQ-137 | The result screens show both sets of choices, as two sheets. Two screens follow one story, *Why* and *One family*: they name their sheet, and one button shows the same on the other *(the button is not drawn yet)*. No set can be seen, saved or shared as if it were the only one. Where they disagree, the screen says so |
 | REQ-138 | The title of Trends is the finding and the guess on which it turns. It is put together from fixed sentences and the tests, not written freely, so the same results always give the same title |
 | REQ-139 | Each link in the chain of causes names the measure, the month in which it left the "no change" line, and the run without that link, if it was made. Until then it says "came after", not "because of" |
 | REQ-140 | Numbers on different screens that have the same name come from the same runs. If they come from another experiment or another number of runs, the screen says so |
-| REQ-141 | What the user expected is saved with the experiment and shown beside the finding |
+| REQ-141 | Before the answer the user is asked for a guess, by choosing from fixed answers. He may skip it. The guess is saved with the experiment and shown beside the finding |
+| REQ-154 | Beside each average of a group stands the number of its families that are clearly on the other side: by more than 5%, each family compared with itself in the run with no change |
+| REQ-155 | Until real data is loaded, ready economies use neutral names for professions and products. An example with real names carries "invented" in its title *(proposed; the owner decides)* |
 | REQ-142 | A group keeps its color and its kind of line on all screens, in all saved pictures |
 | REQ-143 | Dials, tables and files edit the same description. A dial shows in words what its value means, and "set by hand" when a table no longer agrees with it |
 | REQ-144 | Any number is entered in one box with four forms: one value, a guess, a trend, a table over time. It keeps its source |
@@ -747,11 +759,16 @@ results in one small page inside it that receives all months at once. This is op
 
 ### 1.13a Look and feel
 
-**Status: proposed on 2027-01-02. The style is an open question (Q29).** Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
+**Status: the style is decided by the owner on 2027-01-02: style 15, *two sheets*.** The details below are proposed, and the owner reviews them on the screens. Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
+How it was chosen, and the 22 styles that were drawn: [reviews](reviews.md#the-screens-and-the-look-five-designers).
 
-#### The character
+#### The idea
 
-The owner wants a look that is **more than the standard, and stands out**. Most tools of this kind are a white page with sliders on one side and lines on the other. That is clear, and nobody remembers it. What is special here is that **behind each number there are families**, so the look should make people think of people.
+**The same change is calculated under two sets of rules (REQ-130). Each set is a sheet of paper, with the same charts in the same places. One sheet lies on the other, and the user rolls the upper one back with his hand. Where the lines under it go elsewhere, nobody knows the answer.**
+
+![Trends: the light sheet is rolled back over the dark one](images/screen-3-trends.png)
+
+Why this fits the tool: its most important message is also the hardest one, "this we do not know, and here is why". In this style it is not small print but the thing one does with the hand.
 
 | It is | It is not |
 |---|---|
@@ -760,110 +777,69 @@ The owner wants a look that is **more than the standard, and stands out**. Most 
 | Calm: one thing moves at a time | A control room full of blinking lights |
 | Honest about what is not known | Mysterious |
 
-#### What stays the same in every style
-
-A style may change colors, letters, pictures and movement. It may not change this:
+#### The language
 
 ![Lines, marks, tags and words that mean one thing everywhere](images/screen-language.png)
 
 | Thing | Always looks like |
 |---|---|
-| A group | One color **and** one kind of line, on all screens: A orange and solid, B blue and dashed, families with both green and dotted. Many groups: the user picks up to four, and the others are gray |
-| The whole economy, and products | Dark and solid |
-| No change | Thin, dashed, gray |
+| **Sheet 1,** spending lags | Light paper, dark ink. It lies on top |
+| **Sheet 2,** spending keeps up | Dark paper, light ink. It lies below |
+| **Between them,** undetermined | Stripes |
+| **What can be changed** | Yellow: a number, the year, the edge of the sheet. Nothing else is yellow, and a result never is |
+| A group | One color **and** one kind of line: A orange and solid, B blue and dashed, families with both green and dotted. On the dark sheet the same colors, lighter. Many groups: up to four have a color, the others are gray. The tool first picks those that moved most, and says how many are gray |
+| The whole economy, and products | The ink of the sheet, solid |
+| No change | Thin and dashed |
 | The range over many runs | A shade around the line: 8 of 10 runs fall inside |
 | The state of a family | The shape: a dot, a half-filled circle, a square. The worst state wins |
 | Where a number comes from | A tag: *data*, *guess*, *choice* |
 
-- **Words that mean one thing.** *Holds:* the same in both sets, and in at least 80% of the settings. *Undetermined:* it depends on a choice, and the screen says on which.
-- **What we do not do:** two scales in one chart; green for good and red for bad, because what is good for one family is bad for another; a number without "no change" beside it; more than four charts before somebody asks.
+- **One name for one thing.** What the model calls the two sets of choices is called *sheet 1* and *sheet 2* on every screen, and nothing else.
+- **Words that mean one thing.** *Holds:* the same on both sheets, and in at least 80% of the settings. *Undetermined:* it depends on a choice, and the screen says on which. *Gains least* is for an average; *loses* and *is hurt* only for families that were counted.
+- **What we do not do:** two scales in one chart; green for good and red for bad, because what is good for one family is bad for another; a number without "no change" beside it; more than four charts before somebody asks; pictures of weather, because weather means a forecast.
 - **Nothing is told by color alone.** Everything works with the keyboard, and each chart has a table behind it that can be saved.
 - **Economic terms are explained** where they appear, in one sentence.
 
-**Rules for a style that uses a picture from life** (a town, water, a garden):
+#### The sheet
 
-1. **The picture says what the numbers say.** The size of a thing grows evenly with its number, and the scale is written. If the picture suggests something the model does not have, it is not used. For example no weather, because weather means a forecast.
-2. **The exact number is one tap away,** and the plain lines over time are always reachable.
-3. **"No change" and "undetermined" have a form in it.** A style that has no honest way to show them is rejected, however beautiful.
-4. **It holds with more than two professions and three kinds of family.** What happens with ten groups is drawn before a style is chosen.
-5. **It works without color and without movement.** With "less motion" switched on, the picture jumps to its end.
+- It is rolled by pulling its edge, or with a slider below the picture, which also works with the keyboard.
+- **The roll is not time.** The years run along the bottom and have their own slider. That somebody takes sheet 2 for "later" is the largest danger of this style, and it is asked in the test in 1.13.
+- The gap between the two sheets in the chosen year is always visible, as a striped bar, wherever the roll stands. The table below shows both sheets in full. So the roll never hides a number.
+- On *Compare* the sheets lie one under the other, because there the eye must go along the rows.
+- A saved picture shows both sheets (REQ-147).
+- More than two sets: one chooses which two lie on each other.
 
-#### The collection
-
-One screen, the same run, at year 5, in 12 styles: [12 looks for one screen](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private to the owner). The first one works; the others are pictures.
-
-![Twelve styles of the same screen](images/looks-1-12.jpg)
-
-*Left to right, top to bottom: 1 to 12.*
-
-| # | Style | What it shows best | Weak at |
-|---|---|---|---|
-| 1 | The living sentence | The finding, for everybody | Many measures at once |
-| 2 | The water machine | That things hang together. After the real machine of 1949 | Water suggests that one's gain is another's loss, which is not always so |
-| 3 | The town at night | That these are families, and where trouble is | Exact trends |
-| 4 | The stone in the pond | That a change spreads, and then settles | Reading a value |
-| 5 | Picture statistics | How many people moved, in whole people | Small changes: one figure is ten people |
-| 6 | The instrument | Setting things, and trying again | Takes much room; a needle has no history |
-| 7 | The trail map | Three groups that part and meet again | The hills around it mean nothing |
-| 8 | The metro map | What led to what | Sizes. And it is drawn by hand for one story, so a program must learn to lay it out |
-| 9 | Cut paper | Mood, for an opening page | Layers that cover each other are hard to compare |
-| 10 | The garden | Growth of each group, year by year | Flowers are a light tone for a hard subject |
-| 11 | The waveform viewer | Exact comparison of many measures; "undetermined" as an X | Strangers to electronics |
-| 12 | The board game | That one has a move to make | Feels like play with people's lives |
-
-#### The proposal: a mix, each style where it is strongest
-
-| Where | Style | Why |
-|---|---|---|
-| The frame, Home and People | **The town at night** | It is about people, and it is remembered |
-| The finding, at the top of each result | **The living sentence** | It is the answer, and it can be touched |
-| Trends | Plain lines on the night ground, over the town | The owner asked to see the trend of each group |
-| Why did this happen? | **The metro map** | It is the only one that shows order |
-| For the builder | **The waveform viewer**, as another view of Trends | All measures, exactly |
-
-*This was Claude's first proposal.* The risks: four styles can look like four tools, so letters, colors of groups and the way things move are shared by all; and a dark screen is hard to read in a bright room and in print, so there is also a light version, *the town by day*.
-
-**Five designers read this and do not agree with it** ([reviews](reviews.md#the-screens-and-the-look-five-designers)): four styles are four tools to learn. They keep the sentence, drop the metro map, and want one identity. They added ten designs, 13 to 22:
-
-![Ten new styles of the same screen](images/looks-13-22.jpg)
-
-**Claude's new proposal, after their reviews. Not decided:**
-
-| Where | Style | Why |
-|---|---|---|
-| The identity of the whole tool, and People | **21, the quilt** | A family is a patch of two adults, which is what the model is made of. Trouble is the brightest mark and not the darkest. It was drawn with ten professions |
-| Trends | **15, the two sheets,** in the same cloth | The only one in which "we do not know" is something one does with the hand |
-| On top of every result | 1, the living sentence | All five agree |
-| Why | The plain list that exists | It does not claim causes |
-
-#### Details of the first proposal
+#### Details
 
 | | Value | Note |
 |---|---|---|
-| Ground | `#0E1338` to `#3A2F6B`; by day `#F4F6F8` | |
-| Text | `#FFFFFF` and `#D8DAF7` | Contrast 8.5 or more everywhere on the night ground (calculated) |
-| Both in A / A and B / both in B | `#F49A66` solid / `#67CDB8` dotted / `#8AB1F7` dashed; by day `#C2500A`, `#0B7A6B`, `#1F5FBF` | Contrast 5.4 or more on the night ground |
-| A lit window | `#FFD466` | Yellow is used for nothing else |
-| Letters | Nunito for everything; numbers in columns have equal width | One family, so the styles feel like one tool. Free. **It has no Hebrew letters** (found by a designer); Assistant, Rubik or Heebo have |
-| Sizes | Finding 34 to 54, titles 20, text 16, never below 14 | |
-| Movement | The years pull the picture, and the picture answers within a tenth of a second. Lights fade in half a second. Nothing moves when nobody touched it | |
-| Sound | None | |
+| Light sheet, dark sheet | `#FBF5E9`, `#3B1644` | Contrast of the ink: 15.8 and 15.2 |
+| Ink, quiet text | `#2A1230`, `#5A4655`; on dark `#FFFFFF`, `#EBDCF0` | |
+| Groups on light | `#B34700`, `#0B6F62`, `#1F55B5` | Contrast 5.1 or more |
+| Groups on dark | `#FFA877`, `#74DBC6`, `#9CC0FF` | Contrast 8.0 or more |
+| Can be changed | `#FFD447`, in fields `#FFE58A` | Contrast of the ink 12 or more |
+| Letters | Titles Bitter, everything else Source Sans 3 | Free. Hebrew needs another pair *(whether these two have Hebrew letters was not checked)* |
+| Sizes | Finding 31, titles 19, text 16, small labels 13 or more | |
+| Movement | The sheet follows the finger. Nothing moves when nobody touched it, except *Play* | |
 
-#### How the style is chosen
+**Known weak points**
 
-1. The owner looks at the collection, and designers from outside criticize it and add to it (*in work*).
-2. Two or three candidates are drawn on three screens: Trends, People and Change, and once with ten groups.
-3. Each candidate passes the five rules above, and the first three tasks of the test in 1.13 with a few people.
-4. The owner decides.
+| What | What is done |
+|---|---|
+| In gray, orange and blue are nearly the same (contrast 1.3 and 1.0) | The kind of line carries the difference. Where there is no line, as in the crowd, the name of the group stands above it |
+| Ten professions are not drawn yet | To be drawn before the screen is built |
+| A version for right to left is not drawn yet | The same |
+| Dark and light are taken by the two sheets, so there is no "dark mode" | Accepted |
 
 | ID | Requirement |
 |---|---|
-| REQ-147 | A finding is saved or shared only as one page together with the change, the set of choices, on what it turns, and the words "invented economy, not a forecast" while that is so |
-| REQ-148 | Every state of the table in 1.13 (first visit, nothing run, running, edited, not stable, sets disagree, wrong file, failed check) has its own screen |
-| REQ-149 | Before the screen is called finished, five people who have not seen it do the tasks of 1.13, and the result is written down, also when it fails |
+| REQ-147 | A finding is saved or shared only as one page together with the change, both sheets, on what it turns, and the words "invented economy, not a forecast" while that is so |
+| REQ-148 | Every state of the table in 1.13 (first visit, nothing run, running, edited, not stable, sheets disagree, wrong file, failed check) has its own screen |
+| REQ-149 | Before the screen is called finished, five people who have not seen it do the tasks of 1.13, and the result is written down, also when it fails. One of them has lost a job, if possible |
 | REQ-150 | The style is separate from what is shown: colors, letters and the drawing of marks are in one place, and changing them changes no number, word or order |
-| REQ-151 | Each picture from life has a written scale, a form for "no change" and for "undetermined", and a way to the exact numbers in one step |
-| REQ-152 | The screen works with the keyboard, in gray, with "less motion", and in a dark and a light version |
+| REQ-151 | "No change", "undetermined" and the exact numbers are on the screen wherever the roll stands |
+| REQ-152 | The screen works with the keyboard, in gray, on a phone, and with "less motion" |
+| REQ-153 | Yellow means "you can change this", on all screens, and is used for nothing else |
 
 ### 1.14 Settings
 
@@ -971,9 +947,8 @@ table) are in its own file and are not listed here.
 
 | # | Question | Where |
 |---|---|---|
-| Q6 | The screen chapter, as proposed on 2027-01-02: how the tool is organized, and how the trend of each group is shown. The owner reviews it first, then reviewers from outside | 1.13 |
-| Q29 | The style of the screens: which of the looks, or which mix. The organization and the rules stay | 1.13a |
-| Q30 | The changes to 1.13 that the designers ask for: show who loses beside each average, draw both sets of choices together, How sure before Compare, a guess by choosing, questions of ordinary people on Home, one name for the sets ([reviews](reviews.md#the-screens-and-the-look-five-designers)) | 1.13 |
+| Q6 | The screens in the chosen style, and the two chapters as they stand now. The owner looks at them first, then reviewers from outside | 1.13, 1.13a |
+| Q31 | May an example use real names ("Programmers", "Teachers") before there is real data? A designer warns that it then reads as a forecast | 1.13, REQ-155 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -1019,6 +994,8 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | **The style of the tool is number 15, two sheets** | Owner |
+| 2027-01-02 | The designers' points went into 1.13: who loses beside each average, both sets always together, How sure before Compare, a guess by choosing, questions of ordinary people on Home, one name for the two sets. Claude announced this before the choice; the owner sees it on the screens | Claude, for the owner's review |
 | 2027-01-02 | Five designers reviewed the screens and the 12 styles and added ten. Their points are recorded, clear faults are corrected, and the rest waits for the owner (Q29, Q30) | Owner asked for the review |
 | 2027-01-02 | *Proposed, not decided:* the chapter about the user experience is completed (for whom, the path, the first ten minutes, all states, how it is tested), and look and feel has its own chapter, 1.13a, with the 12 styles and a proposed mix | Owner asked for both chapters, and for five designers to criticize them and add two designs each |
 | 2027-01-02 | The style of the screens is open again: the owner wants a look that stands out. 12 styles are drawn for one screen, and he chooses before the external review | Owner |

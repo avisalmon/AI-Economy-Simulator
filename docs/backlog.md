@@ -19,6 +19,8 @@
 | The core: last small review, and its corrections | DONE |
 | **The model definition of the core, approved by the owner (2027-01-02)** | DONE |
 | Data model, approved by the owner | DONE |
+| New products that need updated skills (REQ-114): rules written, tried in the test model | TODO |
+| Policies compared with doing nothing (REQ-115 to 117): first try with reskilling done, not reviewed | WIP |
 | Full spec, the rest: screen, technology, and the parts that are off in the core; draft | WIP |
 | Epics and first sprint planned, approved | TODO |
 

@@ -76,9 +76,11 @@ What this means for the rest of the spec *(Claude's reading)*:
 
 - The model still knows nothing about AI. A question about AI is translated into a change, for example "this product needs 40% less work of profession A, over 5 years", and the translation is shown with the answer.
 - The answer is never only yes or no. It has the form "**in this economy, yes if ..., no if ...**", or "undetermined", and says who is hurt and in what order.
+- It also helps to **choose a policy**: for example, if we invest in reskilling, what changes compared with doing nothing (REQ-115)? This is the second purpose, set by the owner.
+- The user can assume that **new products** appear which need updated skills (REQ-114).
 - The way the economy adapts is shown month by month, not only the end.
 - Somebody who knows no economics must be able to start from a ready example, and must not be able to mistake a scenario for a forecast.
-- **Limit of the core:** it cannot answer "will AI cause unemployment?", because the direction is built in (REQ-112). That question needs future professions and REQ-49.
+- **Limit of the core:** it cannot answer "will AI cause unemployment?", because the direction is built in (REQ-112). That question needs new products and professions (REQ-114) and REQ-49.
 
 ### How good is good enough
 
@@ -256,6 +258,10 @@ Answers marked *(intent document)* come from the PDF and were not yet confirmed 
 | REQ-61 | A change can touch only a cause. Trying to change a result, such as unemployment, is refused |
 | REQ-62 | Several changes can run together |
 | REQ-63 | A future profession can be in the economy from the beginning with no demand, and become needed through a change |
+| REQ-114 | **New products that need updated skills** (owner's requirement). A change can contain a new product, as an **assumption of the user**: when it appears, how many units people will want, its necessity, the work, materials and machines for one unit, and the professions it needs. Such a profession is either new, or an existing one with **updated skills**: the same skills at other levels, or with a skill that nobody has yet. Who already has most of them needs little training (REQ-34). Until enough people have learned, the product is made only as far as people allow. The screen always shows the same change **without** the new product beside it, because whether new products come is a guess and not a result *(details proposed by Claude)* |
+| REQ-115 | **Comparing policies** (owner's requirement): a policy is an action of the government or of others that the user adds to a change. The same change is run, with the same luck, (a) without any action, (b) with the policy, (c) with other policies. Shown for each: the three tests of REQ-86, who gains and who loses against doing nothing, **what it costs** and who pays through taxes, and after how long it helps. A policy is never free: its money goes to somebody and comes from somebody |
+| REQ-116 | First policy: **investing in reskilling.** The user sets how much shorter training becomes, how many more succeed, after how many months without work it is offered, what one month of training costs, and who pays. How effective training is **is a guess of the user**, so the result is shown for several values. Next policies: a higher or longer benefit, support for the poorest, a tax cut, public jobs |
+| REQ-117 | A policy is always compared also with **giving people the same money** directly. Otherwise every policy looks good against doing nothing *(proposed)* |
 
 ### 1.7b Months, shortage, homes and shares
 
@@ -389,6 +395,8 @@ Then the rest is switched on, one at a time, in this order (**decided**):
 5. Firms that use more people when pay falls (REQ-49)
 6. Homes, rent, loans of households and trade in homes, and then trade in shares
 7. The outside world, the central bank's rule, and compulsory service
+
+**Proposed change of this order, after the owner set the main goal (not decided):** first policies (REQ-115 to 117), which can already run on the core; then new products and professions (REQ-114); then REQ-49; and only then passing of time and the rest.
 
 **The biggest compromise:** in the core nobody enters work and nobody retires, and over 10 years that matters. So results of the core about "who is hurt" say nothing about the young or about people near retirement, and passing of time is the first part to be added.
 
@@ -693,6 +701,8 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | The user can assume new products that need updated skills (REQ-114) | Owner |
+| 2027-01-02 | The tool helps to decide on a policy, for example investing in reskilling compared with doing nothing (REQ-115, 116) | Owner. It fits the earlier decision: the government does nothing by itself, and help is a separate experiment |
 | 2027-01-02 | Anyone can use it. The main goal: answer "will AI do ...?", and show by simulation how the economy adapts | Owner |
 | 2027-01-02 | **The model definition of the core is approved** | Owner, after the final check by three reviewers. It does not start the backlog or any code |
 | 2027-01-02 | In the core the bank does not lend to households | Owner agreed with Claude's suggestion |

@@ -188,6 +188,23 @@ In hardship = misses more than 5% of its needs, for lack of money or of goods (t
 - **After a quarter of the machines is destroyed,** the three groups are hurt about equally; their order is luck.
 - **Unemployment after a technology change** is higher after 10 years in every version. That is built in (REQ-112), and is not a conclusion.
 
+### A first policy: investing in reskilling
+
+Not reviewed. X needs 40% less work of A over 5 years, and moving is hard: three quarters of a skill are missing. 30 runs each. *Reskilling* = from the beginning of the change, training takes half the time, nobody fails, and it is offered after 3 months without work instead of 6. It costs 6 a month for each person in training, paid by the government. All three effects and the cost are guesses.
+
+| Compared with no change, points or % | Do nothing | Reskilling | Higher benefit (70% of the wage instead of 50%) |
+|---|---|---|---|
+| Adults with a job, year 3 | −4.4 | −3.2 | −3.8 |
+| Adults with a job, year 10 | −6.3 | −5.3 | −5.7 |
+| Can buy, year 10: A+A / A+B / B+B | +6 / +12 / +17% | **+11** / +13 / **+15%** | +7 / +12 / +18% |
+| Poor families in hardship, average of 10 years | 0 | −2 | **−10** |
+| Spent on training, 10 years | 0 | 12,400 | 0 |
+| Spent on benefits and support, more than without the change | 30,400 | 22,900 | 60,800 |
+
+- **Reskilling shares the jobs more equally, but creates few.** Those who were hit gain, and the others gain less, because more people look for work in B. In the core the number of jobs hardly grows, whatever people learn. New products may change that (REQ-114), and that was not tested.
+- Reskilling pays back about 60% of its cost through lower benefits, in this example.
+- The higher benefit helps the poorest much more, and costs much more.
+
 **Why the bank does not lend to households in the core.** We tried it: poor families lived on loans for years, and after a quarter of the machines was destroyed their hardship appeared mostly in year 10, when incomes were almost normal again.
 
 **Not tried:** the version "without luck" of REQ-13.

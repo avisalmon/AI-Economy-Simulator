@@ -28,7 +28,7 @@
 | All screens drawn in the chosen style; the sheet really rolls | DONE, the owner reviews it |
 | Ten professions and right to left, drawn in this style | TODO, before the screen is built |
 | The screen chapter: external review of experience and graphics, six reviewers ([reviews](reviews.md)) | DONE |
-| The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed; the owner confirms the roll (Q32) |
+| The corrections after it: upward roll, one sheet at a time on People, page to save, words on Compare | DONE, not reviewed again; the owner confirmed the upward roll |
 | People and How sure on a phone; sheet 2 on Why and One family; chance on Compare, and the debt there | TODO |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |
 | Later: one independent rebuild of the first version, because its last corrections were not reviewed | TODO |

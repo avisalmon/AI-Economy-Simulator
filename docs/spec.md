@@ -504,7 +504,7 @@ Speed comes second to clarity; if a run is too slow, we measure first and then s
 
 ### 1.13 User experience
 
-**Status: proposed on 2027-01-02. The owner saw it, and six reviewers from outside read it ([reviews](reviews.md#the-screens-in-the-chosen-style-six-outside-reviewers)). The corrections after them wait for the owner.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
+**Status: proposed on 2027-01-02. The owner saw it, and six reviewers from outside read it ([reviews](reviews.md#the-screens-in-the-chosen-style-six-outside-reviewers)). The owner confirmed the largest correction, the upward roll; the corrected screens were not reviewed again.** Two things were decided earlier: the engine is a pure Python library with a terminal command,
 and a thin screen sits on top of it, built with **Streamlit** (Python, opens in the browser on the user's own computer).
 
 All screens can be seen in one place, and some of them react: [the whole tool on screens](https://claude.ai/artifact/JBWsgcLbimFFGNKDu2wa2T) (private to the owner until he shares it). The pictures below are the same screens.
@@ -762,7 +762,7 @@ results in one small page inside it that receives all months at once. This is op
 
 ### 1.13a Look and feel
 
-**Status: the style is decided by the owner on 2027-01-02: style 15, *two sheets*.** The details below were corrected after six outside reviewers, and the owner has not confirmed that the sheet now rolls upward (Q32). Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
+**Status: the style is decided by the owner on 2027-01-02: style 15, *two sheets*.** The details below were corrected after six outside reviewers. The owner confirmed that the sheet rolls upward. Chapter 1.13 says how the tool is organized and how it behaves. This one says what it looks like and what it feels like to hold.
 How it was chosen, and the 22 styles that were drawn: [reviews](reviews.md#the-screens-and-the-look-five-designers).
 
 #### The idea
@@ -959,7 +959,6 @@ table) are in its own file and are not listed here.
 
 | # | Question | Where |
 |---|---|---|
-| Q32 | The sheet rolls upward instead of sideways, as two of the six reviewers asked and the finding of all six requires. Does the owner agree? | 1.13a |
 | Q31 | May an example use real names ("Programmers", "Teachers") before there is real data? A designer warns that it then reads as a forecast | 1.13, REQ-155 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
@@ -1006,7 +1005,8 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
-| 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude, for the owner (Q32) |
+| 2027-01-02 | Six outside reviewers judged the screens, experience and graphics alike. The sheet rolls upward, People shows one sheet at a time, the dark purple means only sheet 2, both sheets are marked on How sure, and there is a page to save (REQ-156 to 158) | Claude |
+| 2027-01-02 | **The sheet rolls upward** | Owner |
 | 2027-01-02 | **The style of the tool is number 15, two sheets** | Owner |
 | 2027-01-02 | The designers' points went into 1.13: who loses beside each average, both sets always together, How sure before Compare, a guess by choosing, questions of ordinary people on Home, one name for the two sets. Claude announced this before the choice; the owner sees it on the screens | Claude, for the owner's review |
 | 2027-01-02 | Five designers reviewed the screens and the 12 styles and added ten. Their points are recorded, clear faults are corrected, and the rest waits for the owner (Q29, Q30) | Owner asked for the review |

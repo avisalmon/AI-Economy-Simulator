@@ -22,7 +22,8 @@
 | The screen chapter: screens for entering data (dials, tables, one box for every number, files) | DONE as a proposal, waiting for the owner's review |
 | The screen chapter: forms of the later parts (trade, groups, public services, library) and of a policy | TODO |
 | UX chapter completed (1.13), and a chapter for look and feel (1.13a) | DONE as a proposal |
-| Five designers criticize the designs and add two each | WIP |
+| Five designers criticize the designs and add two each ([reviews](reviews.md)) | DONE |
+| Put the designers' points about 1.13 into the chapter (Q30) | TODO, after the owner agrees |
 | The owner chooses the style, from the [looks](https://claude.ai/artifact/ToNEYpDsFVtchW8sogPrzi) (private) | TODO |
 | The screen chapter: external review, after the owner's | TODO |
 | Try the time slider in Streamlit (Q28) | TODO, not before code is allowed |

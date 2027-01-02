@@ -229,3 +229,98 @@ Adopted by the owner on the same day. All rules were written into the spec, the 
 | When people are replaced, poor families disappeared slowly. Solved | REQ-129 |
 
 Not followed: removing the library (the owner asked for it), and leaving the exchange rate out (seven of ten would keep it).
+
+## The screens and the look: five designers
+
+2027-01-02, asked for by the owner. Five agents, each a designer with another specialty, who did not see each other's work: information design, user experience, graphic design, museum exhibits and serious games, product design with accessibility. Each read chapters 1.13 and 1.13a, looked at all screens and the 12 styles, and drew two new ones. **They are not real people, and nobody outside has tried the screens.**
+
+### Where all five agree
+
+| What they said | Status |
+|---|---|
+| **The average hides the people who are hurt.** Trends says that families with both in A "gain least", +5% in year 5. In one run, in the same year, 45 of these 165 families have somebody out of work or are short of needs; at the start 15 | New numbers below; proposed for 1.13 |
+| **"Undetermined" is small print,** and one set of choices is already switched on. People believe the picture, not the note. Draw both sets together | Proposed for 1.13 |
+| **The mix has too many styles.** One identity for the whole tool | Proposed for 1.13a |
+| The living sentence stays, on every screen. The metro map goes: it claims causes that were not tested, and its heights mean nothing. The plain list of "why" is better. The waveform viewer is only for the builder | Proposed for 1.13a |
+| The town at night is not the frame. Trouble is dark on dark. Four would keep it for People, repaired | Proposed for 1.13a |
+| Best: living sentence, picture statistics, town (for its idea). Worst: cut paper; for four of them also the pond | |
+
+### Scores of the 12 styles
+
+Average of the five, 0 to 10.
+
+| Style | At a glance | True | Remembered | All |
+|---|---|---|---|---|
+| 1 Living sentence | 9.2 | 7.4 | 7.4 | **8.0** |
+| 5 Picture statistics | 9.0 | 7.6 | 6.8 | **7.8** |
+| 3 Town at night | 7.6 | 5.2 | 8.6 | **7.1** |
+| 6 Instrument | 5.2 | 7.0 | 6.4 | 6.2 |
+| 7 Trail map | 6.6 | 6.0 | 5.6 | 6.1 |
+| 10 Garden | 6.6 | 5.2 | 6.6 | 6.1 |
+| 8 Metro map | 6.6 | 4.0 | 7.2 | 5.9 |
+| 11 Waveform viewer | 3.4 | 7.4 | 6.0 | 5.6 |
+| 12 Board game | 5.4 | 4.8 | 6.4 | 5.5 |
+| 2 Water machine | 5.4 | 3.0 | 6.8 | 5.1 |
+| 4 Stone in the pond | 2.8 | 3.2 | 6.6 | 4.2 |
+| 9 Cut paper | 4.0 | 2.0 | 6.0 | 4.0 |
+
+### The ten new designs
+
+![Ten new styles of the same screen](images/looks-13-22.jpg)
+
+*Left to right, top to bottom: 13 to 22. Each row is one designer.*
+
+| # | Design | Idea | The designer says it is weak at |
+|---|---|---|---|
+| 13 | Turned by two hands | Each group is a clay body that grows with the years. Each half is shaped by one set, so a lopsided body means they disagree | Time goes upwards; no range over the runs |
+| 14 | One cloth, a hundred threads | A thread is one adult of 100; loose means no job. A colored thread is 1% more to buy | Small changes; more than four groups |
+| 15 | **Two sheets** | Each set is a sheet of paper. One rolls the upper back, and the gap between the lines is "undetermined" | Hides half of each sheet; may be read as before and after |
+| 16 | A fan of years | Each year is a card. The thumb opens one; year 10 is torn in two | Comparing far years; ten professions |
+| 17 | Tall letters | AA, AB, BB are as tall as what these families can buy. JOB hangs under the line | Loud; small values |
+| 18 | The tiled wall | A family is a tile. Where somebody is out of work it turns, and the pattern breaks | Ten professions; can shimmer |
+| 19 | The tilted rods | Each year is a hanging rod; an unequal year tilts | Shows one pair of professions at a time |
+| 20 | The cloth | The workers are threads. The loss of work is seen moving from A to B | Much to read; what families can buy is small |
+| 21 | **The quilt** | A patch is one family, with half a patch for each adult. The cloth is the profession, trouble is the brightest mark. Drawn also with ten professions | Exact trends; busy |
+| 22 | The long receipt | What a family can buy is the length of its receipt, from a true zero | About buying, not about people |
+
+Three of the five came to cloth or sewing without knowing of each other.
+
+### What only one or two said, and is worth keeping
+
+| Point | Who | Status |
+|---|---|---|
+| The steps are 5 Compare, 6 How sure, but the chapter wants doubt before choice. Swap them | Information | Right. Proposed |
+| Both in A is a group fixed when the change begins, and some leave A. Say so. Do they catch up only because they left? | Information, museum | Calculated below: no |
+| The guess should be a choice, not free text; otherwise it cannot stand beside the finding | UX, museum | Proposed |
+| Home needs the questions of ordinary people, and a finished experiment should open at Trends, in the year that the title speaks of | UX | Proposed |
+| One color means "you can move this" and nothing else | UX | Proposed |
+| The set of choices has four names: save, spending, sets, rules | UX | Right. One name is needed |
+| Somebody who lost his job will open this. Say on Home: "This cannot tell you about your own job" | UX, accessibility | Proposed |
+| Real names such as "Programmers" turn an invented economy into a forecast. Neutral names until there is real data | Accessibility | For the owner: the example with real names was his wish |
+| A cropped picture loses "invented economy". Put it into the finding | Graphic | Proposed |
+| Nothing shows who receives the profit: the margin goes from 12% to 28% | Museum | Proposed: families by what they own |
+| Ten professions make 55 kinds of family | Accessibility | Show both in it, one in it, none in it: always three |
+| In gray, the night colors of A and B are the same (contrast 1.01). Nunito has no Hebrew letters | Accessibility | Right; the note in 1.13a is corrected |
+| Try one ugly page inside Streamlit before choosing a style | Accessibility | Agrees with Q28 |
+
+### New numbers they asked for
+
+Calculated with the throwaway program: X needs 40% less work of A over 5 years, people replaced, 16 runs in each set. Each family is compared with itself in the run without the change. **Less / more** = by over 5%. Not reviewed.
+
+| | Year | Both in A: less / more | A and B: less / more | Both in B: less / more |
+|---|---|---|---|---|
+| Spending lags | 3 | **19%** / 24% | 7% / 82% | 2% / 96% |
+| | 5 | **15%** / 57% | 6% / 87% | 1% / 96% |
+| | 10 | 3% / 92% | 4% / 92% | 3% / 92% |
+| Spending keeps up | 3 | **9%** / 31% | 2% / 93% | 1% / 99% |
+| | 5 | **8%** / 59% | 1% / 97% | 0% / 100% |
+| | 10 | 0% / 99% | 0% / 99% | 0% / 99% |
+
+- So there are losers, and the average does hide them: in year 3 about one in five families with both in A can buy clearly less. By year 10 hardly any.
+- **They do not catch up only because they left A.** In *spending lags*, 46% of these families have by year 10 somebody who is no longer in A (moved, or replaced by a young person who chose B). Those who stayed gained more: +20% against +14%. In year 5 it is the other way round: +4% against +9%.
+
+### Faults that were corrected at once
+
+- World showed 188, 124 and 188 families and People 165, 169 and 166, without a word. The first is the start, the second the month in which the change begins. World now says both.
+- "Why" said that the price falls by 19% in year 5. It is 19.65%, so 20% everywhere. It also said "most families can buy more", which was not known then; it now says "on average".
+- In the waveform viewer a signal fell back to 0 after year 5, as if the change had ended.

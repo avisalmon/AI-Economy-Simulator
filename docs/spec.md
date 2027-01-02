@@ -821,9 +821,22 @@ One screen, the same run, at year 5, in 12 styles: [12 looks for one screen](htt
 | Why did this happen? | **The metro map** | It is the only one that shows order |
 | For the builder | **The waveform viewer**, as another view of Trends | All measures, exactly |
 
-*This is Claude's proposal, not a decision.* The risks: four styles can look like four tools, so letters, colors of groups and the way things move are shared by all; and a dark screen is hard to read in a bright room and in print, so there is also a light version, *the town by day*.
+*This was Claude's first proposal.* The risks: four styles can look like four tools, so letters, colors of groups and the way things move are shared by all; and a dark screen is hard to read in a bright room and in print, so there is also a light version, *the town by day*.
 
-#### Details of the proposal
+**Five designers read this and do not agree with it** ([reviews](reviews.md#the-screens-and-the-look-five-designers)): four styles are four tools to learn. They keep the sentence, drop the metro map, and want one identity. They added ten designs, 13 to 22:
+
+![Ten new styles of the same screen](images/looks-13-22.jpg)
+
+**Claude's new proposal, after their reviews. Not decided:**
+
+| Where | Style | Why |
+|---|---|---|
+| The identity of the whole tool, and People | **21, the quilt** | A family is a patch of two adults, which is what the model is made of. Trouble is the brightest mark and not the darkest. It was drawn with ten professions |
+| Trends | **15, the two sheets,** in the same cloth | The only one in which "we do not know" is something one does with the hand |
+| On top of every result | 1, the living sentence | All five agree |
+| Why | The plain list that exists | It does not claim causes |
+
+#### Details of the first proposal
 
 | | Value | Note |
 |---|---|---|
@@ -831,7 +844,7 @@ One screen, the same run, at year 5, in 12 styles: [12 looks for one screen](htt
 | Text | `#FFFFFF` and `#D8DAF7` | Contrast 8.5 or more everywhere on the night ground (calculated) |
 | Both in A / A and B / both in B | `#F49A66` solid / `#67CDB8` dotted / `#8AB1F7` dashed; by day `#C2500A`, `#0B7A6B`, `#1F5FBF` | Contrast 5.4 or more on the night ground |
 | A lit window | `#FFD466` | Yellow is used for nothing else |
-| Letters | Nunito for everything; numbers in columns have equal width | One family, so the styles feel like one tool. Free. It has Hebrew letters *(unverified)* |
+| Letters | Nunito for everything; numbers in columns have equal width | One family, so the styles feel like one tool. Free. **It has no Hebrew letters** (found by a designer); Assistant, Rubik or Heebo have |
 | Sizes | Finding 34 to 54, titles 20, text 16, never below 14 | |
 | Movement | The years pull the picture, and the picture answers within a tenth of a second. Lights fade in half a second. Nothing moves when nobody touched it | |
 | Sound | None | |
@@ -960,6 +973,7 @@ table) are in its own file and are not listed here.
 |---|---|---|
 | Q6 | The screen chapter, as proposed on 2027-01-02: how the tool is organized, and how the trend of each group is shown. The owner reviews it first, then reviewers from outside | 1.13 |
 | Q29 | The style of the screens: which of the looks, or which mix. The organization and the rules stay | 1.13a |
+| Q30 | The changes to 1.13 that the designers ask for: show who loses beside each average, draw both sets of choices together, How sure before Compare, a guess by choosing, questions of ordinary people on Home, one name for the sets ([reviews](reviews.md#the-screens-and-the-look-five-designers)) | 1.13 |
 | Q12 | The ranges of about twelve settings that decide (REQ-93), before the first study | 1.14 |
 
 **Work that is not done yet**
@@ -1005,6 +1019,7 @@ Newest day first. A decision that was changed later says so.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2027-01-02 | Five designers reviewed the screens and the 12 styles and added ten. Their points are recorded, clear faults are corrected, and the rest waits for the owner (Q29, Q30) | Owner asked for the review |
 | 2027-01-02 | *Proposed, not decided:* the chapter about the user experience is completed (for whom, the path, the first ten minutes, all states, how it is tested), and look and feel has its own chapter, 1.13a, with the 12 styles and a proposed mix | Owner asked for both chapters, and for five designers to criticize them and add two designs each |
 | 2027-01-02 | The style of the screens is open again: the owner wants a look that stands out. 12 styles are drawn for one screen, and he chooses before the external review | Owner |
 | 2027-01-02 | *Proposed, not decided:* the screens for entering data: dials, four tables, one box for every number, files and bringing a table | Owner asked how data is entered, and the drawings showed only one table; he agreed that the rest is drawn before the external review |

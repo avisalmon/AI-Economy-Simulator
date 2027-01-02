@@ -68,6 +68,18 @@ A change may destroy jobs, create them, or move them. Prices may fall because co
 gain from cheaper goods or lose when their assets lose value. Unemployment, prices, growth and inequality are **results of the run, never
 settings**. For the AI use case the starting hypothesis is that work will **not** necessarily disappear; that too is only a hypothesis to test.
 
+### Who it is for, and what it should let us say
+
+**Decided by the owner.** Anyone can use it. The main goal is that the owner can answer questions of the form **"will AI do ...?"**, and **show, by simulation, how the economy adapts** to a change.
+
+What this means for the rest of the spec *(Claude's reading)*:
+
+- The model still knows nothing about AI. A question about AI is translated into a change, for example "this product needs 40% less work of profession A, over 5 years", and the translation is shown with the answer.
+- The answer is never only yes or no. It has the form "**in this economy, yes if ..., no if ...**", or "undetermined", and says who is hurt and in what order.
+- The way the economy adapts is shown month by month, not only the end.
+- Somebody who knows no economics must be able to start from a ready example, and must not be able to mistake a scenario for a forecast.
+- **Limit of the core:** it cannot answer "will AI cause unemployment?", because the direction is built in (REQ-112). That question needs future professions and REQ-49.
+
 ### How good is good enough
 
 **Decided by the owner.** The model does not need to be an accurate copy of the world. It needs to be good enough to **estimate the influence of changes and shocks**.
@@ -667,7 +679,7 @@ table) are in its own file and are not listed here.
 | Q2 | Is the basic unit a person or a household? | ANSWERED: both. See the decisions log |
 | Q3 | Time step: a month or a year? | ANSWERED: a month |
 | Q4 | Which parts of the economy are in the first version? | ANSWERED: all are defined; the core and the order of the rest are in 1.10a |
-| Q5 | Who will use it: the owner alone, students, or others? | OPEN |
+| Q5 | Who will use it: the owner alone, students, or others? | ANSWERED: anyone. The main goal is that the owner can answer questions of the form "will AI do ...?", and show by simulation how the economy adapts |
 
 ## 3. Decisions log
 
@@ -681,6 +693,7 @@ table) are in its own file and are not listed here.
 | 2027-01-01 | Tax rates still follow the debt slowly, towards a fixed goal | Owner agreed with Claude's suggestion: with frozen rates nothing holds prices |
 | 2027-01-01 | Third revision of the rules, after the third round of reviews: tightness between 0 and 1, people hold on to jobs in bad times, `<HOLD>`, slow buying of machines, a start that is calculated, the household closes its gap before shopping, a full table of flows | Owner: "fix all". Tested in a tiny model with machines (data model, section 5) |
 | 2027-01-01 | The debt goal alone stops prices from sliding, but does not bring them back. So the goal moves with the price level (`<PRICE PULL>`) | Needed to carry out the owner's decision M31. Claude had wrongly said that the fixed goal is enough |
+| 2027-01-02 | Anyone can use it. The main goal: answer "will AI do ...?", and show by simulation how the economy adapts | Owner |
 | 2027-01-02 | **The model definition of the core is approved** | Owner, after the final check by three reviewers. It does not start the backlog or any code |
 | 2027-01-02 | In the core the bank does not lend to households | Owner agreed with Claude's suggestion |
 | 2027-01-02 | One household in ten starts close to the edge | Owner agreed with Claude's suggestion |
